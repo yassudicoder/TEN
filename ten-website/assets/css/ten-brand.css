@@ -1,0 +1,239 @@
+/* =====================================================================
+   TEN brand layer. Loaded last on every page.
+   Brand kit: navy #001026, gold #C08000 (on light) / #ECA410 (on navy), white.
+   The template's neutral scale is retinted to the navy, so every page
+   picks up the brand without touching its own markup.
+   ===================================================================== */
+
+:root {
+    --ten-navy: #001026;
+    --ten-gold: #C08000;
+    --ten-gold-navy: #ECA410;
+    --ten-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --ten-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* light: white and cool greys, navy ink */
+    --tc-neutral-50: #f7f8fa;
+    --tc-neutral-100: #eef0f3;
+    --tc-neutral-200: #e3e6eb;
+    --tc-neutral-300: #cbd1d9;
+    --tc-neutral-400: #98a1ae;
+    --tc-neutral-500: #6a7483;
+    --tc-neutral-600: #4e596a;
+    --tc-neutral-700: #2a374b;
+    --tc-neutral-800: #102340;
+    --tc-neutral-900: #001026;
+
+    /* dark: a black page with near-black cards and neutral greys (no navy); gold stays */
+    --tc-neutral-dark-50: #000000;
+    --tc-neutral-dark-100: #141414;
+    --tc-neutral-dark-200: #262626;
+    --tc-neutral-dark-300: #333333;
+    --tc-neutral-dark-400: #525252;
+    --tc-neutral-dark-500: #808080;
+    --tc-neutral-dark-600: #a6a6a6;
+    --tc-neutral-dark-700: #d4d4d4;
+    --tc-neutral-dark-800: #ebebeb;
+    --tc-neutral-dark-900: #ffffff;
+    --tc-system-dark-white: #111111;
+}
+/* Same specificity as :root and loaded later, so the dark mapping has to be restated here */
+[data-bs-theme=dark] {
+    --ten-gold: #ECA410;
+    --tc-neutral-50: var(--tc-neutral-dark-50);
+    --tc-neutral-100: var(--tc-neutral-dark-100);
+    --tc-neutral-200: var(--tc-neutral-dark-200);
+    --tc-neutral-300: var(--tc-neutral-dark-300);
+    --tc-neutral-400: var(--tc-neutral-dark-400);
+    --tc-neutral-500: var(--tc-neutral-dark-500);
+    --tc-neutral-600: var(--tc-neutral-dark-600);
+    --tc-neutral-700: var(--tc-neutral-dark-700);
+    --tc-neutral-800: var(--tc-neutral-dark-800);
+    --tc-neutral-900: var(--tc-neutral-dark-900);
+    --tc-system-white: var(--tc-system-dark-white);
+}
+
+::selection { background: rgba(192, 128, 0, 0.22); }
+[data-bs-theme=dark] ::selection { background: rgba(236, 164, 16, 0.3); }
+
+/* No splash screen: content shows as soon as it is ready */
+#preloader { display: none !important; }
+
+/* ---------- Header ---------- */
+.navbar.style-1 { min-height: 76px; border-bottom: 1px solid var(--tc-neutral-200); background-color: #ffffff; }
+[data-bs-theme=dark] .navbar.style-1 { background-color: #000; }
+.navbar.navbar-stick { background-color: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+[data-bs-theme=dark] .navbar.navbar-stick { background-color: rgba(0, 0, 0, 0.82); }
+/* Header content lines up with the page container (template widths: 960 / 1140 / 1195) */
+@media (min-width: 992px) {
+    .navbar.style-1 { --ten-cw: 960px; padding-left: calc((100% - var(--ten-cw)) / 2 + 12px); padding-right: calc((100% - var(--ten-cw)) / 2 + 12px); }
+}
+@media (min-width: 1200px) { .navbar.style-1 { --ten-cw: 1140px; } }
+@media (min-width: 1400px) { .navbar.style-1 { --ten-cw: 1195px; } }
+
+/* Logo: on phones the lockup is cropped to its TEN mark (the left 46.5% of the artwork);
+   tablet and up show the whole lockup. Light and dark artwork swap with the theme. */
+.navbar.style-1 .navbar-brand { display: flex; align-items: center; }
+.navbar.style-1 .navbar-brand img.ten-logo { display: block; width: 75px; max-width: none; height: 30px; margin: 0; object-fit: cover; object-position: left center; }
+@media (min-width: 768px) {
+    .navbar.style-1 .navbar-brand img.ten-logo { width: auto; height: 40px; object-fit: contain; }
+}
+.ten-logo--dark { display: none !important; }
+[data-bs-theme=dark] .ten-logo--light { display: none !important; }
+[data-bs-theme=dark] .ten-logo--dark { display: block !important; }
+
+/* Section links, desktop only */
+.ten-nav { display: none; }
+@media (min-width: 1200px) {
+    .ten-nav { display: flex; align-items: center; gap: 34px; margin: 0 auto; padding: 0; list-style: none; }
+    .ten-nav a { position: relative; display: block; padding: 6px 0; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.01em; color: var(--tc-neutral-700); transition: color 0.2s; }
+    .ten-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--ten-gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ten-ease); }
+    .ten-nav a:hover,
+    .ten-nav a[aria-current="page"] { color: var(--tc-neutral-900); }
+    .ten-nav a:hover::after,
+    .ten-nav a[aria-current="page"]::after { transform: scaleX(1); }
+}
+
+/* Header controls are real buttons now: strip the browser's button look */
+.navbar .search-btn,
+.navbar .dark-light-switcher { padding-top: 0; padding-bottom: 0; padding-left: 0; border: 0; background: transparent; font: inherit; color: inherit; }
+.navbar .dark-light-switcher { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; }
+.navbar .search-btn:focus-visible,
+.navbar .dark-light-switcher:focus-visible,
+.navbar .navbar-toggler:focus-visible,
+.ten-nav a:focus-visible,
+.ten-side a:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 3px; border-radius: 4px; }
+.ten-lang-menu li button[aria-selected="true"] { color: var(--ten-gold); }
+
+/* ---------- Search popup (the demo "Recommended" cards are gone) ---------- */
+.popup-search .popup-search-content form { margin-bottom: 8px; }
+.popup-search .popup-search-content form button.btn { background: var(--ten-navy) !important; border-color: var(--ten-navy) !important; }
+[data-bs-theme=dark] .popup-search .popup-search-content form button.btn { background: var(--ten-gold-navy) !important; border-color: var(--ten-gold-navy) !important; color: #000 !important; }
+.popup-search .block-tag .tag-item:hover { background: var(--ten-navy) !important; border-color: var(--ten-navy) !important; }
+[data-bs-theme=dark] .popup-search .block-tag .tag-item:hover { background: var(--ten-gold-navy) !important; border-color: var(--ten-gold-navy) !important; color: #000 !important; }
+.popup-search-overlay { background: rgba(0, 16, 38, 0.55) !important; }
+[data-bs-theme=dark] .popup-search-overlay { background: rgba(0, 0, 0, 0.65) !important; }
+
+/* ---------- Side menu ---------- */
+/* Above the floating mobile bar (z-index 1999) */
+.sidebar-overlay { z-index: 2000; background-color: rgba(0, 16, 38, 0.5); }
+[data-bs-theme=dark] .sidebar-overlay { background-color: rgba(0, 0, 0, 0.65); }
+.sidebar-left { z-index: 2001; background-color: var(--tc-neutral-50); }
+.sidebar-left .sidebar-brand img.ten-logo { display: block; width: auto; height: 36px; }
+.sidebar-left .header-sidebar { border-bottom: 0; }
+.ten-side { margin: 8px 0 40px; }
+.ten-side ul { margin: 0; padding: 0; list-style: none; }
+.ten-side-main { border-top: 1px solid var(--tc-neutral-200); }
+.ten-side-main li { border-bottom: 1px solid var(--tc-neutral-200); }
+.ten-side-main a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-family: var(--ten-serif); font-size: 1.6rem; font-weight: 500; line-height: 1.2; color: var(--tc-neutral-900); transition: color 0.2s, padding 0.35s var(--ten-ease); }
+.ten-side-main a::after { content: ""; width: 10px; height: 10px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: 0.35; transition: opacity 0.2s; }
+.ten-side-main a:hover { padding-left: 6px; color: var(--tc-neutral-900); }
+.ten-side-main a:hover::after { opacity: 1; }
+.ten-side-main a[aria-current="page"] { color: var(--ten-gold); }
+.ten-side-sub { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px !important; }
+.ten-side-sub a { font-size: 0.95rem; color: var(--tc-neutral-600); }
+.ten-side-sub a:hover { color: var(--tc-neutral-900); }
+.ten-side-foot { margin: 0 0 32px; font-size: 0.8125rem; color: var(--tc-neutral-500); }
+@media (max-width: 575.98px) {
+    .sidebar-left { width: 100%; max-width: 100%; padding: 0 24px; }
+}
+
+/* ---------- Mobile bottom bar ---------- */
+.mobile-navbar { border-color: var(--tc-neutral-200); box-shadow: 0 10px 30px rgba(0, 16, 38, 0.12); }
+[data-bs-theme=dark] .mobile-navbar { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+.mobile-navbar .nav-item.active .nav-icon { stroke: var(--ten-gold); }
+.mobile-navbar .nav-item.active .nav-label { color: var(--ten-gold); }
+.mobile-navbar .nav-item::after { background-color: var(--ten-gold); }
+
+/* ---------- Footer: the site's own light footer (cream, dotted map, gold routes) ----------
+   Its look lives in each page's footer styles; here only a hairline to part it from the page,
+   and dark mode kept neutral black (no blue cast) with grey map dots */
+footer.ten-footer { border-top: 1px solid rgba(0, 16, 38, 0.08); }
+[data-bs-theme=dark] footer.ten-footer { --tf-bg: #0a0a0a; --tf-dots: #bdbdbd; border-top-color: rgba(255, 255, 255, 0.08); }
+footer.ten-footer .tf-logo img { width: 250px; max-width: 70vw; height: auto; }
+footer.ten-footer a:focus-visible { outline: 2px solid var(--tf-gold); outline-offset: 3px; border-radius: 4px; }
+/* Phones: the map peeks in from the top-right corner, clear of the logo and the tagline */
+@media (max-width: 767.98px) { footer.ten-footer .tf-map { top: -150px; right: -175px; } }
+
+/* ── Spacing system, shared with the home page ──────────────────────────
+   gap  : between sections            48 phone · 72 desktop
+   half : each side of a hairline     24 phone · 36 desktop
+   head : heading block → content     22 phone · 24 tablet+
+   end  : last content → footer       64 phone · 88 desktop
+   Page styles load after this file, so rules carry an html prefix. */
+:root { --ten-gap: 48px; --ten-half: 24px; --ten-head: 22px; --ten-end: 64px; }
+@media (min-width: 768px) { :root { --ten-head: 24px; } }
+@media (min-width: 992px) { :root { --ten-gap: 72px; --ten-half: 36px; --ten-end: 88px; } }
+
+html .cat-page,
+html .about-page,
+html .contact-page,
+html .discover-page,
+html main.blog-article-page { padding-top: 24px; padding-bottom: var(--ten-end); }
+
+/* Section pages (Brief, Thinking, Deep Dive, Playbook, Decisions, Room, Blog): a Spotify-style header,
+   the section's photograph with its name set on it and the gold play button inside it */
+html .cat-hero { margin-bottom: var(--ten-head); }
+html .cat-hero-media {
+    position: relative; isolation: isolate; overflow: hidden;
+    height: clamp(220px, 21vw, 300px); border-radius: 20px; background: #0b1424;
+}
+html .cat-hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+html .cat-hero-media::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.32) 50%, rgba(0, 0, 0, 0.8) 100%),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 55%);
+}
+html .cat-hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 88px 20px 20px; }
+html .cat-hero .cat-title {
+    margin: 0; color: #fff; font-family: var(--ten-serif); font-weight: 700;
+    font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem); line-height: 0.95; letter-spacing: -0.02em;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+}
+html .cat-hero .cat-subtitle { margin: 8px 0 0; color: rgba(255, 255, 255, 0.86); font-size: 0.95rem; }
+/* The play button sits in the photo's bottom-right corner, level with the subtitle */
+html .cat-hero .cat-banner-play-btn {
+    position: absolute; right: 20px; bottom: 20px; width: 52px; height: 52px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 768px) {
+    html .cat-hero-text { padding: 0 112px 26px 32px; }
+    html .cat-hero .cat-subtitle { font-size: 1rem; }
+    html .cat-hero .cat-banner-play-btn { right: 32px; bottom: 26px; width: 56px; height: 56px; }
+}
+@media (min-width: 992px) {
+    html .cat-hero-text { padding: 0 128px 30px 40px; }
+    html .cat-hero .cat-banner-play-btn { right: 40px; bottom: 30px; width: 60px; height: 60px; }
+}
+
+/* Section pages: the stories as the home page's Thinking cards (card rules in ten-cards.css) */
+html .ten-tgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+html .ten-tgrid a:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
+@media (min-width: 576px) { html .ten-tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } }
+@media (min-width: 992px) { html .ten-tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; } }
+@media (min-width: 1200px) { html .ten-tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* About */
+html .about-hero { padding-bottom: var(--ten-half); }
+html .about-story,
+html .about-purpose,
+html .about-approach,
+html .about-ways { padding: var(--ten-half) 0; }
+html .about-ways-header { margin-bottom: var(--ten-head); }
+html .about-cta-section { padding-top: var(--ten-half); }
+
+/* Contact */
+html .contact-hero { padding-bottom: var(--ten-gap); }
+html .contact-form-title { margin-bottom: var(--ten-head); }
+
+/* Discover */
+html .discover-header { margin-bottom: var(--ten-head); }
+html .discover-search-wrap { margin-bottom: 16px; }
+html .discover-pills { margin-bottom: calc(var(--ten-head) - 12px); }
+
+/* Articles: the page padding alone sets the space above the footer */
+html .blog-tags-section { margin-bottom: 0; }
+html .blog-body:last-child { margin-bottom: 0; }
+html .about-text:last-child { margin-bottom: 0; }
+/* Long source URLs in article text wrap instead of widening the page on phones */
+html .blog-body { overflow-wrap: anywhere; }

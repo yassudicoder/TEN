@@ -1,0 +1,10 @@
+# Track only the website folder and repo files
+/*
+!/ten-website/
+!/README.md
+!/.gitignore
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

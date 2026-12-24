@@ -1,9 +1,9 @@
 # Track only the website folder and repo files
 /*
 !/ten-website/
-!/audio-worker/
 !/README.md
 !/.gitignore
+!/audio-worker/
 
 # OS junk
 Thumbs.db

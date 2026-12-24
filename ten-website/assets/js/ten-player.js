@@ -8,6 +8,8 @@
    (.ten-read: just the headline, the brief, or the full story, fetched from its page) and the voice menu (.ten-voice).
    The bar has the same read button in place of a close button; it goes when the queue ends or is pulled down. Section pages read
    every story on the page; articles read themselves. The bar's save button keeps what is playing in Saved.
+   A story with an approved recording (assets/data/audio.json, published by the TEN Audio Studio) plays that
+   recording when the full story is asked for; every other reading uses the browser's voice.
    Nothing shows where the browser cannot speak. */
 (function () {
     'use strict';
@@ -161,6 +163,62 @@
     /* ---- playback ---- */
     var queue = [], opts = {}, at = -1, state = 'idle', run = 0, hideTimer;
 
+    /* ---- recorded narration. audio.json maps a page (brief/....html) to its story and the story to its
+       approved recording; it is read once per page load and kept fresh by the server's no-cache header. ---- */
+    var here = document.currentScript && document.currentScript.src;
+    var ROOT = here ? here.replace(/assets\/js\/ten-player\.js(?:[?#].*)?$/, '') : '';
+    var recordings = null, tape = null;
+    if (ROOT && window.fetch) {
+        fetch(ROOT + 'assets/data/audio.json', { credentials: 'same-origin', cache: 'no-cache' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (m) { if (m && m.pages && m.stories) recordings = m; }, function () {});
+    }
+    function recordingFor(url) {
+        if (!recordings || !url) return null;
+        try {
+            var page = new URL(url, location.href), root = new URL(ROOT);
+            if (page.origin !== root.origin || page.pathname.indexOf(root.pathname) !== 0) return null;
+            var story = recordings.stories[recordings.pages[decodeURIComponent(page.pathname.slice(root.pathname.length))]];
+            var takes = story && story.audio, take = takes && (takes.en || takes[Object.keys(takes)[0]]);
+            return take && take.src ? { src: ROOT + take.src } : null;
+        } catch (e) { return null; }
+    }
+    function stopTape() {
+        if (!tape) return;
+        tape.ontimeupdate = tape.onended = tape.onerror = null;
+        tape.pause();
+    }
+    // Plays item i's recording in the bar. If the file cannot play, the story is read by the browser's voice instead.
+    function playTape(i, my) {
+        var item = queue[i];
+        if (!tape) { tape = new Audio(); tape.preload = 'none'; }
+        tape.src = item.audio.src;
+        tape.ontimeupdate = function () { if (my === run && tape.duration) progress(tape.currentTime / tape.duration); };
+        tape.onended = function () { if (my === run) { progress(1); speak(i + 1); } };
+        tape.onerror = function () {
+            if (my !== run) return;
+            var alt = item.fallback ? item.fallback() : [];
+            queue.splice.apply(queue, [i, 1].concat(alt));
+            speak(alt.length ? i : i + 1);
+        };
+        var started = tape.play();
+        // a browser that wants a tap first leaves it paused; the play button then starts it
+        if (started && started.catch) started.catch(function (e) { if (my === run && e && e.name === 'NotAllowedError') { state = 'paused'; emitState(); } });
+        if (state !== 'playing') { state = 'playing'; emitState(); }
+        lockScreen(item);
+    }
+    // The phone's lock screen and the keyboard's media keys show the recording and control it
+    function lockScreen(item) {
+        var ms = navigator.mediaSession;
+        if (!ms || typeof window.MediaMetadata !== 'function') return;
+        try {
+            ms.metadata = new MediaMetadata({ title: item.title || '', artist: 'The Executive Narrative', album: item.kind || opts.label || '', artwork: item.img ? [{ src: item.img }] : [] });
+            ms.setActionHandler('play', function () { if (state === 'paused') api.toggle(); });
+            ms.setActionHandler('pause', function () { if (state === 'playing') api.toggle(); });
+            ms.setActionHandler('nexttrack', function () { api.next(); });
+        } catch (e) {}
+    }
+
     function emitState() {
         var playing = state === 'playing';
         toggleBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
@@ -192,6 +250,7 @@
         var done = opts;
         run++;
         synth.cancel();
+        stopTape();
         state = 'idle';
         at = -1;
         queue = [];
@@ -206,6 +265,7 @@
         if (i >= queue.length) { finish(); return; }
         var my = ++run;
         synth.cancel();
+        stopTape();
         at = i;
         var item = queue[i];
         if (item.img) { if (artImg.getAttribute('src') !== item.img) artImg.src = item.img; artImg.parentNode.hidden = false; }
@@ -218,6 +278,7 @@
         paintSave();
         if (opts.onIndex) opts.onIndex(i);
         progress(0.02);
+        if (item.audio) { playTape(i, my); return; }
         // A full story is fetched from its page when its turn comes (the next one is fetched while this one plays)
         if (item.text == null && typeof item.load === 'function') {
             if (state !== 'playing') { state = 'playing'; emitState(); }
@@ -299,8 +360,9 @@
         speak(opts.start || 0);
     };
     api.toggle = function () {
-        if (state === 'playing') { synth.pause(); state = 'paused'; emitState(); }
-        else if (state === 'paused') { synth.resume(); state = 'playing'; emitState(); }
+        var onTape = !!(tape && queue[at] && queue[at].audio);
+        if (state === 'playing') { if (onTape) tape.pause(); else synth.pause(); state = 'paused'; emitState(); }
+        else if (state === 'paused') { if (onTape) tape.play(); else synth.resume(); state = 'playing'; emitState(); }
     };
     api.next = function () { if (state !== 'idle') { if (state === 'paused') { state = 'playing'; emitState(); } speak(at + 1); } };
     api.stop = function () { if (state !== 'idle') finish(); };
@@ -338,7 +400,7 @@
     bar.addEventListener('pointerup', letGo);
     bar.addEventListener('pointercancel', letGo);
     bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') api.stop(); });
-    window.addEventListener('pagehide', function () { synth.cancel(); });
+    window.addEventListener('pagehide', function () { synth.cancel(); stopTape(); });
 
     /* ---- what the play button reads: just the headline, the brief (headline and standfirst) or the full story.
        The reader picks it on the banner (.ten-read); the choice is kept on this device for every page. ---- */
@@ -387,12 +449,17 @@
     }
     // A story in a queue (a card on the home page or a section page): its headline, its brief (headline and
     // standfirst, the card's data-say) or the whole story, fetched from its page when its turn comes
-    function storyText(item, mode) {
+    function storyText(item, mode, voiceOnly) {
         item.text = null;
         item.load = null;
+        item.audio = null;
+        var rec = mode === 'full' && !voiceOnly ? recordingFor(item.url) : null;
         if (mode === 'headline') item.text = sentence(item.title);
         else if (mode === 'brief') item.text = item.say || sentence(item.title);
-        else {
+        else if (rec) {
+            item.audio = rec;
+            item.fallback = function () { return [storyText(item, 'full', true)]; };
+        } else {
             var asked = null;
             item.load = function () {
                 asked = asked || fetch(item.url, { credentials: 'same-origin' }).then(function (r) {
@@ -587,8 +654,11 @@
         var headline = info.headline || document.title;
         var cover = document.querySelector('.blog-featured-wrap .blog-banner-img');
         var paintListen = paintPlay(listenBtn, listenBtn.getAttribute('aria-label') || 'Listen to this article');
-        var articleItems = function (mode) {
+        var articleItems = function (mode, voiceOnly) {
             var img = cover ? (cover.currentSrc || cover.src) : '';
+            var rec = mode === 'full' && !voiceOnly ? recordingFor(location.href) : null;
+            if (rec) return [{ title: headline, part: 'Narrated', audio: rec, url: '#articleHeadline', saveUrl: location.pathname, img: img,
+                fallback: function () { return articleItems('full', true); } }];
             var list = mode === 'headline' ? [{ part: 'Headline', text: sentence(headline) }]
                 : mode === 'brief' ? [{ part: 'Brief', text: sentence(headline) + (info.dek ? ' ' + sentence(info.dek) : '') }]
                 : info.parts;

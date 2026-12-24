@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "updated": "2026-12-24T22:03:01Z",
+  "pages": {
+    "blog/Minimalism-in-Design-Why-Less-is-Still-More.html": "3282d620ef",
+    "blog/Stay-Informed-with-Global-Headlines.html": "3282d620ef",
+    "blog/The-Quiet-Power-of-Present-Living.html": "3282d620ef",
+    "blog/The-Rise-of-Mindful-Living-in-a-Digital-World.html": "3282d620ef",
+    "brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html": "3282d620ef"
+  },
+  "stories": {
+    "3282d620ef": {
+      "title": "Toyota Targets $6.4B Annual Factory Automation Spend",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Toyota Targets $6.4B Annual Factory Automation Spend",
+          "locale": "en-US",
+          "src": "assets/audio/3282d620ef/en-US-r1-34ded307.mp3",
+          "duration": 46.8,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-24T22:03:01Z"
+        }
+      }
+    }
+  }
+}

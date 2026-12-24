@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="../thinking.html" class="blog-cat-pill">
-                        THINKING                    </a>
-                    <span class="blog-read-time">&bull; 5 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (5 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">Meetings Rarely Kill Companies. Slow Decisions Do.</h1>
+                <p class="blog-dek">Slow companies usually suffer from unclear ownership, excessive consensus and postponed decisions. Fixing those, and matching each decision’s process to its risk, does more for speed than cutting meetings.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">08 Aug, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/uploads/PROD_IMG_71__h_600_w_900.jpg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/uploads/PROD_IMG_71__h_600_w_900.jpg" alt="Meetings Rarely Kill Companies. Slow Decisions Do." fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,36 +1481,27 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 5 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/uploads/PROD_IMG_71__h_600_w_900.jpg" alt="Meetings Rarely Kill Companies. Slow Decisions Do.">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        <b>The Problem Is Not the Meeting. It Is What Happens After It.</b><div>Companies spend enormous amounts of time discussing decisions. Meetings are scheduled, presentations are prepared, opinions are exchanged and action items are recorded. Yet many organizations still struggle to move with urgency.</div><div>The problem is often misunderstood.</div><div>Meetings do not necessarily slow companies down. <b>Unclear ownership, excessive consensus and delayed decisions do.</b></div><div>A meeting can create alignment in thirty minutes. But if nobody knows who owns the decision, if every stakeholder needs another discussion or if leaders keep postponing a difficult call, those thirty minutes become the beginning of a much longer delay.</div><div>In competitive markets, that delay compounds.</div><div><b>Decision Velocity Is a Strategic Capability</b></div><div>Speed is often associated with execution. But execution can only move as quickly as decisions allow.</div><div>A product team cannot ship what leadership has not approved. A sales team cannot pursue an opportunity while pricing remains undecided. A hiring team cannot close critical talent while every level of management continues debating the role.</div><div>The organization may look busy.</div><div>But underneath the activity, progress is waiting for permission.</div><div>Decision velocity is therefore not about making every decision quickly. It is about making<b> the right decisions at the right level, with enough information to act and enough discipline to avoid unnecessary delay.</b></div><div><b>Not Every Decision Deserves the Same Process</b></div><div>One reason organizations become slow is that they treat different decisions as if they carry the same level of risk.</div><div>A strategic acquisition and a routine operational adjustment do not require identical approval processes. Yet many companies build layers of review that eventually make even relatively small decisions difficult.</div><div>The result is predictable: employees learn that waiting is safer than acting.</div><div>Strong organizations distinguish between decisions that are:</div><div>•&nbsp;<b>Reversible</b>, where speed matters more because mistakes can be corrected.</div><div>•&nbsp;<b>Irreversible</b>, where additional analysis and senior involvement may be justified.</div><div>•&nbsp;<b>Strategic</b>, where alignment matters because the consequences extend across the organization.</div><div>•&nbsp;<b>Operationa</b>l, where decisions should often remain close to the people doing the work.</div><div>The objective is not to eliminate governance.</div><div>It is to make governance proportional to the decision.</div><div><b>The Hidden Cost of Waiting</b></div><div>A delayed decision rarely carries only the cost of the delay itself.</div><div>It creates secondary consequences.</div><div>A competitor may move first. A customer opportunity may disappear. Employees may lose momentum. Teams may build workarounds around an unresolved issue. Managers may spend additional time revisiting the same question.</div><div>Eventually, the organization pays twice: once for the decision it delayed and again for everything that accumulated while waiting.</div><div>This is why decision latency can be more damaging than meeting volume.</div><div>A company can survive a long meeting if it leaves with clarity.</div><div>It struggles when it leaves with another meeting.</div><div><b>The Executive Responsibility</b></div><div>Decision speed is heavily influenced by leadership design.</div><div>When leaders insist on being involved in every decision, they unintentionally create a bottleneck. When teams are punished for making reasonable mistakes, they become reluctant to act. When accountability is unclear, decisions naturally move upward.</div><div>The solution is not simply to tell people to "move faster."</div><div>Leaders need to create conditions where decisions can move without unnecessary escalation.</div><div>That means making ownership explicit, defining decision rights and creating clear thresholds for when an issue should reach senior leadership.</div><div>The best leadership teams are not necessarily the ones that make every decision quickly.</div><div>They are the ones that know which decisions should not need them at all.</div><div><b>What Faster Decision-Making Actually Looks Like</b></div><div>Decision velocity improves when organizations reduce ambiguity around three questions:</div><div><b>Who decides?</b></div><div><b>What information is enough?</b></div><div><b>When does the decision need to be made?</b></div><div>Without those answers, teams naturally seek more information, more opinions and more approval.</div><div>That can feel responsible.</div><div>But beyond a certain point, additional information does not improve the decision. It simply delays it.</div><div>The goal is not perfect certainty.</div><div>It is <b>sufficient clarity to act</b>.</div><div><b>Executive Lessons</b></div><div>• Meetings are not the enemy. Unclear decisions are.</div><div>• Decision-making should be proportional to the risk and reversibility of the choice.</div><div>• Excessive consensus can create the appearance of alignment while reducing organizational speed.</div><div>• Leaders create bottlenecks when they retain decisions that should sit closer to the work.</div><div>• The cost of a decision should include the cost of waiting for it.</div><div>• Faster organizations are not necessarily less thoughtful. They are often clearer about who decides and when.</div><div><b>TEN Perspective</b></div><div>The strongest organizations do not measure decision-making by how many meetings they eliminate.</div><div>They measure it by<b> how quickly clarity becomes action</b>.</div><div>A company can have excellent people, strong strategy and significant resources and still lose momentum if important decisions continuously wait for another discussion.</div><div>The question leaders should ask is not:</div><div><b>“How many meetings can we remove?”</b></div><div>It is:</div><div><b>“Where is the organization waiting for a decision it already has enough information to make?”</b></div><div>Because in a fast-moving market, <b>the advantage may not belong to the company that knows the most. It may belong to the company that can decide and act on what it knows fastest.</b></div>                    </p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>Companies spend enormous amounts of time discussing decisions. They schedule meetings, prepare presentations, exchange opinions and record action items, yet many still struggle to move with urgency. The usual diagnosis, too many meetings, is often wrong: what slows a company down is unclear ownership, excessive consensus and delayed decisions.</p>
+                    <p>A meeting can create alignment in thirty minutes. But if nobody knows who owns the decision, if every stakeholder needs another discussion or if leaders keep postponing a difficult call, those thirty minutes become the start of a much longer delay. In competitive markets, that delay compounds.</p>
+                    <h2>Execution waits on decisions</h2>
+                    <p>Speed is usually associated with execution, yet execution can move only as quickly as decisions allow. A product team cannot ship what leadership has not approved. A sales team cannot pursue an opportunity while pricing remains undecided, and a hiring team cannot close critical talent while every level of management is still debating the role.</p>
+                    <p>Such an organization may look busy while its progress waits for permission. Decision velocity is a strategic capability for that reason. It means making the right decisions at the right level, with enough information to act and enough discipline to avoid unnecessary delay, and it does not require every decision to be made quickly.</p>
+                    <h2>Matching the process to the decision</h2>
+                    <p>One reason organizations become slow is that they treat every decision as if it carried the same level of risk. A strategic acquisition and a routine operational adjustment do not need identical approval processes, yet many companies build layers of review that eventually make even small decisions difficult. Employees learn, predictably, that waiting is safer than acting.</p>
+                    <blockquote class="ten-pull"><p>Such an organization may look busy while its progress waits for permission.</p></blockquote>
+                    <p>Strong organizations sort decisions by their risk and reversibility. Reversible decisions call for speed, because mistakes can be corrected, while irreversible ones may justify more analysis and senior involvement. Strategic decisions need alignment, since their consequences extend across the organization, and operational decisions should usually stay close to the people doing the work. The aim is to keep governance but make it proportional to the decision.</p>
+                    <h2>The hidden cost of waiting</h2>
+                    <p>A delayed decision rarely costs only the delay itself. A competitor may move first, or a customer opportunity may disappear. Employees lose momentum, teams build workarounds around the unresolved issue and managers spend more time revisiting the same question. The organization ends up paying twice, once for the decision it delayed and again for everything that accumulated while it waited.</p>
+                    <p>That is why decision latency can do more damage than meeting volume, and why the cost of any decision should include the cost of waiting for it. A company can survive a long meeting if it leaves with clarity. It struggles when it leaves with another meeting.</p>
+                    <h2>What leaders can change</h2>
+                    <p>Leadership design has a heavy influence on decision speed. Leaders who insist on being involved in every decision create a bottleneck without intending to, and those who hold on to decisions that belong closer to the work slow everything behind them. Teams punished for reasonable mistakes grow reluctant to act. When accountability is unclear, decisions drift upward, and excessive consensus can give the appearance of alignment while the organization loses speed.</p>
+                    <p>Telling people to “move faster” does little on its own. Leaders need to create conditions in which decisions move without unnecessary escalation, which means explicit ownership, defined decision rights and clear thresholds for when an issue should reach senior leadership. The best leadership teams are the ones that know which decisions should not need them at all.</p>
+                    <p>Decisions speed up when an organization removes ambiguity about who decides, what information is enough and when the decision must be made. Without those answers, teams naturally seek more information, more opinions and more approval. That can feel responsible, but beyond a certain point additional information delays a decision without improving it. The standard to aim for is sufficient clarity to act, short of perfect certainty.</p>
+                    <h2>TEN Perspective</h2>
+                    <p>The strongest organizations measure decision-making by how quickly clarity becomes action, a better gauge than the number of meetings they eliminate. A company can have excellent people, a strong strategy and significant resources and still lose momentum if important decisions keep waiting for another discussion. Faster organizations are often clearer about who decides and when, and they need not be any less thoughtful for it.</p>
+                    <p>The question worth asking is where the organization is waiting for a decision it already has enough information to make. In a fast-moving market, the advantage may belong less to the company that knows the most than to the one that can decide and act on what it knows fastest.</p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1575,6 +1543,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1605,116 +1574,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (5 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 5 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

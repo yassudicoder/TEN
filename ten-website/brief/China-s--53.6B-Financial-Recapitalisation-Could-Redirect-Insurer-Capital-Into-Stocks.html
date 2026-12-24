@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="../brief.html" class="blog-cat-pill">
-                        BRIEF                    </a>
-                    <span class="blog-read-time">&bull; 5 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (5 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks</h1>
+                <p class="blog-dek">A 360 billion yuan program for five state insurers and three banks is the first to fund insurers with special bonds, and could free more of their money for stocks.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">07 Sep, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/uploads/PROD_IMG_184__h_600_w_900.jpg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/uploads/PROD_IMG_184__h_600_w_900.jpg" alt="China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks" fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,40 +1481,17 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 5 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/uploads/PROD_IMG_184__h_600_w_900.jpg" alt="China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        
-    <p class="text-dark m-0"><b>Key Takeaways :&nbsp;</b></p><p class="text-dark m-0">* <b>360B yuan capital programme</b>:Five state-owned insurers and three banks will raise up to 360 billion yuan, with the Ministry of Finance providing 300 billion yuan through special bonds.</p><p class="text-dark m-0">* <b>Insurers could gain greater equity capacity</b>: Major mainland insurers held only about **21% of assets in equities at end-2025**, despite Beijing encouraging them to invest 30% of new premiums in stocks.</p><p class="text-dark m-0">* <b>First use of special bonds for insurers</b>: The move extends a financing mechanism previously used for state-owned banks into the insurance sector.</p><p class="text-dark m-0">* <b>The package is smaller than expected</b>: Citi analysts estimated the market had expected around <b>200 billion yuan&nbsp;</b>of capital support for insurers alone, suggesting the immediate recapitalisation need may be lower than anticipated.</p><p class="text-dark m-0"><b>Full Briefing</b> :&nbsp;</p><p class="text-dark m-0">Beijing is using a <b>360 billion yuan ($53.6 billion)</b>&nbsp;capital-raising programme to strengthen major state-owned financial institutions, including five insurers and three banks. The Ministry of Finance plans to issue <b>300 billion yuan of special bonds&nbsp;</b>to support the injections, marking the first time this financing mechanism has been used for insurers.</p><p class="text-dark m-0">For insurers, the significance goes beyond balance-sheet repair. Analysts expect stronger capital positions and improved solvency ratios to remove constraints that have limited their ability to make longer-term equity investments. Beijing has been encouraging insurers to channel more institutional capital toward the stock market, including a directive to invest <b>30% of new premiums into equities</b>.</p><p class="text-dark m-0">The recipients include <b>China Life Insurance Group</b>, which will receive 35 billion yuan, and <b>China Taiping Insurance Group</b>, which will receive 7 billion yuan. PICC Group plans to raise up to 15 billion yuan through a private A-share placement to the Ministry of Finance.</p><p class="text-dark m-0">However, the market response shows why this should not be interpreted as an automatic stock-market stimulus. Chinese insurance shares declined after the announcement as investors focused partly on potential earnings dilution, while analysts cautioned that recapitalisation does not necessarily mean equivalent new money will immediately flow into the broader economy.</p><p class="text-dark m-0">The more important executive signal is the <b>changing role of state financial institutions in capital allocation</b>. Beijing is simultaneously strengthening insurers’ balance sheets and encouraging them to become larger providers of long-duration capital to domestic equity markets.</p><p class="text-dark m-0"><b>Source</b> : <a href="https://telecom.economictimes.indiatimes.com/news/industry/britains-gamma-to-get-higher-bid-from-dutch-private-equity-firm-report/133859124?utm_source=chatgpt.com">https://telecom.economictimes.indiatimes.com/news/industry/britains-gamma-to-get-higher-bid-from-dutch-private-equity-firm-report/133859124?utm_source=chatgpt.com</a></p><p class="text-dark m-0"><br></p><ul class="list-unstyled ps-0 m-0"><li>
-            </li>
-        </ul>
-                        </p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>Five Chinese state-owned insurers and three state banks will raise up to 360 billion yuan ($53.6 billion) in new capital, with the Ministry of Finance providing 300 billion yuan through special bonds. It is the first time the mechanism, previously used for state-owned banks, has been extended to insurers.</p>
+                    <p>China Life Insurance Group will receive 35 billion yuan and China Taiping Insurance Group 7 billion yuan. PICC Group plans to raise up to 15 billion yuan through a private A-share placement to the Ministry of Finance.</p>
+                    <p>The package is smaller than expected. Citi analysts estimated that the market had been looking for about 200 billion yuan of capital support for insurers alone, which suggests their immediate need for recapitalization may be lower than anticipated.</p>
+                    <h2>More room for equities</h2>
+                    <p>For insurers, the significance goes beyond repairing balance sheets. Analysts expect stronger capital positions and better solvency ratios to remove constraints that have limited their ability to make longer-term equity investments. Major mainland insurers held only about 21% of their assets in equities at the end of 2025, even though Beijing has directed them to invest 30% of new premiums in stocks.</p>
+                    <p>The market’s reaction shows why the move should not be read as an automatic stimulus for stocks. Chinese insurance shares fell after the announcement as investors focused partly on possible earnings dilution, and analysts cautioned that recapitalization does not necessarily mean an equal amount of new money will flow quickly into the wider economy.</p>
+                    <h2>Why it matters</h2>
+                    <p>The program shows the changing role of state financial institutions in allocating capital. Beijing is strengthening insurers’ balance sheets while encouraging them to become larger providers of long-duration capital to domestic equity markets.</p>
+                    <p class="ten-source">Source: <a href="https://telecom.economictimes.indiatimes.com/news/industry/britains-gamma-to-get-higher-bid-from-dutch-private-equity-firm-report/133859124">The Economic Times</a></p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1579,6 +1533,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1609,116 +1564,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (5 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 5 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

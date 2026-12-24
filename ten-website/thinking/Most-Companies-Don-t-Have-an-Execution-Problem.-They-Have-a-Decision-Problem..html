@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="../thinking.html" class="blog-cat-pill">
-                        THINKING                    </a>
-                    <span class="blog-read-time">&bull; 6 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (6 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">Most Companies Don&#039;t Have an Execution Problem. They Have a Decision Problem.</h1>
+                <p class="blog-dek">Leaders tend to blame execution when strategy stalls. The failure usually starts earlier, in decisions that were unclear, delayed or misaligned.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">07 Aug, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/uploads/PROD_IMG_67__h_600_w_900.jpg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/uploads/PROD_IMG_67__h_600_w_900.jpg" alt="Most Companies Don&#039;t Have an Execution Problem. They Have a Decision Problem." fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,36 +1481,27 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 6 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/uploads/PROD_IMG_67__h_600_w_900.jpg" alt="Most Companies Don&#039;t Have an Execution Problem. They Have a Decision Problem.">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        When organisations miss targets, launch products late or struggle to execute strategy, the diagnosis is often predictable. Leaders blame execution. Teams are asked to improve accountability, increase productivity or work with greater urgency. The assumption is that the organisation already knows what needs to be done and simply lacks the discipline to deliver it.Execution certainly matters, but it is rarely where failure begins. In many organisations, poor execution is not the disease. It is the visible symptom of decisions that were unclear, delayed or misaligned long before implementation started.&nbsp;<div>Execution rarely fails on its own. It usually inherits the quality of the decisions that created it.&nbsp;</div><div>The Decision Illusion</div><div>Execution is easy to observe. Projects miss deadlines. Costs exceed forecasts. Customers experience delays. Product launches fall behind schedule. These outcomes are visible, measurable and immediate, making execution the obvious place to search for answers. Decisions are different. A poorly framed strategic choice rarely announces itself. An unclear priority, conflicting objective or delayed commitment often appears harmless in the moment. Teams continue working, meetings continue taking place and progress appears steady. Only months later does the organisation discover that people were executing different interpretations of the same strategy. What appears to be an execution problem is often the accumulated cost of decision ambiguity.&nbsp;</div><div>Boeing's 737 MAX: When Decisions Shape Outcomes&nbsp;</div><div>The challenges surrounding Boeing's 737 MAX were not caused by a sudden breakdown in execution. Thousands of highly skilled engineers, operators and manufacturing teams continued performing their responsibilities. The deeper challenge emerged much earlier, through a series of strategic and organisational decisions. Competitive pressure, programme priorities and governance choices shaped the environment in which later execution took place. Individual decisions that appeared manageable in isolation gradually created conditions where risk accumulated faster than it was recognised.&nbsp;</div><div>The lesson extends beyond aviation. Large organisational failures rarely originate from one catastrophic decision. They emerge when multiple reasonable decisions begin reinforcing one another without sufficient challenge or review. By the time execution appears to fail, the organisation is often operating within constraints created months—or even years—earlier.&nbsp;</div><div>How Decision Quality Compounds</div><div>Every executive decision influences the decisions that follow. A vague strategic priority produces competing interpretations. Competing interpretations create conflicting departmental goals. Conflicting goals generate duplicated work, slower approvals and unnecessary coordination. Eventually, teams appear to execute poorly when they are simply responding to inconsistent direction.</div><div>The pattern is remarkably consistent.</div><div>•Unclear priorities create fragmented execution.&nbsp;</div><div>•Delayed decisions increase organisational uncertainty.&nbsp;&nbsp;</div><div>•Conflicting objectives encourage departments to optimise for different outcomes.&nbsp;</div><div>•Frequent changes in direction reduce confidence and slow momentum.&nbsp;</div><div>•Weak governance allows small decision errors to compound into operational failures.  Execution reflects the cumulative quality of hundreds of earlier decisions, not just the effort of the teams responsible for delivery.</div><div>Decision Quality Is a Strategic Capability&nbsp;</div><div>High-performing organisations do not succeed because they avoid mistakes. They succeed because they improve the quality of decisions before execution begins. This requires more than faster decision-making. It requires clear priorities, well-defined ownership and disciplined governance that enables difficult choices to be challenged before they become organisational commitments.</div><div>Amazon's leadership principles illustrate this distinction. The concept of distinguishing between reversible and irreversible decisions encourages leaders to match decision speed with decision risk. Rather than treating every choice with equal weight, the organisation recognises that better decision quality improves execution long before projects reach customers. Execution becomes faster because the organisation spends less time correcting decisions that should have been resolved earlier.&nbsp;</div><div>Execution Is the Final Chapter, Not the First</div><div>Organisations often review execution after projects finish. They analyse delivery timelines, operational efficiency and financial outcomes. Those reviews are valuable, but they frequently begin too late. The more revealing question is not how well the organisation executed. It is whether execution ever had a realistic chance of succeeding given the decisions that shaped it. Leadership is ultimately responsible for creating the conditions in which execution becomes possible. Teams execute. Leaders determine what is worth executing. The quality of that judgment defines the quality of organisational performance.&nbsp;</div><div>TEN Perspective</div><div>Every executive dashboard measures execution. Revenue. Margins. Delivery timelines. Customer satisfaction. Operational performance. Perhaps leadership should measure something less visible. The quality of the decisions that produced those outcomes. Execution is where organisations experience success or failure. Decision-making is where both are created. Before asking why a project failed to deliver its objectives, pause and ask a more difficult question. If every execution failure in your organisation could be traced back to one earlier decision, which decision would appear most often?</div>                    </p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>When organizations miss targets, launch products late or struggle to carry out strategy, the diagnosis is predictable: leaders blame execution. Teams are asked to improve accountability, raise productivity or work with greater urgency. The assumption is that the organization knows what to do and lacks only the discipline to deliver it.</p>
+                    <p>Execution matters, but it is rarely where failure begins. In many organizations, poor execution is the visible symptom of decisions that were unclear, delayed or misaligned long before implementation started. Execution seldom fails on its own; it inherits the quality of the decisions that created it.</p>
+                    <h2>Why decisions escape scrutiny</h2>
+                    <p>Execution is easy to observe. Projects miss deadlines, costs exceed forecasts, customers face delays and product launches slip. Because these outcomes are visible, measurable and immediate, execution is the obvious place to look.</p>
+                    <p>Decisions are different. A poorly framed strategic choice rarely announces itself, and an unclear priority, a conflicting objective or a delayed commitment can seem harmless at the time. Teams keep working, meetings continue and progress looks steady. Only months later does the organization discover that people were executing different interpretations of the same strategy. What looks like an execution problem is often the accumulated cost of ambiguous decisions.</p>
+                    <h2>The lesson of Boeing’s 737 MAX</h2>
+                    <p>The problems surrounding Boeing’s 737 MAX did not come from a sudden breakdown in execution. Thousands of highly skilled engineers, operators and manufacturing teams continued to do their jobs. The deeper trouble emerged much earlier, through a series of strategic and organizational decisions. Competitive pressure, program priorities and governance choices shaped the environment in which later execution took place, and decisions that seemed manageable in isolation gradually created conditions in which risk accumulated faster than it was recognized.</p>
+                    <blockquote class="ten-pull"><p>What looks like an execution problem is often the accumulated cost of ambiguous decisions.</p></blockquote>
+                    <p>The lesson extends beyond aviation. Large organizational failures rarely stem from one catastrophic decision. They emerge when several reasonable decisions reinforce one another without enough challenge or review. By the time execution appears to fail, the organization is often working within constraints set months, or even years, earlier.</p>
+                    <h2>How decision quality compounds</h2>
+                    <p>Every executive decision influences the ones that follow. A vague strategic priority produces competing interpretations, which become conflicting departmental goals. These generate duplicated work, slower approvals and unnecessary coordination, until teams appear to execute poorly when they are simply responding to inconsistent direction.</p>
+                    <p>Unclear priorities fragment execution, and delayed decisions add to uncertainty across the organization. Conflicting objectives encourage departments to optimize for different outcomes, frequent changes of direction erode confidence and slow momentum, and weak governance allows small decision errors to compound into operational failures. Execution reflects the cumulative quality of hundreds of earlier decisions as well as the effort of the teams responsible for delivery.</p>
+                    <h2>Better decisions before execution</h2>
+                    <p>High-performing organizations succeed less by avoiding mistakes than by improving the quality of decisions before execution begins. That takes more than faster decision-making. It requires clear priorities, well-defined ownership and disciplined governance that allows difficult choices to be challenged before they become commitments.</p>
+                    <p>Amazon’s leadership principles illustrate the distinction. Separating reversible from irreversible decisions encourages leaders to match decision speed to decision risk. Instead of giving every choice equal weight, the organization recognizes that better decisions improve execution long before projects reach customers. Execution becomes faster because less time goes into correcting decisions that should have been resolved earlier.</p>
+                    <p>Organizations often review execution after projects finish, analyzing delivery timelines, operational efficiency and financial outcomes. Those reviews are valuable but often begin too late. The more revealing test is whether execution ever had a realistic chance of succeeding, given the decisions that shaped it. Leadership is responsible for creating the conditions in which execution becomes possible: teams execute, leaders determine what is worth executing, and the quality of that judgment defines the quality of the organization’s performance.</p>
+                    <h2>TEN Perspective</h2>
+                    <p>Every executive dashboard measures execution through revenue, margins, delivery timelines, customer satisfaction and operational performance. Leadership might do better to measure something less visible: the quality of the decisions that produced those outcomes. Execution is where organizations experience success or failure, and decision-making is where both are created.</p>
+                    <p>Before asking why a project failed, leaders could ask a harder question. If every execution failure in the organization could be traced back to one earlier decision, which decision would appear most often?</p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1575,6 +1543,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1605,116 +1574,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (6 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 6 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

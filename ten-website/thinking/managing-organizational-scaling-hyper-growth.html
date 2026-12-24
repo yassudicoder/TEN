@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="../thinking.html" class="blog-cat-pill">
-                        THINKING                    </a>
-                    <span class="blog-read-time">&bull; 0 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (0 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">Managing Organizational Scaling During Hyper-Growth</h1>
+                <p class="blog-dek">Fast growth multiplies the cost of coordination. Companies that scale well run the organization like a decoupled software system, with defined team interfaces, capped management layers and written decisions.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">09 Jul, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/external/pexels/pexels-photo-7964412__h600_w900.jpeg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/external/pexels/pexels-photo-7964412__h600_w900.jpeg" alt="Managing Organizational Scaling During Hyper-Growth" fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,119 +1481,27 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 0 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/external/pexels/pexels-photo-7964412__h600_w900.jpeg" alt="Managing Organizational Scaling During Hyper-Growth">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        <p class="text-dark m-0">Hyper-growth introduces an execution paradox: scaling an organization linearly to meet market demand inevitably increases coordination complexity exponentially. Successful organizations bypass this drag coefficient by treating organizational architecture as a decoupled software system, establishing rigorous interface contracts between business units to protect speed while preserving control planes.</p>
-
-<h4 class="mb-0">Operating Principles Under Tension</h4>
-<blockquote class="blockquote">
-    <p class="text-dark m-0 fs-22 fw-medium">"The primary tax on scaling is not capital; it is the latency of decisions when organizational boundaries become fluid."</p>
-    <p class="fs-7 mb-0">By <span class="text-dark">Operating Partner Insights</span></p>
-</blockquote>
-
-<ul class="list-unstyled ps-0 m-0">
-    <li>
-        <p class="text-dark m-0 fw-semi-bold">The Autonomy-Alignment Dilemma:<span class="text-600 fw-regular"> Unregulated decentralization creates functional silos and redundant infrastructure, while over-centralization introduces crippling bureaucratic latency. The optimal operating model treats teams as decoupled microservices with strictly defined inputs, outputs, and performance standards.</span></p>
-    </li>
-</ul>
-
-<h4 class="mb-0">Playbook Steps</h4>
-
-<p class="text-dark m-0 fw-bold">Step 1: Define API-Based Team Interfaces</p>
-<p class="text-dark m-0"><strong>Objective:</strong> Standardize inter-departmental dependencies to eliminate ad-hoc cross-functional meetings and coordination friction.</p>
-<p class="text-dark m-0"><strong>Action:</strong> Mandate every functional business unit to document and publish their operational interfaces: what inputs they accept, what deliverables they guarantee, and their standard SLA turnaround times. All cross-functional collaboration is restricted to these documented interfaces, penalizing unstructured coordination attempts.</p>
-<p class="text-dark m-0"><strong>Resource Requirement:</strong> 10% of engineering/product leadership time allocated to mapping operational APIs; no incremental software budget required.</p>
-<p class="text-dark m-0"><strong>Risk:</strong> Initial operational friction and resistance from teams accustomed to informal, relationship-based coordination loops.</p>
-<p class="text-dark m-0"><strong>Success Metric:</strong> A 40% reduction in recurring cross-functional alignment meetings within 45 days.</p>
-
-<p class="text-dark m-0 fw-bold">Step 2: Hard-Cap Span of Control and Layer Depth</p>
-<p class="text-dark m-0"><strong>Objective:</strong> Limit decision latency by preventing the proliferation of middle management layers.</p>
-<p class="text-dark m-0"><strong>Action:</strong> Impose a rigid structural rule: direct reports per manager must remain between 6 and 10, and organizational depth must not exceed 5 layers from the CEO. Any variance requires CFO-level approval based strictly on unit revenue contribution.</p>
-<p class="text-dark m-0"><strong>Resource Requirement:</strong> Standard HR Information System configuration to trigger automatic blocks on hiring outside these parameters.</p>
-<p class="text-dark m-0"><strong>Risk:</strong> Key individual contributors may experience career path friction, necessitating alternative technical or specialist tracks.</p>
-<p class="text-dark m-0"><strong>Success Metric:</strong> Organizational depth remains stable under 5 layers while headcount scales 2x.</p>
-
-<p class="text-dark m-0 fw-bold">Step 3: Implement Asynchronous Operating Templates</p>
-<p class="text-dark m-0"><strong>Objective:</strong> Transition decision-making from synchronous consensus-building to rapid written proposals.</p>
-<p class="text-dark m-0"><strong>Action:</strong> Ban PowerPoint for internal decision-making. Require written 2-page memos detailing the decision, operational impact, resource tradeoffs, and explicit risks, circulated 24 hours prior to meetings, dedicating meetings exclusively to debate and decisions.</p>
-<p class="text-dark m-0"><strong>Resource Requirement:</strong> Internal documentation repository and training for executives on narrative memo writing.</p>
-<p class="text-dark m-0"><strong>Risk:</strong> Executives with weak written communication skills can bottleneck decision channels.</p>
-<p class="text-dark m-0"><strong>Success Metric:</strong> Executive committee decision throughput increases by 50% measured by week-over-week logged approvals.</p>
-
-<h4 class="mb-0">When to Use This Playbook</h4>
-<ul class="list-unstyled ps-0 m-0">
-    <li><p class="text-dark m-0"><strong>Condition 1:</strong> Headcount growth exceeds 50% year-over-year while product shipping velocity or sales cycle conversion metrics degrade by more than 15%.</p></li>
-    <li><p class="text-dark m-0"><strong>Condition 2:</strong> Customer-facing issues take over 48 hours to resolve due to escalations crossing more than two functional management layers.</p></li>
-</ul>
-
-<h4 class="mb-0">Failure Signals</h4>
-<ul class="list-unstyled ps-0 m-0">
-    <li><p class="text-dark m-0"><strong>Signal 1:</strong> The average calendar time spent in alignment and update meetings by Director-level and above exceeds 30 hours per week.</p></li>
-    <li><p class="text-dark m-0"><strong>Signal 2:</strong> Emergence of duplicate internal tools, overlapping functional hiring, and contradictory divisional metrics.</p></li>
-</ul>
-
-<h4 class="mb-0">Case Examples</h4>
-<ul class="list-unstyled ps-0 m-0">
-    <li>
-        <p class="text-dark m-0 fw-semi-bold">Stripe:<span class="text-600 fw-regular"> Scaled its engineering and product org by formalizing internal "friction logs" and treating team interfaces like external APIs, allowing isolated product units to deploy updates independently without monolithic coordination.</span></p>
-    </li>
-    <li>
-        <p class="text-dark m-0 fw-semi-bold">Amazon:<span class="text-600 fw-regular"> Enforced the "two-pizza team" rule combined with strict single-threaded leadership, ensuring every team owned its entire stack, metrics, and resources without matrix dependencies.</span></p>
-    </li>
-</ul>
-
-<h4 class="mb-0">Common Mistakes</h4>
-<ul class="list-unstyled ps-0 m-0">
-    <li><p class="text-dark m-0"><strong>Mistake 1:</strong> Solving coordination drag by adding more program managers and coordinators, which increases organizational surface area and amplifies the coordination tax rather than streamlining the core system.</p></li>
-    <li><p class="text-dark m-0"><strong>Mistake 2:</strong> Delaying the transition from generalist to specialist roles, leading to blurred accountability where early-stage generalists bottleneck specialized operational execution as complexity scales.</p></li>
-</ul>
-
-<h4 class="mb-0">Execution Checklist</h4>
-<p class="text-dark m-0 fw-bold">Before</p>
-<ul class="list-unstyled ps-0 m-0">
-    <li>Conduct an organizational network analysis to map undocumented informal decision paths and dependency loops.</li>
-    <li>Freeze all non-essential middle-management headcount additions until span-of-control targets are mapped.</li>
-    <li>Audit all recurring meetings to identify and eliminate informational updates that can be converted to static reports.</li>
-</ul>
-<p class="text-dark m-0 fw-bold">During</p>
-<ul class="list-unstyled ps-0 m-0">
-    <li>Mandate the transition to written memos for all investments or strategic shifts exceeding $100,000.</li>
-    <li>Audit compliance with team interface contracts via bi-weekly friction reports submitted by downstream consumers.</li>
-    <li>Block any corporate structural change that introduces more than five layers of management.</li>
-</ul>
-<p class="text-dark m-0 fw-bold">After</p>
-<ul class="list-unstyled ps-0 m-0">
-    <li>Review organization-wide decision velocity metrics on a quarterly basis.</li>
-    <li>Re-evaluate the decoupled boundaries of business units as products or markets pivot to prevent systemic legacy silos.</li>
-    <li>Decommission legacy cross-functional task forces that have exceeded their primary mandate.</li>
-</ul>                    </p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>Hyper-growth creates an execution paradox: adding people in a straight line to meet market demand makes coordination exponentially more complex. Organizations that escape this drag treat their structure as a decoupled software system, with strict interface contracts between business units that protect speed while preserving central control.</p>
+                    <p>As Operating Partner Insights puts it, “The primary tax on scaling is not capital; it is the latency of decisions when organizational boundaries become fluid.” Unregulated decentralization produces functional silos and redundant infrastructure, while over-centralization brings crippling bureaucratic delay. The better model treats teams as decoupled microservices. Each has strictly defined inputs, outputs and performance standards.</p>
+                    <h2>Treat team interfaces like APIs</h2>
+                    <p>The first step standardizes dependencies between departments to end ad hoc cross-functional meetings. Every business unit publishes its operational interface: the inputs it accepts, the deliverables it guarantees and its standard SLA turnaround times. All cross-functional collaboration must run through these interfaces, and unstructured coordination is penalized.</p>
+                    <blockquote class="ten-pull"><p>The better model treats teams as decoupled microservices.</p></blockquote>
+                    <p>Mapping the interfaces takes 10% of engineering and product leadership time and no extra software budget. Teams used to informal, relationship-based coordination are likely to resist at first. The target is 40% fewer recurring cross-functional alignment meetings within 45 days.</p>
+                    <h2>Cap spans and layers</h2>
+                    <p>The second step caps middle-management layers to limit decision delays. Each manager has between 6 and 10 direct reports, and the organization is no more than 5 layers deep from the CEO. Exceptions need CFO-level approval based strictly on the unit’s revenue contribution, and a standard HR information system can block hiring outside these limits automatically.</p>
+                    <p>Key individual contributors may find their career paths blocked, so alternative technical or specialist tracks are needed. Success means depth stays under 5 layers while headcount scales by 2x.</p>
+                    <h2>Decide in writing</h2>
+                    <p>The third step replaces consensus-building meetings with quick written proposals. PowerPoint is banned for internal decisions. Instead, 2-page memos setting out the decision, operational impact, resource tradeoffs and explicit risks circulate 24 hours ahead, and meetings are kept for debate and decisions.</p>
+                    <p>This needs an internal documentation repository and memo-writing training for executives, and those who write poorly can become bottlenecks. Success is a 50% rise in the executive committee’s decision throughput, measured by approvals logged week over week.</p>
+                    <h2>When the playbook applies</h2>
+                    <p>The playbook fits when headcount grows more than 50% a year while product shipping velocity or sales-cycle conversion worsens by more than 15%. It also fits when customer-facing issues take more than 48 hours to resolve because escalations cross more than two functional management layers. Two signals show it failing: directors and above averaging more than 30 hours a week in alignment and update meetings, and duplicate internal tools, overlapping functional hiring and contradictory divisional metrics.</p>
+                    <p>Stripe scaled its engineering and product organization by formalizing internal “friction logs” and treating team interfaces like external APIs, so isolated product units could deploy updates independently without monolithic coordination. Amazon paired its “two-pizza team” rule with strict single-threaded leadership, so every team owned its entire stack, metrics and resources without matrix dependencies.</p>
+                    <p>A common mistake is adding program managers and coordinators to fix coordination drag, which enlarges the organization’s surface area and raises the coordination tax instead of streamlining the core system. Another is delaying the shift from generalist to specialist roles. Accountability blurs, and early-stage generalists become bottlenecks for specialized work once complexity grows.</p>
+                    <h2>Putting it into practice</h2>
+                    <p>Before starting, companies should run an organizational network analysis to map undocumented, informal decision paths and dependency loops. They should freeze non-essential middle-management hiring until span-of-control targets are mapped, and audit recurring meetings to turn informational updates into static reports.</p>
+                    <p>During the change, written memos are mandatory for any investment or strategic shift above $100,000. Bi-weekly friction reports from downstream teams check compliance with interface contracts, and any structural change that adds more than five layers of management is blocked. Afterwards, leaders should review decision velocity quarterly, redraw business-unit boundaries as products or markets shift so legacy silos do not form, and disband task forces that have outlived their mandate.</p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1657,6 +1542,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1687,116 +1573,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (0 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 0 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

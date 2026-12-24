@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="../brief.html" class="blog-cat-pill">
-                        BRIEF                    </a>
-                    <span class="blog-read-time">&bull; 4 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (4 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand</h1>
+                <p class="blog-dek">Seoul is reported to be weighing a 6.3-gigawatt gas plant in Encinal to serve AI data centers, but its Industry Ministry says talks with Washington are continuing.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">07 Sep, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/uploads/PROD_IMG_182__h_600_w_900.jpg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/uploads/PROD_IMG_182__h_600_w_900.jpg" alt="South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand" fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,40 +1481,14 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 4 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/uploads/PROD_IMG_182__h_600_w_900.jpg" alt="South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        
-    <p class="text-dark m-0"><b>Key Takeaway</b> :&nbsp;</p><p class="text-dark m-0">*<b> 6.3GW of potential new power</b>: The proposed Encinal, Texas project would add large-scale gas generation aimed at supporting growing electricity demand from AI data centres.</p><p class="text-dark m-0">* <b>Potential $22.3B commitment</b>: Korean media reported that Seoul and Washington had agreed on the investment size, although Reuters could not independently confirm the financing structure.</p><p class="text-dark m-0">* <b>AI is reshaping power investment:</b>&nbsp;The project illustrates how rapidly expanding data-centre loads are pushing investors toward dedicated generation and long-term power infrastructure.</p><p class="text-dark m-0">* <b>Deal status remains uncertain</b>: South Korea's Industry Ministry said negotiations are continuing and that parliamentary procedures would be required before any final commitment.</p><p class="text-dark m-0"><b>Full Briefing</b> :&nbsp;</p><p class="text-dark m-0">South Korea is reportedly considering a <b>$22.3 billion investment in a 6.3-gigawatt gas-fired power project in Encinal, Texas</b>, with the facility intended to help satisfy rising electricity demand from AI data centres. Korean media outlet Edaily reported the proposed investment, citing officials and politicians.</p><p class="text-dark m-0">The reported project would represent South Korea's first major U.S. investment under the countries' trade agreement, under which Seoul committed to <b>$350 billion of U.S. investment</b>&nbsp;in exchange for preferential tariffs on South Korean imports.</p><p class="text-dark m-0">But the most important qualification for TEN is that <b>this is not yet a confirmed $22.3 billion deal</b>. South Korea's Industry Ministry said the reports were inaccurate and that consultations with Washington are still underway. The ministry also said a final announcement would follow negotiations and required parliamentary procedures.</p><p class="text-dark m-0">The strategic signal is nevertheless significant: <b>AI data-centre expansion is increasingly becoming a power-generation investment story</b>.Texas has already been dealing with an enormous pipeline of data-centre electricity requests, prompting regulators to question whether some projects have sufficient funding or realistic development plans.</p><p class="text-dark m-0">For executives, the interesting question is therefore not simply whether Seoul ultimately commits $22.3 billion. It is whether the economics of AI infrastructure are increasingly forcing <b>technology, energy and sovereign capital to be planned as one investment system</b>.</p><ul class="list-unstyled ps-0 m-0"><li>
-            </li>
-        </ul>
-                        </p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>South Korea is considering a $22.3 billion investment in a 6.3-gigawatt gas-fired power project in Encinal, Texas, intended to help meet rising electricity demand from AI data centers, according to the Korean outlet Edaily, which cited officials and politicians. Korean media reported that Seoul and Washington had agreed on the size of the investment, though Reuters could not independently confirm the financing structure.</p>
+                    <p>The project would be South Korea’s first major US investment under the two countries’ trade agreement. Under that agreement, Seoul committed to $350 billion of US investment in exchange for preferential tariffs on South Korean imports.</p>
+                    <p>The investment is not yet confirmed. South Korea’s Industry Ministry said the reports were inaccurate and that consultations with Washington were still under way. It added that a final announcement would follow negotiations and the required parliamentary procedures.</p>
+                    <h2>Why it matters</h2>
+                    <p>Even unconfirmed, the project shows how AI data-center expansion is becoming a story about investment in power generation, as fast-growing data-center loads push investors toward dedicated generation and long-term power infrastructure. Texas already faces an enormous pipeline of electricity requests from data centers, and regulators have questioned whether some projects have enough funding or realistic development plans.</p>
+                    <p>Whether or not Seoul commits the full $22.3 billion, the economics of AI infrastructure may increasingly force technology, energy and sovereign capital to be planned as one investment system.</p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1579,6 +1530,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1609,116 +1561,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (4 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 4 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

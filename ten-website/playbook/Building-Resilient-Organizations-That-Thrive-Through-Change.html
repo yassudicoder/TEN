@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="https://theexecutivenarrative.com/playbook" class="blog-cat-pill">
-                        PLAYBOOK                    </a>
-                    <span class="blog-read-time">&bull; 5 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (5 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">Building Resilient Organizations That Thrive Through Change</h1>
+                <p class="blog-dek">Established companies that fail under disruption are usually too rigid to adapt. Five practices drawn from Microsoft, Adobe, Netflix, IBM and Amazon show how to build change into the way a business runs.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">15 Aug, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/uploads/PROD_IMG_128__h_600_w_900.jpg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/uploads/PROD_IMG_128__h_600_w_900.jpg" alt="Building Resilient Organizations That Thrive Through Change" fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,40 +1481,34 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 5 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/uploads/PROD_IMG_128__h_600_w_900.jpg" alt="Building Resilient Organizations That Thrive Through Change">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        
-    <p class="text-dark m-0"><b>Executive Snapshot</b></p><p class="text-dark m-0">•	Objective: Build an adaptive operating architecture that turns market disruption into a catalyst for operational growth and competitive differentiation.</p><p class="text-dark m-0">•	Best Fit: Mature Enterprises, Legacy Industry Leaders, Tech Multinationals, Mid-Market Scaling Companies.</p><p class="text-dark m-0">•	Avoid If: Pre-product/market fit startups or single-product businesses with no market presence to defend or evolve.</p><p class="text-dark m-0">•	Research Base: Synthesizes core strategies from Microsoft, Adobe, Netflix, IBM, and Amazon.</p><p class="text-dark m-0">•	Executive Takeaway: Learn five operational plays that enable organizations to anticipate disruption, pivot business models, and build systemic resilience.</p><p class="text-dark m-0"><b>Why This Strategy Exists</b></p><p class="text-dark m-0">Most enterprise failures are not caused by bad strategy; they are caused by operational rigidity.</p><p class="text-dark m-0">When companies achieve market dominance, their core operating systems optimize for efficiency, risk reduction, and incremental profit extraction. While this maximizes short-term margins, it creates structural inertia. When technological shifts or macroeconomic shocks arrive, legacy processes actively resist necessary adaptation.</p><p class="text-dark m-0">Resilience is not about surviving a shock; it is about transforming through it.</p><p class="text-dark m-0">Companies that treat disruption as an unexpected crisis respond reactively—cutting costs, delaying innovation, and defending legacy revenue streams until it is too late. By contrast, resilient organizations institutionalize continuous adaptation into their capital allocation, culture, and architecture.</p><p class="text-dark m-0">Exceptional organizations design resilience into their operational DNA. They treat market disruption as an operational opportunity to reallocate capital, cannibalize outdated legacy lines, and widen their competitive moat.</p><p class="text-dark m-0"><b>THE PLAYBOOK</b></p><p class="text-dark m-0"><b>PLAY ONE: Cannibalize Legacy Business Models Before Competitors Do</b></p><p class="text-dark m-0">Objective: Systematically transition resources away from declining legacy cash cows to fuel emerging growth platforms.</p><p class="text-dark m-0">Executive Problem: Organizations naturally protect profitable legacy revenue streams. Reluctance to disrupt existing business models creates an innovation dilemma, leaving the market open for disruptive competitors.</p><p class="text-dark m-0">Why It Works: Proactively shifting resources toward next-generation models protects market dominance and captures long-term industry value.</p><p class="text-dark m-0">How Exceptional Organizations Execute It:</p><p class="text-dark m-0">•	Adobe boldly eliminated its high-margin packaged software (Creative Suite) to pivot 100% to a cloud subscription model (Creative Cloud), securing compounding recurring revenue.</p><p class="text-dark m-0">•	Netflix dismantled its core DVD-by-mail business to invest aggressively in streaming, and later pivoted from streaming distribution to original content production.</p><p class="text-dark m-0">•	IBM continuously exited legacy hardware and IT services businesses to reallocate capital into cloud, AI, and hybrid cloud infrastructure.</p><p class="text-dark m-0">Implementation: Conduct annual portfolio audits. Establish explicit milestones for shifting engineering and sales capital from legacy lines to growth platforms.</p><p class="text-dark m-0">Success Indicators:</p><p class="text-dark m-0">•	Percentage of revenue generated by new growth platforms increases yearly.</p><p class="text-dark m-0">•	Resource allocation shifts from legacy cash cows to strategic growth bets.</p><p class="text-dark m-0">•	Market share expands in next-generation industry segments.</p><p class="text-dark m-0"><b>PLAY TWO: Decouple Organizational Core from Emerging Bets</b></p><p class="text-dark m-0">Objective: Protect exploratory initiatives from legacy corporate bureaucracy and short-term margin pressures.</p><p class="text-dark m-0">Executive Problem: Applying legacy metrics, approval processes, and margin targets to new business units suffocates early-stage innovation before it achieves product-market fit.</p><p class="text-dark m-0">Why It Works: Autonomous units with tailored operational frameworks can innovate with speed while leveraging the capital strength of the parent enterprise.</p><p class="text-dark m-0">How Exceptional Organizations Execute It:</p><p class="text-dark m-0">•	Microsoft rearchitected its organizational culture under Satya Nadella, pivoting from Windows-centric divisional silos to a unified, cloud-first Azure ecosystem.</p><p class="text-dark m-0">•	Amazon incubated AWS as an autonomous internal platform, allowing it to operate with distinct speed and infrastructure before commercialization.</p><p class="text-dark m-0">•	Adobe established dedicated, specialized teams to drive digital experience and AI capabilities independently from core desktop software teams.</p><p class="text-dark m-0">Implementation: Establish separate governance, funding pools, and performance metrics for exploratory initiatives, isolating them from core operational demands.</p><p class="text-dark m-0">Success Indicators:</p><p class="text-dark m-0">•	Exploratory units maintain independent development and go-to-market cadences.</p><p class="text-dark m-0">•	New initiatives achieve faster cycle times and feature iterations.</p><p class="text-dark m-0">•	Legacy operational overhead does not slow emerging business units.</p><p class="text-dark m-0"><b>PLAY THREE: Institutionalize Continuous Upskilling and Cultural Mindset Shifts</b></p><p class="text-dark m-0">Objective: Transform workforce capabilities and leadership culture to match evolving technological paradigms.</p><p class="text-dark m-0">Executive Problem: Technological pivots fail when employee skills and leadership mindsets remain anchored to legacy platforms and outdated methods.</p><p class="text-dark m-0">Why It Works: Building a continuous learning culture transforms human capital into a adaptable driver of strategic transformation.</p><p class="text-dark m-0">How Exceptional Organizations Execute It:</p><p class="text-dark m-0">•	Microsoft shifted its corporate culture from a 'know-it-all' mindset to a 'learn-it-all' culture, powering its massive cloud and AI transformation.</p><p class="text-dark m-0">•	Amazon manages workforce evolution through structured internal upskilling programs, constantly retraining talent for cloud, logistics, and automation roles.</p><p class="text-dark m-0">•	IBM manages continuous skills transformation across hundreds of thousands of employees through mandatory technical credentials and learning paths.</p><p class="text-dark m-0">Implementation: Audit workforce capabilities against 3-year strategic roadmaps. Dedicate fixed annual budget to structured, measurable technical upskilling.</p><p class="text-dark m-0">Success Indicators:</p><p class="text-dark m-0">•	High employee completion rates on strategic technical upskilling tracks.</p><p class="text-dark m-0">•	Internal talent fills a majority of roles in new growth divisions.</p><p class="text-dark m-0">•	Leadership evaluations include talent development metrics.</p><p class="text-dark m-0"><b>PLAY FOUR: Maintain Optionality Through Flexible Infrastructure</b></p><p class="text-dark m-0">Objective: Design modular operational and technical architectures that lower the cost of operational pivots.</p><p class="text-dark m-0">Executive Problem: Rigid, monolithic technical architectures and long-term locked commitments restrict agility, making operational changes prohibitively expensive.</p><p class="text-dark m-0">Why It Works: Modular systems (microservices, cloud infrastructure, flexible vendor contracts) allow fast re-platforming when market conditions shift.</p><p class="text-dark m-0">How Exceptional Organizations Execute It:</p><p class="text-dark m-0">•	Netflix migrated its entire infrastructure to the public cloud and built microservices architecture to withstand massive scale and global expansion.</p><p class="text-dark m-0">•	Amazon built reusable internal API services that allowed rapid deployment of new business lines (FBA, Prime Video, AWS).</p><p class="text-dark m-0">•	Microsoft rebuilt its core enterprise software suite into cloud-native SaaS APIs, enabling seamless updates and cross-platform integrations.</p><p class="text-dark m-0">Implementation: Require all new IT and operational systems to adhere to modular, API-first architecture standards, reducing technical complexity.</p><p class="text-dark m-0">Success Indicators:</p><p class="text-dark m-0">•	System integration and migration cycle times drop significantly.</p><p class="text-dark m-0">•	Fixed infrastructure overhead is converted into variable cloud models.</p><p class="text-dark m-0">•	New services deploy in days or weeks rather than months.</p><p class="text-dark m-0"><b>PLAY FIVE: Maintain Balance-Sheet Strength to Capitalize on Crises</b></p><p class="text-dark m-0">Objective: Preserve financial liquidity and disciplined capital allocation to acquire assets and market share during downturns.</p><p class="text-dark m-0">Executive Problem: Over-leveraged organizations are forced into defensive cost-cutting during downturns, sacrificing R&amp;D and losing strategic ground to resilient competitors.</p><p class="text-dark m-0">Why It Works: Strong liquidity provides structural resilience, allowing organizations to invest offensively while competitors are constrained.</p><p class="text-dark m-0">How Exceptional Organizations Execute It:</p><p class="text-dark m-0">•	Microsoft leveraged cash reserves to acquire GitHub, LinkedIn, and Nuance, expanding its enterprise ecosystem during market shifts.</p><p class="text-dark m-0">•	Adobe utilized strong operating cash flows during macroeconomic shifts to fund strategic cloud and SaaS acquisitions.</p><p class="text-dark m-0">•	Amazon consistently reinvests operating cash flow into logistics, cloud infrastructure, and AI hardware during economic contractions.</p><p class="text-dark m-0">Implementation: Maintain strict liquidity reserves and conservative leverage ratios. Establish a strategic M&amp;A and investment thesis ready to execute during market dislocations.</p><p class="text-dark m-0">Success Indicators:</p><p class="text-dark m-0">•	R&amp;D spend remains stable or grows during industry downturns.</p><p class="text-dark m-0">•	Opportunistic acquisitions are executed during market contractions.</p><p class="text-dark m-0">•	Financial liquidity buffers protect against revenue volatility.</p><p class="text-dark m-0"><b>Common Implementation Mistakes</b></p><p class="text-dark m-0">•	Defending Legacy Revenue at All Costs: Delaying necessary business pivots to protect short-term margins, leaving the door open for competitors.</p><p class="text-dark m-0">•	Applying Legacy Metrics to Emerging Bets: Evaluating new growth initiatives using traditional mature-business margin metrics.</p><p class="text-dark m-0">•	Treating Resilience as Cost-Cutting: Equating organizational resilience with budget reductions rather than strategic capital reallocation.</p><p class="text-dark m-0">•	Neglecting Talent and Mindset Upskilling: Attempting business model transformations without updating employee skills and leadership culture.</p><p class="text-dark m-0">•	Over-Leveraging Balance Sheets: Operating with thin liquidity, forcing defensive postures during market shifts.</p><p class="text-dark m-0"><b>Executive Scorecard</b></p><p class="text-dark m-0">Evaluate your leadership team against these 5 diagnostic questions:</p><p class="text-dark m-0">1. Cannibalization Readiness: Is your organization actively investing in growth platforms that could replace your core revenue lines?</p><p class="text-dark m-0">2. Autonomous Governance: Do emerging business bets operate with independent metrics and decision speed?</p><p class="text-dark m-0">3. Skill Alignment: Is your workforce upskilling program explicitly tied to 3-year strategic growth areas?</p><p class="text-dark m-0">4. Modular Architecture: Are IT and operational systems built on flexible, modular architecture that supports rapid pivoting?</p><p class="text-dark m-0">5. Balance-Sheet Liquidity: Do cash reserves and debt structures allow aggressive investment during industry contractions?</p><p class="text-dark m-0"><b>TEN Principle</b></p><p class="text-dark m-0">Exceptional organizations do not survive disruption through passive defensive endurance. They thrive because they build operating systems where change is expected, capital is dynamically reallocated, and technological shifts are leveraged as growth catalysts.</p><p class="text-dark m-0">Stability comes from adaptability, not rigidity. When an enterprise embraces proactive business cannibalization, decouples emerging bets, continuously upskills talent, maintains modular architecture, and protects balance-sheet optionality, disruption ceases to be a threat and becomes an insurmountable strategic advantage.</p><p class="text-dark m-0"><br></p><ul class="list-unstyled ps-0 m-0"><li>
-            </li>
-        </ul>
-                        </p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>Most enterprise failures are caused less by bad strategy than by operational rigidity. Once a company dominates its market, its operating systems are tuned for efficiency, lower risk and incremental profit. That maximizes short-term margins but creates structural inertia, and when a technological shift or a macroeconomic shock arrives, legacy processes resist the changes it demands.</p>
+                    <p>Companies that treat disruption as an unexpected crisis respond by cutting costs, delaying innovation and defending legacy revenue until it is too late. Many mistake budget cuts for resilience, which depends on reallocating capital strategically. Resilient organizations build continuous adaptation into capital allocation, culture and architecture. They use disruption as an occasion to reallocate capital, cannibalize outdated product lines and widen their competitive moat. For them, resilience means coming through a shock transformed.</p>
+                    <p>The aim is an operating model adaptive enough to turn market disruption into growth and competitive differentiation. The approach suits mature enterprises, legacy industry leaders, technology multinationals and mid-market companies that are scaling. It fits poorly with startups that have yet to find product-market fit and with single-product businesses that have no market position to defend or evolve. The five practices below are meant to help a company anticipate disruption, change its business model when needed and build resilience into the whole system.</p>
+                    <h2>Replacing the old business first</h2>
+                    <p>Organizations naturally protect profitable legacy revenue. Their reluctance to disrupt a working business model creates an innovation dilemma, and companies that delay a necessary change to protect short-term margins leave the market open to disruptive competitors. The first practice is to move resources deliberately from declining cash cows to emerging growth platforms, which protects market leadership and captures long-term value in the industry.</p>
+                    <p>Adobe dropped Creative Suite, its high-margin packaged software, and moved 100% to a cloud subscription model, Creative Cloud, which brought it compounding recurring revenue. Netflix dismantled its core DVD-by-mail business to invest heavily in streaming, and later moved from distributing content to producing its own. IBM has repeatedly exited legacy hardware and IT services businesses to put capital into cloud, AI and hybrid cloud infrastructure.</p>
+                    <p>In practice this calls for an annual portfolio audit and explicit milestones for shifting engineering and sales resources from legacy lines to growth platforms. Progress shows up as a share of revenue from new platforms that rises every year, a steady shift of resources toward strategic growth bets and a larger market share in next-generation segments.</p>
+                    <h2>Separate rules for new ventures</h2>
+                    <p>The second practice protects exploratory work from corporate bureaucracy and short-term margin pressure. Holding a new unit to legacy metrics, approval processes and margin targets smothers it before it reaches product-market fit. Autonomous units with operating rules of their own can move quickly while still drawing on the capital strength of the parent.</p>
+                    <p>Amazon incubated AWS as an autonomous internal platform, which let it work at its own speed and on its own infrastructure before it was commercialized. Adobe set up dedicated, specialized teams to build digital-experience and AI capabilities apart from its core desktop software teams. Microsoft, under Satya Nadella, rebuilt its organizational culture, moving from Windows-centric divisional silos to a unified, cloud-first Azure ecosystem.</p>
+                    <blockquote class="ten-pull"><p>Holding a new unit to legacy metrics, approval processes and margin targets smothers it before it reaches product-market fit.</p></blockquote>
+                    <p>Exploratory initiatives therefore need their own governance, funding pools and performance metrics, kept apart from the operating demands of the core business. The test is whether these units hold to their own development and go-to-market cadences, iterate faster than the core and escape the drag of legacy overhead.</p>
+                    <h2>Skills and systems built for change</h2>
+                    <p>A change of technology fails when employee skills and leadership habits stay anchored to old platforms and methods. The third practice is to make learning continuous, so that the workforce becomes an adaptable driver of strategic change. Microsoft moved its culture from a “know-it-all” mindset to a “learn-it-all” one, a shift that powered its large cloud and AI transformation.</p>
+                    <p>Amazon manages the evolution of its workforce through structured internal upskilling programs that retrain staff for cloud, logistics and automation roles. IBM manages continuous skills renewal across hundreds of thousands of employees through mandatory technical credentials and learning paths.</p>
+                    <p>Companies adopting the practice should audit workforce capabilities against 3-year strategic roadmaps and set a fixed annual budget for structured, measurable technical training. Success means high completion rates on strategic technical courses, internal candidates filling most roles in new growth divisions and leadership reviews that count talent development.</p>
+                    <p>The fourth practice keeps options open through flexible infrastructure. Rigid, monolithic technology and long locked-in commitments make operational change prohibitively expensive. Modular systems, such as microservices, cloud infrastructure and flexible vendor contracts, allow a company to re-platform quickly when market conditions shift.</p>
+                    <p>Netflix moved its entire infrastructure to the public cloud and built a microservices architecture to withstand massive scale and global expansion. Amazon built reusable internal API services that let it deploy new business lines quickly, including FBA, Prime Video and AWS. Microsoft rebuilt its core enterprise software suite as cloud-native SaaS APIs, which made updates and cross-platform integration easier.</p>
+                    <p>The working rule is that every new IT and operational system must follow modular, API-first standards, which reduces technical complexity. The results should be much shorter integration and migration cycles, fixed infrastructure costs converted into variable cloud models, and new services deployed in days or weeks instead of months.</p>
+                    <h2>Cash for the downturn</h2>
+                    <p>Heavily indebted organizations are forced into defensive cost-cutting during a downturn, sacrificing R&amp;D and losing ground to stronger competitors. The fifth practice is to preserve liquidity and allocate capital with discipline, so that a company can buy assets and market share while rivals are constrained. Strong liquidity gives it the structural resilience to invest on the offensive.</p>
+                    <p>Microsoft used its cash reserves to acquire GitHub, LinkedIn and Nuance, expanding its enterprise ecosystem as markets shifted. Adobe used strong operating cash flow during macroeconomic swings to fund cloud and SaaS acquisitions. Amazon consistently reinvests operating cash flow in logistics, cloud infrastructure and AI hardware during economic contractions.</p>
+                    <p>This requires strict liquidity reserves, conservative debt ratios and a strategic M&amp;A and investment thesis that is ready to execute when markets dislocate. A company that does it well keeps R&amp;D spending stable or rising through industry downturns, makes opportunistic acquisitions while markets contract and holds liquidity buffers that protect it against volatile revenue.</p>
+                    <h2>TEN Principle</h2>
+                    <p>Exceptional organizations thrive through disruption because they build operating systems in which change is expected, capital is reallocated as conditions move and technological shifts become sources of growth. Stability comes from adaptability. A company that cannibalizes its own business before competitors do, separates emerging bets from the core, keeps upskilling its people, maintains modular architecture and protects the flexibility of its balance sheet turns disruption from a threat into an insurmountable strategic advantage.</p>
+                    <p>A leadership team can test itself against 5 diagnostic questions: whether the organization is investing in growth platforms that could replace its core revenue lines; whether emerging bets run on independent metrics and decision speed; whether workforce upskilling is tied explicitly to 3-year strategic growth areas; whether IT and operational systems rest on flexible, modular architecture that supports rapid change; and whether cash reserves and debt structures allow aggressive investment during industry contractions.</p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1579,6 +1550,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1609,116 +1581,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (5 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 5 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

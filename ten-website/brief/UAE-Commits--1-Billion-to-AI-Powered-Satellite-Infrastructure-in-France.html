@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="../brief.html" class="blog-cat-pill">
-                        BRIEF                    </a>
-                    <span class="blog-read-time">&bull; 5 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (5 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France</h1>
+                <p class="blog-dek">Marlan Space, backed by IHC, is financing a 50-satellite constellation from Loft Orbital that will analyze imagery in orbit using Mistral AI models and Nvidia chips.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">09 Sep, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/uploads/PROD_IMG_188__h_600_w_900.jpg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/uploads/PROD_IMG_188__h_600_w_900.jpg" alt="UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France" fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,36 +1481,16 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 5 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/uploads/PROD_IMG_188__h_600_w_900.jpg" alt="UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        <div><b>Key Takeaways</b> :&nbsp;</div><div>* <b>$1B infrastructure commitment</b>: Marlan Space, backed by UAE investment group IHC, is financing the 50-satellite constellation and related launches.</div><div>* <b>AI moves into orbit</b>: Instead of sending raw satellite data to Earth for processing, AI agents will analyse imagery directly in space and potentially generate alerts within seconds.</div><div>* <b>Strategic technology stack</b>: French AI company Mistral AI will provide the AI model layer, while Nvidia supplies the computing chips.</div><div>* <b>UAE builds physical capability</b>: Satellites will be assembled in Abu Dhabi through Orbitworks, the Loft–Marlan joint venture established to develop regional satellite-production capabilities.</div><div><b>Full Briefing</b> :&nbsp;</div><div>The UAE is putting <b>$1 billion of capital behind an AI-native space infrastructure platform</b>, linking Gulf capital with French AI and European space capabilities.</div><div>The project, developed by Loft Orbital and financed by Marlan Space, will deploy <b>50 satellites capable of processing data directly in orbit</b>. Rather than transmitting imagery back to Earth before analysis, onboard AI can identify events such as fires, infrastructure activity or other predefined signals and issue alerts almost immediately.</div><div>The technology stack is deliberately international: <b>Mistral AI</b>&nbsp;provides the AI layer, <b>Nvidia</b>&nbsp;supplies the computing hardware, Loft Orbital provides the satellite infrastructure and operations, while the satellites are assembled in Abu Dhabi through Orbitworks.</div><div>The commercial significance extends beyond satellite manufacturing. The constellation is intended to serve French, European and Emirati customers, with applications spanning infrastructure monitoring, Earth observation and other high-value intelligence requirements. The project already has contracts with several government entities, although the companies have not publicly identified them.</div><div>For the UAE, this represents a shift from <b>investing in individual technologies toward building strategic technology infrastructure</b>. Marlan Space had already established Orbitworks with Loft Orbital, including a 50,000-square-foot Abu Dhabi facility, creating a foundation for local satellite production and mission operations.</div><div>For France and Europe, the transaction provides substantial external capital for a space-and-AI capability at a time when European companies are seeking greater capacity in both sectors. The announcement also comes as Paris hosts the International Space Summit, where European space infrastructure and competitiveness are major themes.</div><div><br></div><div>Source : <a href="https://www.lemonde.fr/en/economy/article/2026/09/09/uae-commits-1-billion-to-french-space-ai-project_6757342_19.html?utm_">https://www.lemonde.fr/en/economy/article/2026/09/09/uae-commits-1-billion-to-french-space-ai-project_6757342_19.html?utm_</a></div></p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>The UAE is putting $1 billion behind an AI-native space infrastructure platform that links Gulf capital with French AI and European space capabilities. Marlan Space, backed by the UAE investment group IHC, is financing the 50-satellite constellation, developed by Loft Orbital, and its launches.</p>
+                    <p>The satellites will process data in orbit instead of sending raw imagery to Earth for analysis. AI agents on board will identify events such as fires, infrastructure activity or other predefined signals and could issue alerts within seconds.</p>
+                    <p>The technology stack is deliberately international. French company Mistral AI will provide the AI models and Nvidia the computing chips, while Loft Orbital supplies the satellite infrastructure and operations. The satellites will be assembled in Abu Dhabi by Orbitworks, the joint venture between Loft and Marlan set up to develop satellite production in the region.</p>
+                    <p>The constellation is meant to serve French, European and Emirati customers, with uses in infrastructure monitoring, Earth observation and other high-value intelligence work. The project already has contracts with several government entities, which the companies have not named publicly.</p>
+                    <h2>Why it matters</h2>
+                    <p>For the UAE, the deal marks a shift from investing in individual technologies toward building strategic technology infrastructure. Marlan had already set up Orbitworks with Loft Orbital, including a 50,000-square-foot facility in Abu Dhabi, laying a foundation for local satellite production and mission operations.</p>
+                    <p>For France and Europe, the deal brings substantial outside capital into a space-and-AI capability at a time when European companies want more capacity in both sectors. The announcement comes as Paris hosts the International Space Summit, where European space infrastructure and competitiveness are major themes.</p>
+                    <p class="ten-source">Source: <a href="https://www.lemonde.fr/en/economy/article/2026/09/09/uae-commits-1-billion-to-french-space-ai-project_6757342_19.html">Le Monde</a></p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1575,6 +1532,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1605,116 +1563,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (5 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 5 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

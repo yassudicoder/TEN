@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
 </head>
 
@@ -1447,51 +1449,26 @@
             <!-- ==============================================
                  LEFT COLUMN: MAIN ARTICLE (Matches Index width)
                  ============================================== -->
-            <div class="col-xl-8 col-lg-10 col-12 mx-auto">
+            <div class="col-12">
 
-                <!-- Category Pill & Read Time & Top Quick Play -->
-                <div class="blog-meta-top">
-                    <a href="https://theexecutivenarrative.com/room" class="blog-cat-pill">
-                        ROOM                    </a>
-                    <span class="blog-read-time">&bull; 0 min read</span>
-                    
-                    <!-- Top Play Button -->
-                    <button type="button" class="blog-top-play-pill" id="blogTopPlayBtn" aria-label="Listen to Audio Brief">
-                        <svg class="top-play-icon" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                        <svg class="top-pause-icon d-none" viewBox="0 0 24 24">
-                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                        </svg>
-                        <span id="blogTopPlayLabel">Listen (0 min)</span>
-                    </button>
-                </div>
 
                 <!-- Headline & Subtitle -->
                 <h1 class="blog-headline" id="articleHeadline">The Innovation Pipeline Fallacy</h1>
+                <p class="blog-dek">Big innovation pipelines are sold as a hedge against disruption. More often they swamp a company’s capacity to choose and shelter managers from accountability.</p>
                 <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
 
-                <!-- Author & Engagement Bar -->
-                <div class="blog-engagement-bar">
-                    <div class="blog-author-block">
-                        <div class="blog-author-avatar">
-                            <img src="../assets/imgs/brand/apple-touch-icon.png" alt="">
-                        </div>
-                        <div>
-                            <p class="blog-author-name">The Executive Narrative</p>
-                            <p class="blog-publish-date">07 Jul, 2026</p>
-                        </div>
-                    </div>
-
-                    <div class="blog-actions-right">
 
 
-                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later">
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/external/pexels/pexels-photo-36712887__h600_w900.jpeg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/external/pexels/pexels-photo-36712887__h600_w900.jpeg" alt="The Innovation Pipeline Fallacy" fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </button>
-
                         <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
                             <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"></circle>
@@ -1504,78 +1481,24 @@
                     </div>
                 </div>
 
-                <!-- Prominent Executive Audio Narration Bar -->
-                <div class="blog-narration-bar">
-                    <div class="blog-narration-left">
-                        <button type="button" class="blog-narration-play-btn" id="blogMainPlayBtn" aria-label="Toggle audio briefing">
-                            <svg class="main-play-icon" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <svg class="main-pause-icon d-none" viewBox="0 0 24 24">
-                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-                            </svg>
-                        </button>
-                        <div>
-                            <h5 class="blog-narration-title" id="blogNarrationTitle">Executive Audio Narration</h5>
-                            <p class="blog-narration-sub" id="blogNarrationSub">Listen to high-signal briefing &bull; 0 min read</p>
-                        </div>
-                    </div>
-                    <div class="blog-soundwave d-none" id="blogSoundWave" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Featured Visual -->
-                <div class="blog-featured-wrap">
-                    <img src="../assets/imgs/external/pexels/pexels-photo-36712887__h600_w900.jpeg" alt="The Innovation Pipeline Fallacy">
-                </div>
-
                 <!-- Article Content Body with Drop Cap -->
-                <article class="blog-body" id="articleBody">
-                    <p class="blog-drop-cap">
-                        <h4 class="mb-3">The Assumption</h4>
-<p class="text-dark m-0 mb-4">Experienced leaders often believe that sustained innovation is a volume game. The logic seems bulletproof: to find a few transformational breakthroughs, an organization must build a massive, hyper-active pipeline of ideas, pilots, and early-stage initiatives. By funding a broad portfolio of projects and encouraging grassroots experimentation, companies assume they increase their statistical probability of capturing the next market shift. This "top-of-the-funnel" optimization is championed as the ultimate hedge against disruption, ensuring that no viable opportunity is overlooked.</p>
-
-<h4 class="mb-3">The Tension</h4>
-<p class="text-dark m-0 mb-4">However, maximizing pipeline volume often produces the opposite of innovation: institutional paralysis. As the number of active projects increases, the cognitive and operational load on the enterprise scales exponentially. The critical bottleneck is rarely a shortage of good ideas; it is a severe deficit of selection capacity. When everything is deemed a potential future engine of growth, strategic focus dissolves. Instead of accelerating breakthroughs, a crowded pipeline starves promising initiatives of the concentrated capital, elite talent, and executive attention required to cross the chasm from proof-of-concept to commercial scale.</p>
-
-<h4 class="mb-3">The Pattern</h4>
-<p class="text-dark m-0 mb-4">In mature markets, a distinct cycle repeats. An incumbent organization, fearing stagnation or technological obsolescence, launches an aggressive innovation agenda. They establish incubators, host hackathons, and greenlight dozens of pilot programs across business units. For a season, activity is mistaken for progress. Press releases are drafted, and internal engagement metrics spike. But as these initiatives mature, they inevitably collide with the realities of resource allocation. Because the organization lacks a rigorous, dispassionate mechanism to kill projects that are merely "good," mediocrity accumulates. Middle managers learn to protect their pet projects by rebranding routine operational improvements as "disruptive innovations." The corporate center becomes a holding company for dozens of sub-scale projects, none of which possess the escape velocity to move the needle on the P&L.</p>
-
-<blockquote class="blockquote my-4">
-    <p class="text-dark m-0 fs-22 fw-medium">"The illusion of progress is far easier to manage than the discipline of elimination."</p>
-    <p class="fs-7 mb-0">By <span class="text-dark">The Executive Narrative</span></p>
-</blockquote>
-
-<h4 class="mb-3">The Hidden Dynamic</h4>
-<p class="text-dark m-0 mb-4">The hidden dynamic at play is the decoupling of prestige from commercial accountability. Within large organizations, launching a new "innovation initiative" carries immense political capital, while killing a project is viewed as a career-limiting admission of failure. Consequently, a parallel economy emerges. Managers build empires not by scaling proven businesses, but by accumulating early-stage, low-risk projects. Because these initiatives are situated in the nebulous category of "long-term exploration," they are insulated from immediate market metrics. This creates a powerful, perverse incentive: it is safer to perpetually prototype than to launch and risk market validation. The pipeline becomes a mechanism for delaying accountability, where the appearance of forward momentum shields leaders from the brutal disciplines of the core business.</p>
-
-<h4 class="mb-3">Second-Order Effects</h4>
-<ul class="list-unstyled ps-0 m-0 mb-4">
-    <li class="mb-2">
-        <p class="text-dark m-0 fw-semi-bold">Talent Fragmentation: <span class="text-600 fw-regular">Elite engineering and operational resources are diluted across dozens of speculative projects rather than concentrated on existential priorities.</span></p>
-    </li>
-    <li class="mb-2">
-        <p class="text-dark m-0 fw-semi-bold">Core Deterioration: <span class="text-600 fw-regular">Marginal capital is diverted to fund unviable edge-cases, leaving the core cash-cow vulnerable to competitors focused on pure-play optimization.</span></p>
-    </li>
-    <li class="mb-2">
-        <p class="text-dark m-0 fw-semi-bold">Pilot Fatigue: <span class="text-600 fw-regular">Frontline employees and customers become cynical, exhausted by the continuous deployment of half-baked, short-lived initiatives that never scale.</span></p>
-    </li>
-    <li class="mb-2">
-        <p class="text-dark m-0 fw-semi-bold">Metric Substitution: <span class="text-600 fw-regular">The governance framework quietly shifts from measuring strategic outcomes (market share, ROI) to tracking superficial activity-based input metrics (number of ideas generated).</span></p>
-    </li>
-</ul>
-
-<h4 class="mb-3">Questions That Matter</h4>
-<ul class="list-unstyled ps-0 m-0 mb-4">
-    <li class="mb-2"><p class="text-dark m-0">• How many of our active innovation initiatives have a realistic path to generating 10% of our core revenue within three years?</p></li>
-    <li class="mb-2"><p class="text-dark m-0">• Are we funding new initiatives to solve urgent customer needs, or to signal modern agility to the board and public markets?</p></li>
-    <li class="mb-2"><p class="text-dark m-0">• What is the actual political cost in our organization of terminating a project that is performing moderately well but lacks breakthrough scale?</p></li>
-    <li class="mb-2"><p class="text-dark m-0">• If we were forced to cut our R&D budget by 50% tomorrow, which single initiative would we protect with the remaining resources?</p></li>
-</ul>
-
-<h4 class="mb-3">Executive Reflection</h4>
-<p class="text-dark m-0">True innovation is rarely an additive exercise; it is fundamentally subtractive. The most disciplined leaders recognize that a pipeline's strength is measured not by how many concepts enter it, but by the speed and ruthlessness with which they are filtered out. Protecting the future of the enterprise requires more than the imagination to start new things—it demands the institutional courage to kill the good to make room for the exceptional.</p>                    </p>
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>Many experienced leaders treat sustained innovation as a volume game. To find a few transformational breakthroughs, the reasoning goes, a company must build a large and busy pipeline of ideas, pilots and early-stage initiatives. Funding a broad portfolio and grassroots experimentation should raise the statistical odds of catching the next market shift, and this “top-of-the-funnel” approach is championed as the best hedge against disruption, one that leaves no viable opportunity overlooked.</p>
+                    <h2>Too many projects, too little choice</h2>
+                    <p>Maximizing the volume of a pipeline often produces the opposite of innovation: institutional paralysis. As the number of active projects rises, the cognitive and operational load on the company grows exponentially. The binding constraint is a severe shortage of capacity to select among ideas, which are rarely scarce.</p>
+                    <p>When everything is treated as a possible future engine of growth, strategic focus dissolves. A crowded pipeline starves promising initiatives of the concentrated capital, top talent and executive attention they need to move from proof of concept to commercial scale.</p>
+                    <h2>A familiar cycle</h2>
+                    <p>In mature markets the same cycle repeats. An incumbent, fearing stagnation or technological obsolescence, launches an aggressive innovation agenda. It sets up incubators, hosts hackathons and approves dozens of pilot programs across business units. For a season, activity passes for progress: press releases are drafted and internal engagement metrics spike.</p>
+                    <p>As the initiatives mature, they collide with the realities of resource allocation. Because the organization has no rigorous, dispassionate way to kill projects that are merely “good,” mediocrity accumulates. Middle managers protect their pet projects by relabeling routine operational improvements as “disruptive innovations.” The corporate center becomes a holding company for dozens of sub-scale projects, none big enough to move the P&amp;L.</p>
+                    <blockquote class="ten-pull"><p>The illusion of progress is far easier to manage than the discipline of elimination.</p></blockquote>
+                    <h2>Why weak projects survive</h2>
+                    <p>Beneath the pattern lies a split between prestige and commercial accountability. In large organizations, launching a new “innovation initiative” carries great political capital, while killing a project is seen as a career-limiting admission of failure. A parallel economy emerges in which managers build empires by accumulating early-stage, low-risk projects instead of scaling proven businesses.</p>
+                    <p>Because these initiatives sit in the vague category of “long-term exploration,” they are insulated from immediate market metrics. The incentive is powerful and perverse: it is safer to keep prototyping than to launch and face the market’s verdict. The pipeline becomes a way of delaying accountability, as the appearance of momentum shields leaders from the hard disciplines of the core business. The illusion of progress is far easier to manage than the discipline of elimination.</p>
+                    <h2>The costs beyond the pipeline</h2>
+                    <p>The best engineering and operational talent is diluted across dozens of speculative projects instead of being concentrated on existential priorities. Marginal capital goes to unviable edge cases, leaving the core cash cow exposed to competitors focused purely on optimization. Frontline employees and customers grow cynical, worn out by half-finished, short-lived initiatives that never scale. Governance quietly shifts from measuring strategic outcomes, such as market share and ROI, to tracking superficial activity metrics such as the number of ideas generated.</p>
+                    <h2>Innovation by subtraction</h2>
+                    <p>Leaders can test their pipelines by asking how many active initiatives have a realistic path to 10% of core revenue within three years, and whether new ones meet urgent customer needs or merely signal modern agility to the board and public markets. They should weigh the political cost of ending a project that performs moderately well but lacks breakthrough scale, and know which single initiative they would protect if forced to cut the R&amp;D budget by 50% tomorrow.</p>
+                    <p>Real innovation is seldom additive; at heart it is subtractive. The most disciplined leaders judge a pipeline’s strength by the speed and ruthlessness with which ideas are filtered out, rather than by how many enter it. Protecting the company’s future takes the imagination to start new things and the institutional courage to kill the good to make room for the exceptional.</p>
                 </article>
 
                 <!-- Tags Section -->
@@ -1616,6 +1539,7 @@
         if (saveBtn) {
             saveBtn.addEventListener('click', function () {
                 isSaved = !isSaved;
+                saveBtn.setAttribute('aria-pressed', String(isSaved));
                 if (isSaved) {
                     saveBtn.classList.add('saved');
                     toast('Article saved to your executive reading list');
@@ -1646,116 +1570,6 @@
             });
         }
 
-        // =======================================================
-        // INTERACTIVE EXECUTIVE AUDIO NARRATION (Top & Main Play)
-        // =======================================================
-        var isPlaying = false;
-        var synth = window.speechSynthesis;
-        var utterance = null;
-
-        var topPlayBtn = document.getElementById('blogTopPlayBtn');
-        var mainPlayBtn = document.getElementById('blogMainPlayBtn');
-        var soundWave = document.getElementById('blogSoundWave');
-        var topPlayLabel = document.getElementById('blogTopPlayLabel');
-        var narrationTitle = document.getElementById('blogNarrationTitle');
-        var narrationSub = document.getElementById('blogNarrationSub');
-
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-
-            // Top Button Icons & Text
-            var topPlayIcon = document.querySelector('.top-play-icon');
-            var topPauseIcon = document.querySelector('.top-pause-icon');
-            if (topPlayIcon && topPauseIcon) {
-                if (playing) {
-                    topPlayIcon.classList.add('d-none');
-                    topPauseIcon.classList.remove('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Pause';
-                } else {
-                    topPlayIcon.classList.remove('d-none');
-                    topPauseIcon.classList.add('d-none');
-                    if (topPlayLabel) topPlayLabel.textContent = 'Listen (0 min)';
-                }
-            }
-
-            // Main Bar Button Icons & Text
-            var mainPlayIcon = document.querySelector('.main-play-icon');
-            var mainPauseIcon = document.querySelector('.main-pause-icon');
-            if (mainPlayIcon && mainPauseIcon) {
-                if (playing) {
-                    mainPlayIcon.classList.add('d-none');
-                    mainPauseIcon.classList.remove('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Narration Playing...';
-                    if (narrationSub) narrationSub.textContent = 'Tap to pause audio briefing';
-                    if (soundWave) soundWave.classList.remove('d-none');
-                } else {
-                    mainPlayIcon.classList.remove('d-none');
-                    mainPauseIcon.classList.add('d-none');
-                    if (narrationTitle) narrationTitle.textContent = 'Executive Audio Narration';
-                    if (narrationSub) narrationSub.textContent = 'Listen to high-signal briefing • 0 min read';
-                    if (soundWave) soundWave.classList.add('d-none');
-                }
-            }
-        }
-
-        function toggleAudioNarration() {
-            if (!synth) {
-                toast('Audio narration is not supported in this browser.');
-                return;
-            }
-
-            if (isPlaying) {
-                synth.cancel();
-                updatePlayUI(false);
-                toast('Audio paused');
-            } else {
-                synth.cancel();
-                var textToRead = "";
-                var headlineEl = document.getElementById('articleHeadline');
-                var ledeEl = document.getElementById('articleSubLede');
-                var bodyEl = document.getElementById('articleBody');
-
-                if (headlineEl) textToRead += headlineEl.innerText + ". ";
-                if (ledeEl) textToRead += ledeEl.innerText + ". ";
-                if (bodyEl) textToRead += bodyEl.innerText;
-
-                utterance = new SpeechSynthesisUtterance(textToRead);
-                utterance.rate = 1.0;
-                utterance.pitch = 1.0;
-
-                // Pick an English voice if available
-                var voices = synth.getVoices();
-                for (var i = 0; i < voices.length; i++) {
-                    if (voices[i].lang.indexOf('en') === 0) {
-                        utterance.voice = voices[i];
-                        break;
-                    }
-                }
-
-                utterance.onend = function () {
-                    updatePlayUI(false);
-                    toast('Narration finished');
-                };
-
-                utterance.onerror = function () {
-                    updatePlayUI(false);
-                };
-
-                synth.speak(utterance);
-                updatePlayUI(true);
-                toast('Playing executive audio briefing');
-            }
-        }
-
-        if (topPlayBtn) topPlayBtn.addEventListener('click', toggleAudioNarration);
-        if (mainPlayBtn) mainPlayBtn.addEventListener('click', toggleAudioNarration);
-
-        // Preload voices
-        if (synth && synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = function () {
-                synth.getVoices();
-            };
-        }
 
 
 

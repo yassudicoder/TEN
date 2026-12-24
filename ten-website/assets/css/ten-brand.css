@@ -213,6 +213,17 @@ html .ten-tgrid a:focus-visible { outline: 2px solid var(--ten-gold); outline-of
 @media (min-width: 992px) { html .ten-tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; } }
 @media (min-width: 1200px) { html .ten-tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
+/* Section pages: each story cover is a spiral-bound notebook, a binding strip down the left with gold wire coils
+   curling over its edge. The strip keeps the holes off the cover art (its headline runs right to the left edge);
+   it runs 6px under the cover so no seam can show between them at any zoom. */
+html .ten-tgrid { --ten-coil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1c2'/%3E%3Cstop offset='.5' stop-color='%23d9a21b'/%3E%3Cstop offset='1' stop-color='%237a5200'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='19' cy='9' rx='2.4' ry='2.6' fill='rgba(0,0,0,.78)'/%3E%3Cpath d='M19 10.2 C 13 5.4, 6 4.6, 3.6 8.4' fill='none' stroke='rgba(0,0,0,.28)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M19 9 C 13 3.8, 6 3, 3.4 7' fill='none' stroke='url(%23w)' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E"); --ten-spine: linear-gradient(90deg, #00081a, #001a3d 70%, #00102a); }
+html[data-bs-theme=dark] .ten-tgrid { --ten-coil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1c2'/%3E%3Cstop offset='.5' stop-color='%23eca410'/%3E%3Cstop offset='1' stop-color='%238a5c00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='19' cy='9' rx='2.4' ry='2.6' fill='rgba(0,0,0,.9)'/%3E%3Cpath d='M19 10.2 C 13 5.4, 6 4.6, 3.6 8.4' fill='none' stroke='rgba(0,0,0,.28)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M19 9 C 13 3.8, 6 3, 3.4 7' fill='none' stroke='url(%23w)' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E"); --ten-spine: linear-gradient(90deg, #0d0d0d, #1f1f1f 70%, #141414); }
+html .ten-tgrid .ten-tcard-media { aspect-ratio: auto; }
+html .ten-tgrid .ten-tcard-img { position: relative; inset: auto; display: block; margin-left: 20px; aspect-ratio: 3 / 2; border-radius: 0 var(--ten-r-card) 0 0; }
+html .ten-tgrid .ten-tcard-media::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 26px; border-radius: 8px 0 0 8px; background: var(--ten-spine); }
+html .ten-tgrid .ten-tcard-media::after { content: ""; position: absolute; z-index: 4; left: -7px; top: 8px; bottom: 8px; width: 28px; background: var(--ten-coil) 0 0 / 28px 16px; background-repeat: space; pointer-events: none; }
+html .ten-tgrid .ten-pill--img { left: 34px; }
+
 /* About */
 html .about-hero { padding-bottom: var(--ten-half); }
 html .about-story,
@@ -235,5 +246,109 @@ html .discover-pills { margin-bottom: calc(var(--ten-head) - 12px); }
 html .blog-tags-section { margin-bottom: 0; }
 html .blog-body:last-child { margin-bottom: 0; }
 html .about-text:last-child { margin-bottom: 0; }
-/* Long source URLs in article text wrap instead of widening the page on phones */
-html .blog-body { overflow-wrap: anywhere; }
+
+/* Articles: everything on the header's edges (logo to menu), like the section pages: the headline, the
+   cover as a low banner across the full width with save and share on it, then the text in a book face. */
+html main.blog-article-page .blog-headline {
+    font-size: clamp(2.1rem, 1.1rem + 3.2vw, 3.75rem); line-height: 1.08; letter-spacing: -0.02em;
+    margin: 0 0 var(--ten-head); text-wrap: balance;
+}
+/* Low enough that the text starts on the first screen: 400px at most, less on short screens; on phones
+   the cover's own 3:2 shape */
+html .blog-featured-wrap {
+    position: relative; isolation: isolate; width: 100%; aspect-ratio: 3 / 2; max-height: min(400px, 42vh);
+    margin: 0 0 var(--ten-half); border: 0; border-radius: 20px; box-shadow: none; overflow: hidden;
+    background: var(--tc-neutral-100);
+}
+/* The cover whole in the middle (nothing cropped), a blurred copy of it filling the sides */
+html .blog-featured-wrap > .blog-banner-img {
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto;
+    height: 100%; width: auto; max-width: 100%; aspect-ratio: 3 / 2;
+}
+html .blog-featured-wrap > .blog-banner-fill {
+    position: absolute; inset: -48px; width: calc(100% + 96px); height: calc(100% + 96px); z-index: -1;
+    object-fit: cover; filter: blur(40px) saturate(1.15);
+}
+/* Where the sides show, the cover's left and right edges melt into the blur instead of ending in a line */
+@media (min-width: 768px) {
+    html .blog-featured-wrap > .blog-banner-img {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    }
+}
+/* Save and share on the cover: clear glass, white icons, like the labels on the story cards */
+html .blog-banner-actions { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; gap: 10px; }
+html .blog-banner-actions .blog-circle-btn {
+    width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(0, 16, 38, 0.3); color: #fff;
+    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+html .blog-banner-actions .blog-circle-btn:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(0, 16, 38, 0.45); color: #fff; }
+html[data-bs-theme=dark] .blog-banner-actions .blog-circle-btn { background: rgba(0, 0, 0, 0.38); }
+html[data-bs-theme=dark] .blog-banner-actions .blog-circle-btn:hover { background: rgba(0, 0, 0, 0.55); }
+html .blog-banner-actions .blog-circle-btn.saved { border-color: var(--ten-gold); background: var(--ten-gold); color: #fff; }
+html[data-bs-theme=dark] .blog-banner-actions .blog-circle-btn.saved { color: #000; }
+html .blog-banner-actions .blog-circle-btn.saved svg { fill: currentColor; }
+html .blog-banner-actions .blog-circle-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (min-width: 992px) { html .blog-banner-actions { top: 20px; right: 20px; } }
+
+/* The text: Literata, a face made for reading books on screens, across the full width like the cover.
+   The stories were pasted from Word and editors, so their own inline fonts, sizes and colours give way
+   to one book setting. */
+html .blog-body {
+    --ten-read: rgba(0, 16, 38, 0.88);
+    margin-bottom: 40px; color: var(--ten-read);
+    font-family: "Literata", Georgia, "Times New Roman", serif; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+    line-height: 1.8; font-weight: 400;
+    overflow-wrap: anywhere; /* long source URLs wrap instead of widening the page on phones */
+}
+html[data-bs-theme=dark] .blog-body { --ten-read: rgba(255, 255, 255, 0.86); }
+html .blog-body :is(p, li, span, div, b, strong, i, em, font, blockquote, ul, ol) {
+    font-family: inherit !important; font-size: inherit !important; line-height: inherit !important; color: inherit !important;
+}
+html .blog-body :is(p, li, span, div, i, em, font, blockquote, ul, ol):not(b *, strong *) { font-weight: inherit !important; }
+html .blog-body :is(b, strong, .fw-bold, .fw-semi-bold) { font-weight: 650 !important; }
+html .blog-body p { margin: 0 0 1em !important; }
+html .blog-body :is(h2, h3, h4) {
+    font-family: inherit !important; font-size: 1.2em !important; line-height: 1.35 !important; font-weight: 650 !important;
+    color: var(--tc-neutral-900) !important; margin: 1.6em 0 0.6em !important;
+}
+html .blog-body a { color: var(--ten-gold) !important; text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* Articles set like a newspaper: a standfirst under the headline, a drop cap on the lead paragraph,
+   serif crossheads, one pull quote between rules, the source in small type at the end */
+html main.blog-article-page .blog-headline:has(+ .blog-dek) { margin-bottom: 12px; }
+html .blog-dek {
+    margin: 0 0 var(--ten-head); font-family: "Literata", Georgia, serif; font-weight: 400;
+    font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem); line-height: 1.5; color: rgba(0, 16, 38, 0.66); text-wrap: pretty;
+}
+html[data-bs-theme=dark] .blog-dek { color: rgba(255, 255, 255, 0.68); }
+/* The lead paragraph holds its drop cap even when it runs to only two lines */
+html .blog-body.ten-news > p:first-child { display: flow-root; }
+html .blog-body.ten-news > p:first-child::first-letter {
+    float: left; margin: 0.08em 0.12em 0 0; font-family: var(--ten-serif, "Playfair Display", Georgia, serif); font-weight: 600;
+    font-size: 4.2em; line-height: 0.8; color: var(--ten-gold);
+}
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    html .blog-body.ten-news > p:first-child::first-letter {
+        float: none; margin: 0 0.14em 0 0; font-size: inherit; line-height: inherit; -webkit-initial-letter: 3; initial-letter: 3;
+    }
+}
+html .blog-body.ten-news h2 {
+    font-family: var(--ten-serif, "Playfair Display", Georgia, serif) !important; font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem) !important;
+    font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -0.01em; margin: 1.7em 0 0.55em !important;
+}
+html .blog-body.ten-news .ten-pull {
+    margin: 1.6em 0 1.7em !important; padding: 0.85em 0 0.9em; border-top: 2px solid var(--ten-gold); border-bottom: 1px solid rgba(0, 16, 38, 0.14);
+}
+html[data-bs-theme=dark] .blog-body.ten-news .ten-pull { border-bottom-color: rgba(255, 255, 255, 0.16); }
+html .blog-body.ten-news .ten-pull p {
+    margin: 0 !important; font-family: var(--ten-serif, "Playfair Display", Georgia, serif) !important; font-style: italic;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem) !important; line-height: 1.32 !important; color: var(--tc-neutral-900) !important; text-wrap: balance;
+}
+html .blog-body.ten-news .ten-source {
+    margin: 2em 0 0 !important; padding-top: 1em; border-top: 1px solid rgba(0, 16, 38, 0.12);
+    font-family: var(--tc-body-font-family, "Geist", system-ui, sans-serif) !important; font-size: 0.875rem !important; line-height: 1.5 !important;
+    color: rgba(0, 16, 38, 0.6) !important;
+}
+html[data-bs-theme=dark] .blog-body.ten-news .ten-source { border-top-color: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.6) !important; }

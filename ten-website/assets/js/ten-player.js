@@ -4,8 +4,10 @@
    the photo. On phones it sits just above the tab bar.
    One queue plays at a time. A page hands it a queue with window.tenPlayer.play(items, options) and hears back
    which item is playing (onIndex), how far through it is (onProgress), play/pause (onState) and the end (onStop).
-   Section pages: the play button on the section photo reads the headlines of the stories on the page.
-   Articles: the play button on the cover reads the story itself; it stays hidden where the browser cannot speak. */
+   Banners (section photo, article cover) carry the play button and a picker for what to read (.ten-read: just the
+   headline, the brief, or the full story, fetched from its page). Section pages read
+   every story on the page; articles read themselves. The bar's save button keeps what is playing in Saved.
+   Nothing shows where the browser cannot speak. */
 (function () {
     'use strict';
     var synth = window.speechSynthesis;
@@ -21,6 +23,7 @@
 
     var voices = synth.getVoices();
     if (synth.addEventListener) synth.addEventListener('voiceschanged', function () { voices = synth.getVoices(); });
+    // Stories alternate a female and a male voice where the browser has them
     function voiceFor(i) {
         var want = i % 2 === 0 ? 'Google UK English Female' : 'Google UK English Male';
         for (var k = 0; k < voices.length; k++) { if (voices[k].name === want) return voices[k]; }
@@ -32,6 +35,7 @@
     var ICON_PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>';
     var ICON_NEXT = SVG + '<path d="M6 6.2v11.6c0 .8.9 1.2 1.5.8l8.2-5.8c.5-.4.5-1.2 0-1.6L7.5 5.4C6.9 5 6 5.4 6 6.2Z"/><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/></svg>';
     var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    var ICON_SAVE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 6.5c0-1.1.9-2 2-2h6.5c1.1 0 2 .9 2 2v13L12 15l-5.25 4.5v-13Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
     /* ---- the bar ---- */
     var bar = document.createElement('div');
@@ -44,6 +48,7 @@
         '<div class="ten-player-text"><a class="ten-player-title" href="#"></a><span class="ten-player-sub"></span></div>' +
         '<button type="button" class="ten-player-btn ten-player-toggle" aria-label="Pause">' + ICON_PLAY + ICON_PAUSE + '</button>' +
         '<button type="button" class="ten-player-btn ten-player-next" aria-label="Next story">' + ICON_NEXT + '</button>' +
+        '<button type="button" class="ten-player-btn ten-player-save" aria-label="Save story" aria-pressed="false" hidden>' + ICON_SAVE + '</button>' +
         '<button type="button" class="ten-player-btn ten-player-close" aria-label="Stop and close">' + ICON_CLOSE + '</button>' +
         '<span class="ten-player-track" aria-hidden="true"><span class="ten-player-fill"></span></span>' +
         '<span class="ten-sr" aria-live="polite"></span>';
@@ -54,6 +59,31 @@
     var toggleBtn = bar.querySelector('.ten-player-toggle');
     var fill = bar.querySelector('.ten-player-fill');
     var live = bar.querySelector('.ten-sr');
+    var saveBtn = bar.querySelector('.ten-player-save');
+
+    // Save what is playing to the Saved list (assets/js/ten-saved.js); the button fills gold once it is saved
+    var hooked = false;
+    function saveData() {
+        var item = queue[at];
+        if (!item) return null;
+        var u = item.saveUrl || item.url || '';
+        if (!u || u === '#') return null;
+        return { u: u, t: item.title || '', i: item.img || '', k: item.kind || opts.label || '' };
+    }
+    function paintSave() {
+        var saved = window.tenSaved, d = saveData();
+        if (saved && !hooked) { saved.onChange(paintSave); hooked = true; }
+        saveBtn.hidden = !(saved && d);
+        if (saveBtn.hidden) return;
+        var on = saved.has(d.u);
+        saveBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        saveBtn.setAttribute('aria-label', on ? 'Remove from saved' : 'Save story');
+    }
+    saveBtn.addEventListener('click', function () {
+        var d = saveData();
+        if (d && window.tenSaved) window.tenSaved.toggle(d);
+        paintSave();
+    });
 
     // On phones the bar docks onto the top of the tab bar: the same width, its foot on the tab bar's top edge, so the
     // two read as one panel (the tab bar squares its top corners while it is there). Wider screens: it floats.
@@ -152,8 +182,23 @@
         var part = item.part || opts.label;
         subEl.textContent = (part ? part + ' \u00b7 ' : '') + (i + 1) + ' of ' + queue.length;
         live.textContent = 'Now playing: ' + (item.part || item.title || '');
+        paintSave();
         if (opts.onIndex) opts.onIndex(i);
         progress(0.02);
+        // A full story is fetched from its page when its turn comes (the next one is fetched while this one plays)
+        if (item.text == null && typeof item.load === 'function') {
+            if (state !== 'playing') { state = 'playing'; emitState(); }
+            item.load().then(function (t) { item.text = t; }, function () {}).then(function () {
+                if (item.text == null) item.text = item.title ? item.title + '.' : '';
+                if (my !== run) return;
+                var wasPaused = state === 'paused';
+                speak(i);
+                if (wasPaused) api.toggle();
+            });
+            return;
+        }
+        var next = queue[i + 1];
+        if (next && next.text == null && typeof next.load === 'function') next.load().then(function (t) { if (next.text == null) next.text = t; }, function () {});
         var text = String(item.text || item.title || '').replace(/\s+/g, ' ').trim();
         // Many voices send no word events, so progress also moves on an estimate (about 15 characters a second)
         // and holds while paused; word events, when they come, move it to the true position.
@@ -171,7 +216,7 @@
             var piece = parts[k], base = from;
             var u = new SpeechSynthesisUtterance(piece);
             if (v) u.voice = v;
-            u.lang = 'en-US';
+            u.lang = v ? v.lang : 'en-US';
             u.rate = 1.05;
             u.onboundary = function (ev) {
                 if (my === run && text.length) { heard = Math.min((base + ev.charIndex) / text.length, 0.97); progress(Math.max(heard, Math.min(spent / estimate, 0.97))); }
@@ -233,70 +278,136 @@
     bar.querySelector('.ten-player-close').addEventListener('click', api.stop);
     window.addEventListener('pagehide', function () { synth.cancel(); });
 
-    /* ---- section pages: the play button on the section photo reads the headlines on the page ---- */
+    /* ---- what the play button reads: just the headline, the brief (headline and standfirst) or the full story.
+       The reader picks it on the banner (.ten-read); the choice is kept on this device for every page. ---- */
+    var RKEY = 'ten:read';
+    function readMode(fallback) {
+        var m = '';
+        try { m = localStorage.getItem(RKEY) || ''; } catch (e) {}
+        return /^(headline|brief|full)$/.test(m) ? m : fallback;
+    }
+    function wireRead(fallback, onChange) {
+        Array.prototype.forEach.call(document.querySelectorAll('.ten-read'), function (box) {
+            var sel = box.querySelector('select'), shown = box.querySelector('.ten-pick-name');
+            if (!sel) return;
+            var paint = function () {
+                sel.value = readMode(fallback);
+                var o = sel.options[sel.selectedIndex];
+                if (shown && o) shown.textContent = o.textContent;
+            };
+            paint();
+            sel.addEventListener('change', function () {
+                try { localStorage.setItem(RKEY, sel.value); } catch (e) {}
+                paint();
+                onChange(sel.value);
+            });
+            box.hidden = false;
+        });
+    }
+
+    var clean = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+    var sentence = function (s) { s = clean(s); return s && !/[.!?:"'\u201d\u2019)]$/.test(s) ? s + '.' : s; };
+    var textOf = function (el) {
+        if (/^(UL|OL)$/.test(el.tagName)) return Array.prototype.map.call(el.querySelectorAll('li'), function (li) { return sentence(li.textContent); }).join(' ');
+        return sentence(el.textContent);
+    };
+    // A story page's text: the opening (headline, standfirst and lead) then one part per crosshead.
+    // The pull quote repeats a line of the text, so it is not read twice.
+    function storyParts(doc) {
+        var body = doc.getElementById('articleBody');
+        var headline = clean((doc.getElementById('articleHeadline') || {}).textContent);
+        var dekEl = doc.querySelector('.blog-dek'), dek = dekEl ? clean(dekEl.textContent) : '';
+        var parts = [{ part: 'Introduction', text: sentence(headline) + (dek ? ' ' + sentence(dek) : '') }];
+        if (body) Array.prototype.forEach.call(body.children, function (el) {
+            if (/^H[2-4]$/.test(el.tagName)) { parts.push({ part: clean(el.textContent), text: sentence(el.textContent) }); return; }
+            if (el.matches('blockquote.ten-pull, figure, img, script, style, aside')) return;
+            var t = textOf(el);
+            if (t) parts[parts.length - 1].text += ' ' + t;
+        });
+        return { headline: headline, dek: dek, parts: parts };
+    }
+    function paintPlay(btn, label) {
+        return function (s) {
+            btn.dataset.state = s;
+            btn.setAttribute('aria-pressed', s === 'playing' ? 'true' : 'false');
+            btn.setAttribute('aria-label', s === 'playing' ? 'Pause' : (s === 'paused' ? 'Resume' : label));
+        };
+    }
+
+    /* ---- section pages: the play button on the section photo reads the stories on the page ---- */
     var playBtn = document.getElementById('catHeroPlayBtn');
     if (playBtn) {
         playBtn.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" class="play-icon pause-icon" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"></rect><rect x="14" y="4.5" width="4" height="15" rx="1.2"></rect></svg>');
         var name = (document.getElementById('catTitle') || {}).textContent || '';
-        var playLabel = playBtn.getAttribute('aria-label') || 'Play';
+        var paintBtn = paintPlay(playBtn, playBtn.getAttribute('aria-label') || 'Play');
         var cards = Array.prototype.slice.call(document.querySelectorAll('.ten-tgrid .ten-tcard'));
         if (!cards.length) playBtn.hidden = true;
-        var paintBtn = function (s) {
-            playBtn.dataset.state = s;
-            playBtn.setAttribute('aria-pressed', s === 'playing' ? 'true' : 'false');
-            playBtn.setAttribute('aria-label', s === 'playing' ? 'Pause' : (s === 'paused' ? 'Resume' : playLabel));
-        };
-        playBtn.addEventListener('click', function () {
-            if (api.owner() === playBtn) { api.toggle(); return; }
-            api.play(cards.map(function (card) {
+        var sectionItems = function (mode) {
+            return cards.map(function (card) {
                 var a = card.querySelector('.ten-title a'), img = card.querySelector('img');
-                var t = a ? a.textContent.replace(/\s+/g, ' ').trim() : '';
-                return { title: t, text: t + '.', url: a ? a.href : '', img: img ? (img.currentSrc || img.src) : '' };
-            }), {
+                var t = a ? clean(a.textContent) : '';
+                var item = { title: t, url: a ? a.href : '', img: img ? (img.currentSrc || img.src) : '', kind: name };
+                if (mode === 'headline') item.text = sentence(t);
+                else if (mode === 'brief') item.text = card.getAttribute('data-say') || sentence(t);
+                else {
+                    var asked = null;
+                    item.load = function () {
+                        asked = asked || fetch(item.url, { credentials: 'same-origin' }).then(function (r) {
+                            if (!r.ok) throw new Error(String(r.status));
+                            return r.text();
+                        }).then(function (html) {
+                            var parts = storyParts(new DOMParser().parseFromString(html, 'text/html')).parts;
+                            return parts.map(function (p) { return p.text; }).join(' ');
+                        });
+                        return asked;
+                    };
+                }
+                return item;
+            });
+        };
+        var playSection = function (from) {
+            api.play(sectionItems(readMode('brief')), {
                 owner: playBtn,
                 label: name,
+                start: from || 0,
                 onIndex: function (i) { cards.forEach(function (c, k) { c.classList.toggle('is-speaking', k === i); }); },
                 onState: paintBtn,
                 onStop: function () { cards.forEach(function (c) { c.classList.remove('is-speaking'); }); paintBtn('idle'); }
             });
+        };
+        playBtn.addEventListener('click', function () {
+            if (api.owner() === playBtn) { api.toggle(); return; }
+            playSection(0);
         });
+        // a new choice while it plays: the same story starts again, read the new way
+        wireRead('brief', function () { if (api.owner() === playBtn) playSection(Math.max(0, at)); });
         paintBtn('idle');
     }
 
-    /* ---- articles: the play button on the cover reads the story, the opening then one part per crosshead ---- */
+    /* ---- articles: the play button on the cover reads the headline, the brief or the whole story ---- */
     var listenBtn = document.getElementById('blogPlayBtn');
-    var story = document.getElementById('articleBody');
-    if (listenBtn && story) {
-        var clean = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
-        var sentence = function (s) { s = clean(s); return s && !/[.!?:"'\u201d\u2019)]$/.test(s) ? s + '.' : s; };
-        var textOf = function (el) {
-            if (/^(UL|OL)$/.test(el.tagName)) return Array.prototype.map.call(el.querySelectorAll('li'), function (li) { return sentence(li.textContent); }).join(' ');
-            return sentence(el.textContent);
-        };
-        var headline = clean((document.getElementById('articleHeadline') || {}).textContent) || document.title;
-        var dek = document.querySelector('.blog-dek');
+    if (listenBtn && document.getElementById('articleBody')) {
+        var info = storyParts(document);
+        var headline = info.headline || document.title;
         var cover = document.querySelector('.blog-featured-wrap .blog-banner-img');
-        var pieces = [{ part: 'Introduction', text: sentence(headline) + (dek ? ' ' + sentence(dek.textContent) : '') }];
-        Array.prototype.forEach.call(story.children, function (el) {
-            if (/^H[2-4]$/.test(el.tagName)) { pieces.push({ part: clean(el.textContent), text: sentence(el.textContent) }); return; }
-            // the pull quote repeats a line of the text, so it is not read twice
-            if (el.matches('blockquote.ten-pull, figure, img, script, style, aside')) return;
-            var t = textOf(el);
-            if (t) pieces[pieces.length - 1].text += ' ' + t;
-        });
-        var listenLabel = listenBtn.getAttribute('aria-label') || 'Listen to this article';
-        var paintListen = function (s) {
-            listenBtn.dataset.state = s;
-            listenBtn.setAttribute('aria-pressed', s === 'playing' ? 'true' : 'false');
-            listenBtn.setAttribute('aria-label', s === 'playing' ? 'Pause' : (s === 'paused' ? 'Resume' : listenLabel));
+        var paintListen = paintPlay(listenBtn, listenBtn.getAttribute('aria-label') || 'Listen to this article');
+        var articleItems = function (mode) {
+            var img = cover ? (cover.currentSrc || cover.src) : '';
+            var list = mode === 'headline' ? [{ part: 'Headline', text: sentence(headline) }]
+                : mode === 'brief' ? [{ part: 'Brief', text: sentence(headline) + (info.dek ? ' ' + sentence(info.dek) : '') }]
+                : info.parts;
+            return list.map(function (p) {
+                return { title: headline, part: p.part, text: p.text, url: '#articleHeadline', saveUrl: location.pathname, img: img };
+            });
+        };
+        var playArticle = function () {
+            api.play(articleItems(readMode('full')), { owner: listenBtn, onState: paintListen, onStop: function () { paintListen('idle'); } });
         };
         listenBtn.addEventListener('click', function () {
             if (api.owner() === listenBtn) { api.toggle(); return; }
-            var img = cover ? (cover.currentSrc || cover.src) : '';
-            api.play(pieces.map(function (p) {
-                return { title: headline, part: p.part, text: p.text, url: '#articleHeadline', img: img };
-            }), { owner: listenBtn, onState: paintListen, onStop: function () { paintListen('idle'); } });
+            playArticle();
         });
+        wireRead('full', function () { if (api.owner() === listenBtn) playArticle(); });
         paintListen('idle');
         listenBtn.hidden = false;
     }

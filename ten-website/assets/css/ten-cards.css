@@ -5,7 +5,7 @@
 :root {
     --ten-gold: #C08000;
     --ten-gold-soft: rgba(192, 128, 0, 0.12);
-    --ten-on-gold: #ffffff;
+    --ten-on-gold: #001026;   /* navy on gold: white on the light-mode gold is only about 3:1 */
     --ten-serif: "Playfair Display", Georgia, "Times New Roman", serif;
     --ten-page: var(--tc-neutral-50);
     --ten-card: var(--tc-system-white);
@@ -46,8 +46,7 @@ a.ten-pill:hover { color: var(--ten-ink); background: var(--ten-line); }
 .ten-title a:hover { color: inherit; background-size: 100% 1px; }
 .ten-ex { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ten-muted); display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .ten-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ten-ease); }
-.ten-card:hover .ten-media img,
-.ten-ceo:hover .ten-media img { transform: scale(1.04); }
+.ten-card:hover .ten-media img { transform: scale(1.04); }
 .ten-save {
     flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: auto; padding: 0;
     border: 1px solid var(--ten-line); border-radius: 8px; background: transparent; color: var(--ten-muted); cursor: pointer;
@@ -57,6 +56,15 @@ a.ten-pill:hover { color: var(--ten-ink); background: var(--ten-line); }
 .ten-save:hover { border-color: var(--ten-muted); color: var(--ten-ink); }
 .ten-save[aria-pressed="true"] { border-color: var(--ten-gold); background: var(--ten-gold); color: var(--ten-on-gold); }
 .ten-save[aria-pressed="true"] path { fill: currentColor; }
+/* Bookmark sitting on a card's photo (every story card): clear glass with a white mark, gold once saved */
+.ten-save--img {
+    position: absolute; top: 12px; right: 12px; z-index: 3; width: 34px; height: 34px; margin: 0; border-radius: 50%;
+    border-color: rgba(255, 255, 255, 0.28); background: var(--ten-tint); color: #fff;
+    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+}
+.ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.5); background: var(--ten-tint-hover); color: #fff; }
+.ten-save--img[aria-pressed="true"] { border-color: transparent; }
+.ten-save--img:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 .ten-hero a:focus-visible, .ten-sec a:focus-visible, .ten-sec button:focus-visible, .ten-hero button:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 
 /* Notch: a rounded cut in the photo's bottom-right corner that holds the round arrow.
@@ -114,5 +122,5 @@ a.ten-pill--img:hover { border-color: rgba(255, 255, 255, 0.5); background: var(
 .ten-tcard-title { margin-top: 14px; font-size: 1rem; line-height: 1.32; -webkit-line-clamp: 3; }
 @media (min-width: 992px) { .ten-tcard-title { font-size: 1.0625rem; } }
 
-/* The corner a notch or name tag takes is square underneath, so no rounded edge of it shows */
+/* The corner a notch takes is square underneath, so no rounded edge of it shows */
 .ten-fcard-panel, .ten-tcard-img { border-bottom-right-radius: 0; }

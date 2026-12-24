@@ -1080,158 +1080,185 @@
 </style>
 
 <main id="content" tabindex="-1" class="cat-page">
-    <div class="container">
-        
-        <!-- Section header: the section's photograph with its name set on it -->
-        <section class="cat-hero" aria-labelledby="catTitle">
-            <div class="cat-hero-media">
-                <img class="cat-hero-img" src="assets/imgs/sections/brief-1200.jpg" srcset="assets/imgs/sections/brief-1200.jpg 1200w, assets/imgs/sections/brief-2400.jpg 2400w" sizes="(min-width: 1200px) 1170px, 100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 50% 100%">
-                <div class="cat-hero-text">
-                    <h1 class="cat-title" id="catTitle">Brief</h1>
-                    <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
-                </div>
-                <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Play Today's Brief narration">
-                    <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
-                        <polygon points="6 3 20 12 6 21 6 3"></polygon>
-                    </svg>
-                </button>
+<!-- Section header: the section's photograph across the page, its name, and the listen controls on it -->
+    <section class="cat-hero" aria-labelledby="catTitle">
+        <div class="cat-hero-media">
+            <div class="cat-hero-art" aria-hidden="true">
+                <img class="cat-hero-img" src="assets/imgs/sections/brief-1200.jpg" srcset="assets/imgs/sections/brief-1200.jpg 1200w, assets/imgs/sections/brief-2400.jpg 2400w" sizes="100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 50% 100%">
+                <img class="cat-hero-blur" src="assets/imgs/sections/brief-1200.jpg" width="1200" height="670" alt="" decoding="async" style="object-position: 50% 100%">
             </div>
-        </section>
+            <div class="container cat-hero-text">
+                <h1 class="cat-title" id="catTitle">Brief</h1>
+                <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
+                <div class="cat-hero-bar">
+                    <div class="cat-hero-picks">
+                        <label class="ten-pick ten-read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name">Brief</span><svg class="ten-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                            <select class="ten-pick-select" aria-label="What to read"><option value="headline">Headlines</option><option value="brief">Brief</option><option value="full">Full stories</option></select>
+                        </label>
+                    </div>
+                    <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Listen to Brief">
+                        <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
+                            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
 
         <!-- Stories, as the home page's Thinking cards -->
         <section class="ten-tgrid" aria-label="Stories">
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Toyota Targets $6.4B Annual Factory Automation Spend. Toyota estimates that automating its factories and suppliers could cost ¥1 trillion a year from 2028.">
                 <div class="ten-tcard-media">
                     <a href="brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_199__h_600_w_900.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html" data-title="Toyota Targets $6.4B Annual Factory Automation Spend" data-kind="Brief" aria-pressed="false" aria-label="Save: Toyota Targets $6.4B Annual Factory Automation Spend"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html" class="ten-arrow" aria-label="Read: Toyota Targets $6.4B Annual Factory Automation Spend"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html">Toyota Targets $6.4B Annual Factory Automation Spend</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Paramount Moves Closer to Clearing $110B Warner Bros. Deal. Talks with the states challenging the Warner Bros. deal could produce a settlement as soon as this weekend, with conditions on CNN and theatrical releases.">
                 <div class="ten-tcard-media">
                     <a href="brief/Paramount-Moves-Closer-to-Clearing--110B-Warner-Bros.-Deal.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_197__h_600_w_900.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Paramount-Moves-Closer-to-Clearing--110B-Warner-Bros.-Deal.html" data-title="Paramount Moves Closer to Clearing $110B Warner Bros. Deal" data-kind="Brief" aria-pressed="false" aria-label="Save: Paramount Moves Closer to Clearing $110B Warner Bros. Deal"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Paramount-Moves-Closer-to-Clearing--110B-Warner-Bros.-Deal.html" class="ten-arrow" aria-label="Read: Paramount Moves Closer to Clearing $110B Warner Bros. Deal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Paramount-Moves-Closer-to-Clearing--110B-Warner-Bros.-Deal.html">Paramount Moves Closer to Clearing $110B Warner Bros. Deal</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem. The chip-equipment maker will spend $5 billion through 2035 on research, suppliers and talent in India.">
                 <div class="ten-tcard-media">
                     <a href="brief/Applied-Materials-Commits--5B-to-Build-India-s-Semiconductor-Ecosystem.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_196__h_600_w_900.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Applied-Materials-Commits--5B-to-Build-India-s-Semiconductor-Ecosystem.html" data-title="Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem" data-kind="Brief" aria-pressed="false" aria-label="Save: Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Applied-Materials-Commits--5B-to-Build-India-s-Semiconductor-Ecosystem.html" class="ten-arrow" aria-label="Read: Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Applied-Materials-Commits--5B-to-Build-India-s-Semiconductor-Ecosystem.html">Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="LNG Canada Moves Toward $33B Phase 2 Expansion. Shell and its partners could approve a second phase at the Kitimat export plant as early as October, doubling its capacity to 28 mtpa.">
                 <div class="ten-tcard-media">
                     <a href="brief/LNG-Canada-Moves-Toward--33B-Phase-2-Expansion.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_195__h_600_w_900.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/LNG-Canada-Moves-Toward--33B-Phase-2-Expansion.html" data-title=" LNG Canada Moves Toward $33B Phase 2 Expansion" data-kind="Brief" aria-pressed="false" aria-label="Save:  LNG Canada Moves Toward $33B Phase 2 Expansion"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/LNG-Canada-Moves-Toward--33B-Phase-2-Expansion.html" class="ten-arrow" aria-label="Read:  LNG Canada Moves Toward $33B Phase 2 Expansion"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/LNG-Canada-Moves-Toward--33B-Phase-2-Expansion.html">LNG Canada Moves Toward $33B Phase 2 Expansion</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership. The partnership covers wafer fabrication as well as assembly and testing, with production planned at Tata plants in Gujarat and Assam.">
                 <div class="ten-tcard-media">
                     <a href="brief/Nexperia-and-Tata-Electronics-Build-Semiconductor-Manufacturing-Partnership.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_194__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Nexperia-and-Tata-Electronics-Build-Semiconductor-Manufacturing-Partnership.html" data-title="Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership" data-kind="Brief" aria-pressed="false" aria-label="Save: Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Nexperia-and-Tata-Electronics-Build-Semiconductor-Manufacturing-Partnership.html" class="ten-arrow" aria-label="Read: Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Nexperia-and-Tata-Electronics-Build-Semiconductor-Manufacturing-Partnership.html">Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="EQT and Norges Join Forces to Bid for Acciona Energia. An EQT-led consortium is competing with Ardian for the Spanish renewable-energy platform, valued at about €11.9 billion including debt.">
                 <div class="ten-tcard-media">
                     <a href="brief/EQT-and-Norges-Join-Forces-to-Bid-for-Acciona-Energia.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_192__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/EQT-and-Norges-Join-Forces-to-Bid-for-Acciona-Energia.html" data-title="EQT and Norges Join Forces to Bid for Acciona Energia" data-kind="Brief" aria-pressed="false" aria-label="Save: EQT and Norges Join Forces to Bid for Acciona Energia"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/EQT-and-Norges-Join-Forces-to-Bid-for-Acciona-Energia.html" class="ten-arrow" aria-label="Read: EQT and Norges Join Forces to Bid for Acciona Energia"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/EQT-and-Norges-Join-Forces-to-Bid-for-Acciona-Energia.html">EQT and Norges Join Forces to Bid for Acciona Energia</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Silver Lake-Backed Altera Prepares for $2B+ IPO. Altera could raise more than $2 billion in a listing that would give Silver Lake, which bought a majority stake from Intel in 2025, a public-market exit.">
                 <div class="ten-tcard-media">
                     <a href="brief/Silver-Lake-Backed-Altera-Prepares-for--2B--IPO.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_191__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Silver-Lake-Backed-Altera-Prepares-for--2B--IPO.html" data-title="Silver Lake-Backed Altera Prepares for $2B+ IPO" data-kind="Brief" aria-pressed="false" aria-label="Save: Silver Lake-Backed Altera Prepares for $2B+ IPO"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Silver-Lake-Backed-Altera-Prepares-for--2B--IPO.html" class="ten-arrow" aria-label="Read: Silver Lake-Backed Altera Prepares for $2B+ IPO"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Silver-Lake-Backed-Altera-Prepares-for--2B--IPO.html">Silver Lake-Backed Altera Prepares for $2B+ IPO</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Saudi PIF Weighs Combining EA and Savvy Games. The Public Investment Fund is considering merging two gaming companies it already controls, soon after taking EA private in a $55 billion deal.">
                 <div class="ten-tcard-media">
                     <a href="brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_190__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html" data-title="Saudi PIF Weighs Combining EA and Savvy Games" data-kind="Brief" aria-pressed="false" aria-label="Save: Saudi PIF Weighs Combining EA and Savvy Games"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html" class="ten-arrow" aria-label="Read: Saudi PIF Weighs Combining EA and Savvy Games"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html">Saudi PIF Weighs Combining EA and Savvy Games</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Google Bets $15B on AI Infrastructure and Nuclear Power in Finland. Google’s largest investment in Europe pairs three new data centers with a 22-year deal for up to half the output of a Finnish nuclear plant.">
                 <div class="ten-tcard-media">
                     <a href="brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_189__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html" data-title="Google Bets $15B on AI Infrastructure and Nuclear Power in Finland" data-kind="Brief" aria-pressed="false" aria-label="Save: Google Bets $15B on AI Infrastructure and Nuclear Power in Finland"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html" class="ten-arrow" aria-label="Read: Google Bets $15B on AI Infrastructure and Nuclear Power in Finland"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html">Google Bets $15B on AI Infrastructure and Nuclear Power in Finland</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France. Marlan Space, backed by IHC, is financing a 50-satellite constellation from Loft Orbital that will analyze imagery in orbit using Mistral AI models and Nvidia chips.">
                 <div class="ten-tcard-media">
                     <a href="brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_188__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html" data-title="UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France" data-kind="Brief" aria-pressed="false" aria-label="Save: UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html" class="ten-arrow" aria-label="Read: UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html">UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Volkswagen Turns to JSW for a More Local India Strategy. The carmaker, which holds about 2% of the Indian market after more than 20 years there, is exploring a partnership with JSW Group to rebuild scale.">
                 <div class="ten-tcard-media">
                     <a href="brief/Volkswagen-Turns-to-JSW-for-a-More-Local-India-Strategy.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_187__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Volkswagen-Turns-to-JSW-for-a-More-Local-India-Strategy.html" data-title="Volkswagen Turns to JSW for a More Local India Strategy" data-kind="Brief" aria-pressed="false" aria-label="Save: Volkswagen Turns to JSW for a More Local India Strategy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Volkswagen-Turns-to-JSW-for-a-More-Local-India-Strategy.html" class="ten-arrow" aria-label="Read: Volkswagen Turns to JSW for a More Local India Strategy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Volkswagen-Turns-to-JSW-for-a-More-Local-India-Strategy.html">Volkswagen Turns to JSW for a More Local India Strategy</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="GE Aerospace Bets $11.75B on Vertical Integration. The $11.75 billion purchase of Consolidated Precision Products brings a key source of engine castings in-house while supply bottlenecks hold back production.">
                 <div class="ten-tcard-media">
                     <a href="brief/GE-Aerospace-Bets--11.75B-on-Vertical-Integration.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_186__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/GE-Aerospace-Bets--11.75B-on-Vertical-Integration.html" data-title="GE Aerospace Bets $11.75B on Vertical Integration" data-kind="Brief" aria-pressed="false" aria-label="Save: GE Aerospace Bets $11.75B on Vertical Integration"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/GE-Aerospace-Bets--11.75B-on-Vertical-Integration.html" class="ten-arrow" aria-label="Read: GE Aerospace Bets $11.75B on Vertical Integration"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/GE-Aerospace-Bets--11.75B-on-Vertical-Integration.html">GE Aerospace Bets $11.75B on Vertical Integration</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Abu Dhabi Capital Takes Control of 752MW African Power Platform. ePointZero is buying 90% of Azura Power Holding, which runs 752MW of contracted generation in three African countries and has more than 1.5GW in development.">
                 <div class="ten-tcard-media">
                     <a href="brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_185__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html" data-title="Abu Dhabi Capital Takes Control of 752MW African Power Platform" data-kind="Brief" aria-pressed="false" aria-label="Save: Abu Dhabi Capital Takes Control of 752MW African Power Platform"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html" class="ten-arrow" aria-label="Read: Abu Dhabi Capital Takes Control of 752MW African Power Platform"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html">Abu Dhabi Capital Takes Control of 752MW African Power Platform</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks. A 360 billion yuan program for five state insurers and three banks is the first to fund insurers with special bonds, and could free more of their money for stocks.">
                 <div class="ten-tcard-media">
                     <a href="brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_184__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html" data-title="China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks" data-kind="Brief" aria-pressed="false" aria-label="Save: China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html" class="ten-arrow" aria-label="Read: China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html">China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Waterland Prepares Higher Bid for Gamma Communications. The Dutch private-equity firm may top the £1.08 billion Epiris takeover that Gamma’s board has already recommended, reopening a contest for the London-listed company.">
                 <div class="ten-tcard-media">
                     <a href="brief/Waterland-Prepares-Higher-Bid-for-Gamma-Communications.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_183__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Waterland-Prepares-Higher-Bid-for-Gamma-Communications.html" data-title="Waterland Prepares Higher Bid for Gamma Communications" data-kind="Brief" aria-pressed="false" aria-label="Save: Waterland Prepares Higher Bid for Gamma Communications"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/Waterland-Prepares-Higher-Bid-for-Gamma-Communications.html" class="ten-arrow" aria-label="Read: Waterland Prepares Higher Bid for Gamma Communications"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/Waterland-Prepares-Higher-Bid-for-Gamma-Communications.html">Waterland Prepares Higher Bid for Gamma Communications</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand. Seoul is reported to be weighing a 6.3-gigawatt gas plant in Encinal to serve AI data centers, but its Industry Ministry says talks with Washington are continuing.">
                 <div class="ten-tcard-media">
                     <a href="brief/South-Korea-Weighs--22.3B-Texas-Gas-Plant-to-Power-AI-Demand.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_182__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/South-Korea-Weighs--22.3B-Texas-Gas-Plant-to-Power-AI-Demand.html" data-title="South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand" data-kind="Brief" aria-pressed="false" aria-label="Save: South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/South-Korea-Weighs--22.3B-Texas-Gas-Plant-to-Power-AI-Demand.html" class="ten-arrow" aria-label="Read: South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/South-Korea-Weighs--22.3B-Texas-Gas-Plant-to-Power-AI-Demand.html">South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure.">
                 <div class="ten-tcard-media">
                     <a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_181__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" data-title="TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure" data-kind="Brief" aria-pressed="false" aria-label="Save: TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" class="ten-arrow" aria-label="Read: TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html">TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure</a></h2>

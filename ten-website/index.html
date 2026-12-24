@@ -617,7 +617,7 @@
             :root {
                 --ten-gold: #C08000;
                 --ten-gold-soft: rgba(192, 128, 0, 0.12);
-                --ten-on-gold: #ffffff;
+                --ten-on-gold: #001026;   /* navy on gold: white on the light-mode gold is only about 3:1 */
                 --ten-serif: "Playfair Display", Georgia, "Times New Roman", serif;
                 --ten-page: var(--tc-neutral-50);
                 --ten-card: var(--tc-system-white);
@@ -757,8 +757,7 @@
             .ten-title a:hover { color: inherit; background-size: 100% 1px; }
             .ten-ex { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ten-muted); display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
             .ten-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ten-ease); }
-            .ten-card:hover .ten-media img,
-            .ten-ceo:hover .ten-media img { transform: scale(1.04); }
+            .ten-card:hover .ten-media img { transform: scale(1.04); }
             .ten-save {
                 flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: auto; padding: 0;
                 border: 1px solid var(--ten-line); border-radius: 8px; background: transparent; color: var(--ten-muted); cursor: pointer;
@@ -768,6 +767,15 @@
             .ten-save:hover { border-color: var(--ten-muted); color: var(--ten-ink); }
             .ten-save[aria-pressed="true"] { border-color: var(--ten-gold); background: var(--ten-gold); color: var(--ten-on-gold); }
             .ten-save[aria-pressed="true"] path { fill: currentColor; }
+            /* Bookmark sitting on a card's photo (every story card): clear glass with a white mark, gold once saved */
+            .ten-save--img {
+                position: absolute; top: 12px; right: 12px; z-index: 3; width: 34px; height: 34px; margin: 0; border-radius: 50%;
+                border-color: rgba(255, 255, 255, 0.28); background: var(--ten-tint); color: #fff;
+                -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+            }
+            .ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.5); background: var(--ten-tint-hover); color: #fff; }
+            .ten-save--img[aria-pressed="true"] { border-color: transparent; }
+            .ten-save--img:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
             .ten-hero a:focus-visible, .ten-sec a:focus-visible, .ten-sec button:focus-visible, .ten-hero button:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 
             /* Notch: a rounded cut in the photo's bottom-right corner that holds the round arrow.
@@ -860,13 +868,9 @@
                 .ten-brief-title { font-size: 1.0625rem; }
             }
             @media (min-width: 1200px) { .ten-brief-panel { --ten-bgap: 40px; padding: 22px 24px; } }
-            /* Bookmark sitting on a photo: clear glass, like the date */
-            .ten-save--img {
-                position: absolute; top: 14px; right: 14px; z-index: 2; width: 34px; height: 34px; margin: 0; border-radius: 50%;
-                border-color: rgba(255, 255, 255, 0.28); background: var(--ten-tint); color: #fff;
-                -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
-            }
-            .ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.5); background: var(--ten-tint-hover); color: #fff; }
+            /* The Brief photo is small, so its bookmark is too */
+            .ten-brief .ten-save--img { top: 6px; right: 6px; width: 30px; height: 30px; }
+            .ten-brief .ten-save--img svg { width: 16px; height: 16px; }
 
             /* ---------- 3. Sections as books: a cover (photo and title) on a block of pages ---------- */
             .ten-books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; }
@@ -931,41 +935,67 @@
             .ten-tcard-title { margin-top: 14px; font-size: 1rem; line-height: 1.32; -webkit-line-clamp: 3; }
             @media (min-width: 992px) { .ten-tcard-title { font-size: 1.0625rem; } }
 
-            /* ---------- 5. TEN | GLOBAL CEO: the logo lockup, then the portraits on a chessboard banner ---------- */
-            /* Set like the logo: the TEN mark (gold E bar), a gold rule, then the words stacked in smaller tracked capitals.
-               Same height as every other section name (--ten-lock). */
-            .ten-ceo-mark { --h: var(--ten-lock); margin: 0 0 22px; line-height: 0; }
-            .ten-lockup { display: inline-flex; align-items: center; gap: calc(var(--h) * 0.3); width: max-content; white-space: nowrap; }
+            /* ---------- 5. TEN | GLOBAL CEO: the portraits on a full-width chessboard banner ---------- */
+            /* The banner: black and white squares with the full TEN logo in each (assets/imgs/brand/ten-chess.png, made
+               by make_chess.py; one tile is two squares across, and the squares grow with the screen so the logo stays
+               readable). It runs edge to edge and behind the whole row of portraits. */
+            .ten-ceo-band { --ten-sq: 80px; position: relative; isolation: isolate; padding: 40px 0; }
+            .ten-ceo-band::before {
+                content: ""; position: absolute; inset: 0; z-index: -1;
+                background: #0A0A0A url("assets/imgs/brand/ten-chess.png") 50% 50% / calc(var(--ten-sq) * 2) repeat;
+            }
+            [data-bs-theme=dark] .ten-ceo-band::before { filter: brightness(0.86); }
+            /* The label, then the portraits; the gap between them is the carousel's own gap */
+            .ten-ceo-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
+            /* Swiper centres itself with auto margins, which in a grid would size it to its slides: fill the column instead */
+            .ten-ceo-layout > .swiper { width: 100%; min-width: 0; margin: 0; }
+            /* TEN | GLOBAL CEO, set like the logo (the TEN mark with its gold E bar, a gold rule, the words stacked in
+               smaller tracked capitals), runs up a dark label as tall as the portraits, from their bottom edge */
+            .ten-ceo-mark {
+                --h: 22px; --pad: 12px; position: relative; width: calc(var(--h) * 1.16 + var(--pad) * 2); margin: 0; line-height: 0;
+                border-radius: var(--ten-r-card); background: #0B0B0B;
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.35), 0 18px 36px -18px rgba(0, 0, 0, 0.7);
+            }
+            .ten-lockup {
+                position: absolute; left: var(--pad); bottom: 14px; display: inline-flex; align-items: center; gap: calc(var(--h) * 0.3);
+                width: max-content; white-space: nowrap; transform-origin: 0 100%; transform: rotate(-90deg) translateY(100%);
+            }
             .ten-lockup > * { flex: none; }
             .ten-lockup img { display: block; width: auto; height: var(--h); }
-            .ten-lockup-dark,
-            [data-bs-theme=dark] .ten-lockup-light { display: none !important; }
-            [data-bs-theme=dark] .ten-lockup-dark { display: block !important; }
-            .ten-lockup-rule { flex: none; width: 2px; height: calc(var(--h) * 1.16); background: var(--ten-gold); }
-            .ten-lockup-words { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--h) * 0.18); font-family: var(--ten-serif); font-weight: 600; font-size: calc(var(--h) * 0.42); line-height: 0.74; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ten-ink); }
+            .ten-lockup-rule { flex: none; width: 2px; height: calc(var(--h) * 1.16); background: #ECA410; }
+            .ten-lockup-words { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--h) * 0.18); font-family: var(--ten-serif); font-weight: 600; font-size: calc(var(--h) * 0.42); line-height: 0.74; letter-spacing: 0.24em; text-transform: uppercase; color: #fff; }
             .ten-lockup-words > span { display: block; margin-right: -0.24em; }
-            @media (min-width: 768px) { .ten-ceo-mark { margin-bottom: 24px; } }
-            /* The banner: black and white squares with the TEN mark in each (assets/imgs/brand/ten-chess.png, made by
-               make_chess.py; one tile is two squares across). It runs behind the top of the portraits and stops above
-               their name tags, which are cut from the page colour. Phones: edge to edge. Wider: a rounded panel. */
-            /* One full row of squares shows above the cards, and the squares line up with the cards' edges.
-               Phones: the banner runs edge to edge (12px past the content on each side). */
-            .ten-ceo-stage { --ten-sq: 44px; position: relative; isolation: isolate; padding-top: var(--ten-sq); }
-            .ten-ceo-stage::before {
-                content: ""; position: absolute; z-index: -1; top: 0; left: -12px; right: -12px; bottom: 38%;
-                background: #0A0A0A url("assets/imgs/brand/ten-chess.png") 12px 0 / calc(var(--ten-sq) * 2) repeat;
-            }
-            [data-bs-theme=dark] .ten-ceo-stage::before { filter: brightness(0.86); }
+            @media (min-width: 576px) { .ten-ceo-layout { column-gap: 16px; } }
             @media (min-width: 768px) {
-                .ten-ceo-stage { --ten-sq: 48px; padding: var(--ten-sq) var(--ten-sq) 0; }
-                .ten-ceo-stage::before { left: 0; right: 0; bottom: 40%; border-radius: 24px; background-position: 0 0; }
+                .ten-ceo-band { --ten-sq: 96px; padding: 56px 0; }
+                .ten-ceo-mark { --h: 26px; --pad: 16px; }
+                .ten-lockup { bottom: 18px; }
             }
-            @media (min-width: 992px) { .ten-ceo-stage { --ten-sq: 56px; } }
+            @media (min-width: 992px) { .ten-ceo-layout { column-gap: 20px; } }
+            @media (min-width: 1200px) {
+                .ten-ceo-band { --ten-sq: 112px; padding: 64px 0; }
+                .ten-ceo-layout { column-gap: 24px; }
+                .ten-ceo-mark { --h: 30px; --pad: 18px; }
+            }
 
-            /* CEO card: portrait with name tag cut into the corner */
-            .ten-ceo { position: relative; margin: 0; }
-            .ten-ceo-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--ten-r-card); background: var(--ten-soft); }
-            .ten-ceo-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 16, 38, 0.07); pointer-events: none; }
+            /* CEO card: the portrait, darkening at its foot, with the name, a short gold rule and the role on it */
+            .ten-ceo {
+                position: relative; margin: 0; overflow: hidden; border-radius: var(--ten-r-card); background: #0B0B0B;
+                box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 18px 36px -18px rgba(0, 0, 0, 0.7);
+            }
+            .ten-ceo::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); pointer-events: none; }
+            .ten-ceo-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1A1A1A; }
+            .ten-ceo-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 11, 0) 48%, rgba(11, 11, 11, 0.62) 70%, rgba(11, 11, 11, 0.94) 100%); pointer-events: none; }
+            .ten-ceo-tag { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; padding: 0 14px 14px; }
+            .ten-ceo-name { font-family: var(--ten-serif); font-weight: 600; font-size: 1rem; line-height: 1.2; color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+            .ten-ceo-rule { display: block; width: 22px; height: 2px; margin: 8px 0 7px; border-radius: 1px; background: #ECA410; }
+            .ten-ceo-role { font-size: 0.8125rem; line-height: 1.35; color: rgba(255, 255, 255, 0.76); }
+            @media (min-width: 768px) {
+                .ten-ceo-tag { padding: 0 18px 18px; }
+                .ten-ceo-name { font-size: 1.1875rem; }
+                .ten-ceo-rule { width: 28px; margin: 10px 0 9px; }
+                .ten-ceo-role { font-size: 0.875rem; }
+            }
             .ten-credits { margin-top: 18px; font-size: 0.8125rem; line-height: 1.6; color: var(--ten-muted); }
             .ten-credits summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: var(--ten-muted); }
             .ten-credits summary::-webkit-details-marker { display: none; }
@@ -979,18 +1009,9 @@
             .ten-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--ten-line); text-underline-offset: 2px; }
             .ten-credits a:hover { color: var(--ten-ink); }
             @media (min-width: 768px) { .ten-credits ul { columns: 2; } }
-            /* The tag reaches 1px past the photo's left and bottom edges, so the photo's soft edge never shows beside it */
-            .ten-ceo-tag { position: absolute; left: -1px; bottom: -1px; z-index: 2; display: flex; flex-direction: column; gap: 2px; min-width: 56%; max-width: calc(100% - 44px); padding: 12px 18px 1px 1px; border-top-right-radius: 20px; background: var(--ten-page); }
-            .ten-ceo-tag::before,
-            .ten-ceo-tag::after { content: ""; position: absolute; pointer-events: none; background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--ten-page) 20.2px); }
-            .ten-ceo-tag::before { left: 0; bottom: 100%; width: 21px; height: 20px; }
-            .ten-ceo-tag::after { left: 100%; bottom: 0; width: 20px; height: 21px; }
-            .ten-ceo-name { font-family: var(--ten-serif); font-weight: 600; font-size: 1.1rem; line-height: 1.25; color: var(--ten-ink); }
-            .ten-ceo-role { font-size: 0.875rem; line-height: 1.35; color: var(--ten-muted); }
 
-            /* The corner a notch or name tag takes is square underneath, so no rounded edge of it shows */
+            /* The corner a notch takes is square underneath, so no rounded edge of it shows */
             .ten-fcard-panel, .ten-tcard-img { border-bottom-right-radius: 0; }
-            .ten-ceo-photo { border-bottom-left-radius: 0; }
         </style>
         <section class="ten-hero" aria-label="Featured">
             <div class="ten-globe" aria-hidden="true"><canvas></canvas></div>
@@ -1114,6 +1135,7 @@
                             <article class="ten-card ten-brief" data-say="Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate. Saudi Arabia awarded 97 projects worth more than SR111.3 billion ($29.7 billion) in the first seven months of 2026, including 11 projects worth SR9.75 billion in July alone. The continuing flow of construction and infrastructure contracts signals sustained execution of the Kingdom&#x27;s Vision 2030 investment pipeline.">
                                 <span class="ten-brief-img ten-media"><img src="assets/imgs/uploads/PROD_IMG_171__h_600_w_900.jpg" srcset="assets/imgs/uploads/PROD_IMG_171__h_206_w_310.jpg 310w, assets/imgs/uploads/PROD_IMG_171__h_600_w_900.jpg 900w" sizes="(min-width: 768px) 150px, 116px" alt="" loading="lazy" decoding="async">
                                     <span class="ten-brief-voice" aria-hidden="true"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10v4M10 7v10M14 9.5v5M18 8v8"/></svg></span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html" data-title="Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate" data-kind="Brief" aria-pressed="false" aria-label="Save: Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                 </span>
                                 <div class="ten-brief-body">
                                     <h3 class="ten-title ten-brief-title"><a href="brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html">Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate</a></h3>
@@ -1124,6 +1146,7 @@
                             <article class="ten-card ten-brief" data-say="GCC Captures Larger Share of Global Investment as Qatar FDI Surges. Qatar&#x27;s foreign direct investment inflows surged 559% to $3 billion in 2025, while the GCC&#x27;s share of global FDI rose six-fold over the past decade to 6%. The investment shift increasingly extends beyond energy into digital infrastructure and other strategic sectors.">
                                 <span class="ten-brief-img ten-media"><img src="assets/imgs/uploads/PROD_IMG_174__h_600_w_900.jpg" srcset="assets/imgs/uploads/PROD_IMG_174__h_206_w_310.jpg 310w, assets/imgs/uploads/PROD_IMG_174__h_600_w_900.jpg 900w" sizes="(min-width: 768px) 150px, 116px" alt="" loading="lazy" decoding="async">
                                     <span class="ten-brief-voice" aria-hidden="true"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10v4M10 7v10M14 9.5v5M18 8v8"/></svg></span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html" data-title="GCC Captures Larger Share of Global Investment as Qatar FDI Surges" data-kind="Brief" aria-pressed="false" aria-label="Save: GCC Captures Larger Share of Global Investment as Qatar FDI Surges"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                 </span>
                                 <div class="ten-brief-body">
                                     <h3 class="ten-title ten-brief-title"><a href="brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html">GCC Captures Larger Share of Global Investment as Qatar FDI Surges</a></h3>
@@ -1134,6 +1157,7 @@
                             <article class="ten-card ten-brief" data-say="Global Scramble for Gas Assets Drives Dealmaking to a Decade High. Global dealmaking around gas assets has reached a decade-high level as national oil companies, traders and other energy players increase spending on U.S. gas and LNG projects. The shift reflects growing competition for long-term access to gas resources and export capacity.">
                                 <span class="ten-brief-img ten-media"><img src="assets/imgs/uploads/PROD_IMG_173__h_600_w_900.jpg" srcset="assets/imgs/uploads/PROD_IMG_173__h_206_w_310.jpg 310w, assets/imgs/uploads/PROD_IMG_173__h_600_w_900.jpg 900w" sizes="(min-width: 768px) 150px, 116px" alt="" loading="lazy" decoding="async">
                                     <span class="ten-brief-voice" aria-hidden="true"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10v4M10 7v10M14 9.5v5M18 8v8"/></svg></span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html" data-title="Global Scramble for Gas Assets Drives Dealmaking to a Decade High" data-kind="Brief" aria-pressed="false" aria-label="Save: Global Scramble for Gas Assets Drives Dealmaking to a Decade High"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                 </span>
                                 <div class="ten-brief-body">
                                     <h3 class="ten-title ten-brief-title"><a href="brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html">Global Scramble for Gas Assets Drives Dealmaking to a Decade High</a></h3>
@@ -1144,6 +1168,7 @@
                             <article class="ten-card ten-brief" data-say="Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets. Vodafone Qatar has established Infinity Signal Services LLC, a wholly owned subsidiary responsible for managing, operating and developing its telecommunications tower assets and passive infrastructure. The move is designed to strengthen infrastructure capabilities, support network expansion, improve operational efficiency and increase the value of Vodafone Qatar&#x27;s infrastructure assets.">
                                 <span class="ten-brief-img ten-media"><img src="assets/imgs/uploads/PROD_IMG_175__h_600_w_900.jpg" srcset="assets/imgs/uploads/PROD_IMG_175__h_206_w_310.jpg 310w, assets/imgs/uploads/PROD_IMG_175__h_600_w_900.jpg 900w" sizes="(min-width: 768px) 150px, 116px" alt="" loading="lazy" decoding="async">
                                     <span class="ten-brief-voice" aria-hidden="true"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10v4M10 7v10M14 9.5v5M18 8v8"/></svg></span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html" data-title="Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets" data-kind="Brief" aria-pressed="false" aria-label="Save: Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                 </span>
                                 <div class="ten-brief-body">
                                     <h3 class="ten-title ten-brief-title"><a href="brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html">Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets</a></h3>
@@ -1154,6 +1179,7 @@
                             <article class="ten-card ten-brief" data-say="UAE and Lebanon Revive Business Council as Economic Ties Accelerate. The UAE and Lebanon have revived their joint business council to strengthen trade, investment and private-sector partnerships. Bilateral non-oil trade reached $4.2 billion in 2025, up 35.6% year on year, highlighting renewed commercial momentum between the two markets.">
                                 <span class="ten-brief-img ten-media"><img src="assets/imgs/uploads/PROD_IMG_172__h_600_w_900.jpg" srcset="assets/imgs/uploads/PROD_IMG_172__h_206_w_310.jpg 310w, assets/imgs/uploads/PROD_IMG_172__h_600_w_900.jpg 900w" sizes="(min-width: 768px) 150px, 116px" alt="" loading="lazy" decoding="async">
                                     <span class="ten-brief-voice" aria-hidden="true"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10v4M10 7v10M14 9.5v5M18 8v8"/></svg></span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html" data-title="UAE and Lebanon Revive Business Council as Economic Ties Accelerate" data-kind="Brief" aria-pressed="false" aria-label="Save: UAE and Lebanon Revive Business Council as Economic Ties Accelerate"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                 </span>
                                 <div class="ten-brief-body">
                                     <h3 class="ten-title ten-brief-title"><a href="brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html">UAE and Lebanon Revive Business Council as Economic Ties Accelerate</a></h3>
@@ -1164,6 +1190,7 @@
                             <article class="ten-card ten-brief" data-say="Saudi Capital Expands Into European Leisure With €6 Billion Paris Project. France and Saudi Arabia have agreed on a €6 billion ($7 billion) theme-park development near Paris, including a Dragon Ball Z-themed park. Financed by Saudi entertainment and investment group Qiddiya, the project signals Saudi Arabia&#x27;s expanding investment footprint in global leisure and France&#x27;s continued attraction of large foreign investments.">
                                 <span class="ten-brief-img ten-media"><img src="assets/imgs/uploads/PROD_IMG_169__h_600_w_900.jpg" srcset="assets/imgs/uploads/PROD_IMG_169__h_206_w_310.jpg 310w, assets/imgs/uploads/PROD_IMG_169__h_600_w_900.jpg 900w" sizes="(min-width: 768px) 150px, 116px" alt="" loading="lazy" decoding="async">
                                     <span class="ten-brief-voice" aria-hidden="true"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10v4M10 7v10M14 9.5v5M18 8v8"/></svg></span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="brief/Saudi-Capital-Expands-Into-European-Leisure-With--6-Billion-Paris-Project.html" data-title="Saudi Capital Expands Into European Leisure With €6 Billion Paris Project" data-kind="Brief" aria-pressed="false" aria-label="Save: Saudi Capital Expands Into European Leisure With €6 Billion Paris Project"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                 </span>
                                 <div class="ten-brief-body">
                                     <h3 class="ten-title ten-brief-title"><a href="brief/Saudi-Capital-Expands-Into-European-Leisure-With--6-Billion-Paris-Project.html">Saudi Capital Expands Into European Leisure With €6 Billion Paris Project</a></h3>
@@ -1176,110 +1203,121 @@
             </div>
         </section>
 
-        <section class="ten-sec" id="leaders" aria-labelledby="tenCeosTitle">
-            <div class="container">
-                <h2 class="ten-ceo-mark" id="tenCeosTitle">
-                    <span class="ten-sr">TEN Global CEOs</span>
-                    <span class="ten-lockup" aria-hidden="true">
-                        <img class="ten-lockup-light" src="assets/imgs/brand/ten-mark.png" alt="" width="797" height="279">
-                        <img class="ten-lockup-dark" src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
-                        <span class="ten-lockup-rule"></span>
-                        <span class="ten-lockup-words"><span>Global</span><span>CEO</span></span>
-                    </span>
-                </h2>
-                <div class="ten-ceo-stage">
-                    <div class="swiper ten-swiper ten-swiper-ceo">
-                        <div class="swiper-wrapper">
+        <section class="ten-sec ten-ceo-sec" id="leaders" aria-labelledby="tenCeosTitle">
+            <div class="ten-ceo-band">
+                <div class="container">
+                    <div class="ten-ceo-layout">
+                        <h2 class="ten-ceo-mark" id="tenCeosTitle">
+                            <span class="ten-sr">TEN Global CEOs</span>
+                            <span class="ten-lockup" aria-hidden="true">
+                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <span class="ten-lockup-rule"></span>
+                                <span class="ten-lockup-words"><span>Global</span><span>CEO</span></span>
+                            </span>
+                        </h2>
+                        <div class="swiper ten-swiper ten-swiper-ceo">
+                            <div class="swiper-wrapper">
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/john-ternus.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">John Ternus</span>
-                                    <span class="ten-ceo-role">CEO, Apple</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/john-ternus.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">John Ternus</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Apple</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/jensen-huang.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Jensen Huang</span>
-                                    <span class="ten-ceo-role">CEO, Nvidia</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/jensen-huang.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Jensen Huang</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Nvidia</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/sundar-pichai.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Sundar Pichai</span>
-                                    <span class="ten-ceo-role">CEO, Alphabet</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/sundar-pichai.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Sundar Pichai</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Alphabet</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/satya-nadella.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Satya Nadella</span>
-                                    <span class="ten-ceo-role">CEO, Microsoft</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/satya-nadella.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Satya Nadella</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Microsoft</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/andy-jassy.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Andy Jassy</span>
-                                    <span class="ten-ceo-role">CEO, Amazon</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/andy-jassy.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Andy Jassy</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Amazon</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/cc-wei.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">C. C. Wei</span>
-                                    <span class="ten-ceo-role">CEO, TSMC</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/cc-wei.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">C. C. Wei</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, TSMC</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/amin-nasser.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Amin H. Nasser</span>
-                                    <span class="ten-ceo-role">CEO, Saudi Aramco</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/amin-nasser.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Amin H. Nasser</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Saudi Aramco</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/elon-musk.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Elon Musk</span>
-                                    <span class="ten-ceo-role">CEO, Tesla</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/elon-musk.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Elon Musk</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Tesla</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/mark-zuckerberg.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Mark Zuckerberg</span>
-                                    <span class="ten-ceo-role">CEO, Meta</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/mark-zuckerberg.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Mark Zuckerberg</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Meta</span>
+                                    </figcaption>
+                                </figure>
                         </div>
                         <div class="swiper-slide">
-                            <figure class="ten-ceo">
-                                <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/hock-tan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
-                                <figcaption class="ten-ceo-tag">
-                                    <span class="ten-ceo-name">Hock Tan</span>
-                                    <span class="ten-ceo-role">CEO, Broadcom</span>
-                                </figcaption>
-                            </figure>
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/hock-tan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Hock Tan</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-role">CEO, Broadcom</span>
+                                    </figcaption>
+                                </figure>
                         </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1347,6 +1385,7 @@
                                 <div class="ten-tcard-media">
                                     <a href="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/71.jpg" srcset="assets/imgs/covers/71-sm.jpg 480w, assets/imgs/covers/71.jpg 900w" sizes="(min-width: 1200px) 280px, (min-width: 992px) 30vw, (min-width: 576px) 45vw, 72vw" alt="" loading="lazy" decoding="async"></a>
                                     <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html" data-title="Meetings Rarely Kill Companies. Slow Decisions Do." data-kind="Thinking" aria-pressed="false" aria-label="Save: Meetings Rarely Kill Companies. Slow Decisions Do."><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                     <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html" class="ten-arrow" aria-label="Read: Meetings Rarely Kill Companies. Slow Decisions Do."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html">Meetings Rarely Kill Companies. Slow Decisions Do.</a></h3>
@@ -1357,6 +1396,7 @@
                                 <div class="ten-tcard-media">
                                     <a href="thinking/managing-organizational-scaling-hyper-growth.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-7964412__h600_w900.jpeg" srcset="assets/imgs/external/pexels/pexels-photo-7964412__h206_w310.jpeg 310w, assets/imgs/external/pexels/pexels-photo-7964412__h600_w900.jpeg 900w" sizes="(min-width: 1200px) 280px, (min-width: 992px) 30vw, (min-width: 576px) 45vw, 72vw" alt="" loading="lazy" decoding="async"></a>
                                     <span class="ten-pill ten-pill--img">1 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="thinking/managing-organizational-scaling-hyper-growth.html" data-title="Managing Organizational Scaling During Hyper-Growth" data-kind="Thinking" aria-pressed="false" aria-label="Save: Managing Organizational Scaling During Hyper-Growth"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                     <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="thinking/managing-organizational-scaling-hyper-growth.html" class="ten-arrow" aria-label="Read: Managing Organizational Scaling During Hyper-Growth"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="thinking/managing-organizational-scaling-hyper-growth.html">Managing Organizational Scaling During Hyper-Growth</a></h3>
@@ -1367,6 +1407,7 @@
                                 <div class="ten-tcard-media">
                                     <a href="thinking/Every-Budget-Is-a-Strategy-Document.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/81.jpg" srcset="assets/imgs/covers/81-sm.jpg 480w, assets/imgs/covers/81.jpg 900w" sizes="(min-width: 1200px) 280px, (min-width: 992px) 30vw, (min-width: 576px) 45vw, 72vw" alt="" loading="lazy" decoding="async"></a>
                                     <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Every-Budget-Is-a-Strategy-Document.html" data-title="Every Budget Is a Strategy Document" data-kind="Thinking" aria-pressed="false" aria-label="Save: Every Budget Is a Strategy Document"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                     <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="thinking/Every-Budget-Is-a-Strategy-Document.html" class="ten-arrow" aria-label="Read: Every Budget Is a Strategy Document"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="thinking/Every-Budget-Is-a-Strategy-Document.html">Every Budget Is a Strategy Document</a></h3>
@@ -1377,6 +1418,7 @@
                                 <div class="ten-tcard-media">
                                     <a href="thinking/Momentum-Can-Hide-Strategic-Drift.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/72.jpg" srcset="assets/imgs/covers/72-sm.jpg 480w, assets/imgs/covers/72.jpg 900w" sizes="(min-width: 1200px) 280px, (min-width: 992px) 30vw, (min-width: 576px) 45vw, 72vw" alt="" loading="lazy" decoding="async"></a>
                                     <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Momentum-Can-Hide-Strategic-Drift.html" data-title="Momentum Can Hide Strategic Drift" data-kind="Thinking" aria-pressed="false" aria-label="Save: Momentum Can Hide Strategic Drift"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                     <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="thinking/Momentum-Can-Hide-Strategic-Drift.html" class="ten-arrow" aria-label="Read: Momentum Can Hide Strategic Drift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="thinking/Momentum-Can-Hide-Strategic-Drift.html">Momentum Can Hide Strategic Drift</a></h3>
@@ -1387,6 +1429,7 @@
                                 <div class="ten-tcard-media">
                                     <a href="thinking/Companies-Rarely-Outgrow-Their-Structure.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/70.jpg" srcset="assets/imgs/covers/70-sm.jpg 480w, assets/imgs/covers/70.jpg 900w" sizes="(min-width: 1200px) 280px, (min-width: 992px) 30vw, (min-width: 576px) 45vw, 72vw" alt="" loading="lazy" decoding="async"></a>
                                     <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Companies-Rarely-Outgrow-Their-Structure.html" data-title="Companies Rarely Outgrow Their Structure" data-kind="Thinking" aria-pressed="false" aria-label="Save: Companies Rarely Outgrow Their Structure"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                     <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="thinking/Companies-Rarely-Outgrow-Their-Structure.html" class="ten-arrow" aria-label="Read: Companies Rarely Outgrow Their Structure"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="thinking/Companies-Rarely-Outgrow-Their-Structure.html">Companies Rarely Outgrow Their Structure</a></h3>
@@ -1397,6 +1440,7 @@
                                 <div class="ten-tcard-media">
                                     <a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/73.jpg" srcset="assets/imgs/covers/73-sm.jpg 480w, assets/imgs/covers/73.jpg 900w" sizes="(min-width: 1200px) 280px, (min-width: 992px) 30vw, (min-width: 576px) 45vw, 72vw" alt="" loading="lazy" decoding="async"></a>
                                     <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="thinking/The-Best-Companies-Change-Before-They-Have-To.html" data-title="The Best Companies Change Before They Have To" data-kind="Thinking" aria-pressed="false" aria-label="Save: The Best Companies Change Before They Have To"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                                     <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html" class="ten-arrow" aria-label="Read: The Best Companies Change Before They Have To"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html">The Best Companies Change Before They Have To</a></h3>

@@ -1080,23 +1080,33 @@
 </style>
 
 <main id="content" tabindex="-1" class="cat-page">
-    <div class="container">
-        
-        <!-- Section header: the section's photograph with its name set on it -->
-        <section class="cat-hero" aria-labelledby="catTitle">
-            <div class="cat-hero-media">
-                <img class="cat-hero-img" src="assets/imgs/sections/blog-1200.jpg" srcset="assets/imgs/sections/blog-1200.jpg 1200w, assets/imgs/sections/blog-2400.jpg 2400w" sizes="(min-width: 1200px) 1170px, 100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 45% 45%">
-                <div class="cat-hero-text">
-                    <h1 class="cat-title" id="catTitle">Blog</h1>
-                    <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
-                </div>
-                <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Play Today's Brief narration">
-                    <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
-                        <polygon points="6 3 20 12 6 21 6 3"></polygon>
-                    </svg>
-                </button>
+<!-- Section header: the section's photograph across the page, its name, and the listen controls on it -->
+    <section class="cat-hero" aria-labelledby="catTitle">
+        <div class="cat-hero-media">
+            <div class="cat-hero-art" aria-hidden="true">
+                <img class="cat-hero-img" src="assets/imgs/sections/blog-1200.jpg" srcset="assets/imgs/sections/blog-1200.jpg 1200w, assets/imgs/sections/blog-2400.jpg 2400w" sizes="100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 45% 45%">
+                <img class="cat-hero-blur" src="assets/imgs/sections/blog-1200.jpg" width="1200" height="670" alt="" decoding="async" style="object-position: 45% 45%">
             </div>
-        </section>
+            <div class="container cat-hero-text">
+                <h1 class="cat-title" id="catTitle">Blog</h1>
+                <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
+                <div class="cat-hero-bar">
+                    <div class="cat-hero-picks">
+                        <label class="ten-pick ten-read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name">Brief</span><svg class="ten-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                            <select class="ten-pick-select" aria-label="What to read"><option value="headline">Headlines</option><option value="brief">Brief</option><option value="full">Full stories</option></select>
+                        </label>
+                    </div>
+                    <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Listen to Blog">
+                        <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
+                            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
 
         <!-- Stories, as the home page's Thinking cards -->
         <section class="ten-tgrid" aria-label="Stories">

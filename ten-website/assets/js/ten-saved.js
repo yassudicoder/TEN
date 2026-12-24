@@ -2,6 +2,7 @@
    - Bookmark buttons on cards (.ten-save, with data-url and data-title) and the save button on an article's cover
      (#blogSaveBtn) add or remove the story.
    - saved.html (the "Saved" tab) lists them as story cards (#tenSavedList), or says how to save one (#tenSavedEmpty).
+   - window.tenSaved lets the player's save button save whatever is playing.
    Each entry: { u: path, t: title, i: image path, k: section, d: time saved }. Older entries were bare paths. */
 (function () {
     'use strict';
@@ -67,12 +68,13 @@
             var card = btn.closest('.ten-card');
             img = card ? card.querySelector('img') : null;
             var pill = card && card.querySelector('.ten-pill:not(.ten-pill--img)');   // the card's own section label
-            label = pill ? pill.textContent.trim() : '';
+            label = btn.getAttribute('data-kind') || (pill ? pill.textContent.trim() : '');
         }
         var i = btn.getAttribute('data-img') || (img ? img.getAttribute('src') : '');
         return { u: u, t: t.replace(/\s+/g, ' ').trim(), i: i ? path(i) : '', k: label || kind(u) };
     }
 
+    var hooks = [];
     function paint() {
         var list = read();
         document.querySelectorAll('.ten-save, #blogSaveBtn').forEach(function (b) {
@@ -83,6 +85,7 @@
                 b.setAttribute('aria-label', on ? 'Remove from saved' : 'Save article for later');
             }
         });
+        hooks.forEach(function (fn) { try { fn(); } catch (e) {} });
     }
 
     // saved.html
@@ -120,12 +123,8 @@
         }
     }
 
-    document.addEventListener('click', function (e) {
-        var b = e.target.closest('.ten-save, #blogSaveBtn');
-        if (!b) return;
-        e.preventDefault();
-        var item = entry(b);
-        if (!item.u) return;
+    // Adds the story if it is not saved, removes it if it is; true when it is now saved
+    function flip(item) {
         var list = read(), at = find(list, item.u);
         if (at === -1) {
             item.d = Date.now();
@@ -134,6 +133,31 @@
             list.splice(at, 1);
         }
         write(list);
+        return at === -1;
+    }
+
+    // For other scripts (the player's save button): has(url), toggle({u, t, i, k}), onChange(fn)
+    window.tenSaved = {
+        has: function (u) { u = path(u || ''); return !!u && find(read(), u) !== -1; },
+        toggle: function (x) {
+            var u = path((x && x.u) || '');
+            if (!u) return false;
+            var on = flip({ u: u, t: String(x.t || '').replace(/\s+/g, ' ').trim(), i: x.i ? path(x.i) : '', k: x.k || kind(u) });
+            render();
+            paint();
+            toast(on ? 'Saved for later' : 'Removed from saved');
+            return on;
+        },
+        onChange: function (fn) { if (typeof fn === 'function') hooks.push(fn); }
+    };
+
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest('.ten-save, #blogSaveBtn');
+        if (!b) return;
+        e.preventDefault();
+        var item = entry(b);
+        if (!item.u) return;
+        var at = flip(item) ? -1 : 0, list = read();
         if (listEl && listEl.contains(b)) {
             // On the Saved page, keep focus in the list after a card goes
             var cards = Array.prototype.slice.call(listEl.querySelectorAll('.ten-save'));

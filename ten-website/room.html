@@ -1080,46 +1080,59 @@
 </style>
 
 <main id="content" tabindex="-1" class="cat-page">
-    <div class="container">
-        
-        <!-- Section header: the section's photograph with its name set on it -->
-        <section class="cat-hero" aria-labelledby="catTitle">
-            <div class="cat-hero-media">
-                <img class="cat-hero-img" src="assets/imgs/sections/room-1200.jpg" srcset="assets/imgs/sections/room-1200.jpg 1200w, assets/imgs/sections/room-2400.jpg 2400w" sizes="(min-width: 1200px) 1170px, 100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 50% 18%">
-                <div class="cat-hero-text">
-                    <h1 class="cat-title" id="catTitle">Room</h1>
-                    <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
-                </div>
-                <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Play Today's Brief narration">
-                    <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
-                        <polygon points="6 3 20 12 6 21 6 3"></polygon>
-                    </svg>
-                </button>
+<!-- Section header: the section's photograph across the page, its name, and the listen controls on it -->
+    <section class="cat-hero" aria-labelledby="catTitle">
+        <div class="cat-hero-media">
+            <div class="cat-hero-art" aria-hidden="true">
+                <img class="cat-hero-img" src="assets/imgs/sections/room-1200.jpg" srcset="assets/imgs/sections/room-1200.jpg 1200w, assets/imgs/sections/room-2400.jpg 2400w" sizes="100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 50% 18%">
+                <img class="cat-hero-blur" src="assets/imgs/sections/room-1200.jpg" width="1200" height="670" alt="" decoding="async" style="object-position: 50% 18%">
             </div>
-        </section>
+            <div class="container cat-hero-text">
+                <h1 class="cat-title" id="catTitle">Room</h1>
+                <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
+                <div class="cat-hero-bar">
+                    <div class="cat-hero-picks">
+                        <label class="ten-pick ten-read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name">Brief</span><svg class="ten-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                            <select class="ten-pick-select" aria-label="What to read"><option value="headline">Headlines</option><option value="brief">Brief</option><option value="full">Full stories</option></select>
+                        </label>
+                    </div>
+                    <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Listen to Room">
+                        <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
+                            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
 
         <!-- Stories, as the home page's Thinking cards -->
         <section class="ten-tgrid" aria-label="Stories">
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="The Innovation Pipeline Fallacy. Big innovation pipelines are sold as a hedge against disruption. More often they swamp a company’s capacity to choose and shelter managers from accountability.">
                 <div class="ten-tcard-media">
                     <a href="room/innovation-pipeline-fallacy-resource-allocation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-36712887__h600_w900.jpeg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="room/innovation-pipeline-fallacy-resource-allocation.html" data-title="The Innovation Pipeline Fallacy" data-kind="Room" aria-pressed="false" aria-label="Save: The Innovation Pipeline Fallacy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="room/innovation-pipeline-fallacy-resource-allocation.html" class="ten-arrow" aria-label="Read: The Innovation Pipeline Fallacy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="room/innovation-pipeline-fallacy-resource-allocation.html">The Innovation Pipeline Fallacy</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="The Information Trap in High-Pressure Decisions.">
                 <div class="ten-tcard-media">
                     <a href="room/the-information-trap-in-high-pressure-decisions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-7433882__h220_w320.jpeg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">07 Jul, 2026</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="room/the-information-trap-in-high-pressure-decisions.html" data-title="The Information Trap in High-Pressure Decisions" data-kind="Room" aria-pressed="false" aria-label="Save: The Information Trap in High-Pressure Decisions"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="room/the-information-trap-in-high-pressure-decisions.html" class="ten-arrow" aria-label="Read: The Information Trap in High-Pressure Decisions"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="room/the-information-trap-in-high-pressure-decisions.html">The Information Trap in High-Pressure Decisions</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="The Illusion of the War Room. In a crisis, leaders instinctively pull decisions into a small war room. It looks decisive but slows decisions, degrades their quality and teaches capable operators to stop acting.">
                 <div class="ten-tcard-media">
                     <a href="room/the-illusion-of-the-war-room.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-7433882__h600_w900.jpeg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">3 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="room/the-illusion-of-the-war-room.html" data-title="The Illusion of the War Room" data-kind="Room" aria-pressed="false" aria-label="Save: The Illusion of the War Room"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="room/the-illusion-of-the-war-room.html" class="ten-arrow" aria-label="Read: The Illusion of the War Room"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="room/the-illusion-of-the-war-room.html">The Illusion of the War Room</a></h2>

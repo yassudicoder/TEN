@@ -192,3 +192,24 @@
         }
     });
 })();
+
+/* Section pages: the header photo blurs as the page scrolls past it, like Spotify's artist pages. Sets --p on the
+   photo from 0 (at the top) to 1 (most of it scrolled away); ten-brand.css fades in a blurred copy, drifts the photo
+   and fades the name with it. */
+(function () {
+    'use strict';
+    var media = document.querySelector('.cat-hero-media');
+    if (!media) return;
+    var queued = false, last = -1;
+    function update() {
+        queued = false;
+        var r = media.getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, -r.top / (r.height * 0.7)));
+        p = Math.round(p * 100) / 100;
+        if (p !== last) { media.style.setProperty('--p', p); last = p; }
+    }
+    function ask() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    update();
+})();

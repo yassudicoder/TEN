@@ -1080,158 +1080,185 @@
 </style>
 
 <main id="content" tabindex="-1" class="cat-page">
-    <div class="container">
-        
-        <!-- Section header: the section's photograph with its name set on it -->
-        <section class="cat-hero" aria-labelledby="catTitle">
-            <div class="cat-hero-media">
-                <img class="cat-hero-img" src="assets/imgs/sections/thinking-1200.jpg" srcset="assets/imgs/sections/thinking-1200.jpg 1200w, assets/imgs/sections/thinking-2400.jpg 2400w" sizes="(min-width: 1200px) 1170px, 100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 50% 58%">
-                <div class="cat-hero-text">
-                    <h1 class="cat-title" id="catTitle">Thinking</h1>
-                    <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
-                </div>
-                <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Play Today's Brief narration">
-                    <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
-                        <polygon points="6 3 20 12 6 21 6 3"></polygon>
-                    </svg>
-                </button>
+<!-- Section header: the section's photograph across the page, its name, and the listen controls on it -->
+    <section class="cat-hero" aria-labelledby="catTitle">
+        <div class="cat-hero-media">
+            <div class="cat-hero-art" aria-hidden="true">
+                <img class="cat-hero-img" src="assets/imgs/sections/thinking-1200.jpg" srcset="assets/imgs/sections/thinking-1200.jpg 1200w, assets/imgs/sections/thinking-2400.jpg 2400w" sizes="100vw" width="2400" height="1340" alt="" fetchpriority="high" style="object-position: 50% 58%">
+                <img class="cat-hero-blur" src="assets/imgs/sections/thinking-1200.jpg" width="1200" height="670" alt="" decoding="async" style="object-position: 50% 58%">
             </div>
-        </section>
+            <div class="container cat-hero-text">
+                <h1 class="cat-title" id="catTitle">Thinking</h1>
+                <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
+                <div class="cat-hero-bar">
+                    <div class="cat-hero-picks">
+                        <label class="ten-pick ten-read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name">Brief</span><svg class="ten-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                            <select class="ten-pick-select" aria-label="What to read"><option value="headline">Headlines</option><option value="brief">Brief</option><option value="full">Full stories</option></select>
+                        </label>
+                    </div>
+                    <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Listen to Thinking">
+                        <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
+                            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
 
         <!-- Stories, as the home page's Thinking cards -->
         <section class="ten-tgrid" aria-label="Stories">
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Companies Lose Customers Long Before Revenue Declines. Revenue is the last place customer loss shows up. The earlier evidence is in how customers behave, and most companies are not measuring it.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Companies-Lose-Customers-Long-Before-Revenue-Declines.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/82.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Companies-Lose-Customers-Long-Before-Revenue-Declines.html" data-title="Companies Lose Customers Long Before Revenue Declines" data-kind="Thinking" aria-pressed="false" aria-label="Save: Companies Lose Customers Long Before Revenue Declines"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Companies-Lose-Customers-Long-Before-Revenue-Declines.html" class="ten-arrow" aria-label="Read: Companies Lose Customers Long Before Revenue Declines"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Companies-Lose-Customers-Long-Before-Revenue-Declines.html">Companies Lose Customers Long Before Revenue Declines</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Every Budget Is a Strategy Document. A company’s budget shows its real priorities more clearly than its strategy presentation does. Where money, talent and attention go reveals what leadership truly considers important.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Every-Budget-Is-a-Strategy-Document.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/81.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Every-Budget-Is-a-Strategy-Document.html" data-title="Every Budget Is a Strategy Document" data-kind="Thinking" aria-pressed="false" aria-label="Save: Every Budget Is a Strategy Document"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Every-Budget-Is-a-Strategy-Document.html" class="ten-arrow" aria-label="Read: Every Budget Is a Strategy Document"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Every-Budget-Is-a-Strategy-Document.html">Every Budget Is a Strategy Document</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Information Is Everywhere. Judgment Is Rare. Executives have more information than ever, and much of it is noise. The advantage belongs to leaders with the judgment to see what matters and what it means.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Information-Is-Everywhere.-Judgment-Is-Rare.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/80.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Information-Is-Everywhere.-Judgment-Is-Rare.html" data-title="Information Is Everywhere. Judgment Is Rare." data-kind="Thinking" aria-pressed="false" aria-label="Save: Information Is Everywhere. Judgment Is Rare."><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Information-Is-Everywhere.-Judgment-Is-Rare.html" class="ten-arrow" aria-label="Read: Information Is Everywhere. Judgment Is Rare."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Information-Is-Everywhere.-Judgment-Is-Rare.html">Information Is Everywhere. Judgment Is Rare.</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="The Fastest Learner Usually Wins the Market.">
                 <div class="ten-tcard-media">
                     <a href="thinking/The-Fastest-Learner-Usually-Wins-the-Market.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/79-sm.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/The-Fastest-Learner-Usually-Wins-the-Market.html" data-title="The Fastest Learner Usually Wins the Market" data-kind="Thinking" aria-pressed="false" aria-label="Save: The Fastest Learner Usually Wins the Market"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/The-Fastest-Learner-Usually-Wins-the-Market.html" class="ten-arrow" aria-label="Read: The Fastest Learner Usually Wins the Market"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/The-Fastest-Learner-Usually-Wins-the-Market.html">The Fastest Learner Usually Wins the Market</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="The CEOs Who Win Think in Second-Order Effects. A decision’s first result is only the start of its effects. CEOs who keep asking what happens next see risks and opportunities that a focus on immediate outcomes misses.">
                 <div class="ten-tcard-media">
                     <a href="thinking/The-CEOs-Who-Win-Think-in-Second-Order-Effects.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/78.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/The-CEOs-Who-Win-Think-in-Second-Order-Effects.html" data-title="The CEOs Who Win Think in Second-Order Effects" data-kind="Thinking" aria-pressed="false" aria-label="Save: The CEOs Who Win Think in Second-Order Effects"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/The-CEOs-Who-Win-Think-in-Second-Order-Effects.html" class="ten-arrow" aria-label="Read: The CEOs Who Win Think in Second-Order Effects"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/The-CEOs-Who-Win-Think-in-Second-Order-Effects.html">The CEOs Who Win Think in Second-Order Effects</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Resilient Companies Recover Faster Because They Prepare Earlier.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Resilient-Companies-Recover-Faster-Because-They-Prepare-Earlier.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/77-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Resilient-Companies-Recover-Faster-Because-They-Prepare-Earlier.html" data-title="Resilient Companies Recover Faster Because They Prepare Earlier" data-kind="Thinking" aria-pressed="false" aria-label="Save: Resilient Companies Recover Faster Because They Prepare Earlier"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Resilient-Companies-Recover-Faster-Because-They-Prepare-Earlier.html" class="ten-arrow" aria-label="Read: Resilient Companies Recover Faster Because They Prepare Earlier"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Resilient-Companies-Recover-Faster-Because-They-Prepare-Earlier.html">Resilient Companies Recover Faster Because They Prepare Earlier</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Every Decision Creates a Future Constraint. Decisions are judged by what they deliver first. Their larger effect is on the choices a company can make afterwards, and leaders should weigh that before they commit.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Every-Decision-Creates-a-Future-Constraint.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/76.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">4 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Every-Decision-Creates-a-Future-Constraint.html" data-title="Every Decision Creates a Future Constraint" data-kind="Thinking" aria-pressed="false" aria-label="Save: Every Decision Creates a Future Constraint"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Every-Decision-Creates-a-Future-Constraint.html" class="ten-arrow" aria-label="Read: Every Decision Creates a Future Constraint"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Every-Decision-Creates-a-Future-Constraint.html">Every Decision Creates a Future Constraint</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Execution Begins With Clarity, Not Motivation. Companies often treat execution as a matter of effort. It depends more on whether people know what matters, who owns each decision and what outcome the organization wants.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Execution-Begins-With-Clarity--Not-Motivation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/75.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Execution-Begins-With-Clarity--Not-Motivation.html" data-title="Execution Begins With Clarity, Not Motivation" data-kind="Thinking" aria-pressed="false" aria-label="Save: Execution Begins With Clarity, Not Motivation"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Execution-Begins-With-Clarity--Not-Motivation.html" class="ten-arrow" aria-label="Read: Execution Begins With Clarity, Not Motivation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Execution-Begins-With-Clarity--Not-Motivation.html">Execution Begins With Clarity, Not Motivation</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="The CEO’s Real Job Is Reducing Uncertainty. A CEO cannot remove uncertainty from a business. The job is to stop it from turning into paralysis by giving the organization enough clarity to act.">
                 <div class="ten-tcard-media">
                     <a href="thinking/The-CEO-s-Real-Job-Is-Reducing-Uncertainty.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/74.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/The-CEO-s-Real-Job-Is-Reducing-Uncertainty.html" data-title="The CEO’s Real Job Is Reducing Uncertainty" data-kind="Thinking" aria-pressed="false" aria-label="Save: The CEO’s Real Job Is Reducing Uncertainty"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/The-CEO-s-Real-Job-Is-Reducing-Uncertainty.html" class="ten-arrow" aria-label="Read: The CEO’s Real Job Is Reducing Uncertainty"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/The-CEO-s-Real-Job-Is-Reducing-Uncertainty.html">The CEO’s Real Job Is Reducing Uncertainty</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="The Best Companies Change Before They Have To. Companies that wait for change to become unavoidable end up transforming under pressure. The ones that adapt best start while the business is still healthy and they still have a choice.">
                 <div class="ten-tcard-media">
                     <a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/73.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/The-Best-Companies-Change-Before-They-Have-To.html" data-title="The Best Companies Change Before They Have To" data-kind="Thinking" aria-pressed="false" aria-label="Save: The Best Companies Change Before They Have To"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html" class="ten-arrow" aria-label="Read: The Best Companies Change Before They Have To"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html">The Best Companies Change Before They Have To</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Momentum Can Hide Strategic Drift. Strong results discourage the scrutiny a strategy needs. Companies drift off course through many reasonable decisions, and the best time to test a winning model is while it is still winning.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Momentum-Can-Hide-Strategic-Drift.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/72.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Momentum-Can-Hide-Strategic-Drift.html" data-title="Momentum Can Hide Strategic Drift" data-kind="Thinking" aria-pressed="false" aria-label="Save: Momentum Can Hide Strategic Drift"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Momentum-Can-Hide-Strategic-Drift.html" class="ten-arrow" aria-label="Read: Momentum Can Hide Strategic Drift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Momentum-Can-Hide-Strategic-Drift.html">Momentum Can Hide Strategic Drift</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Meetings Rarely Kill Companies. Slow Decisions Do. Slow companies usually suffer from unclear ownership, excessive consensus and postponed decisions. Fixing those, and matching each decision’s process to its risk, does more for speed than cutting meetings.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/71.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html" data-title="Meetings Rarely Kill Companies. Slow Decisions Do." data-kind="Thinking" aria-pressed="false" aria-label="Save: Meetings Rarely Kill Companies. Slow Decisions Do."><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html" class="ten-arrow" aria-label="Read: Meetings Rarely Kill Companies. Slow Decisions Do."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Meetings-Rarely-Kill-Companies.-Slow-Decisions-Do..html">Meetings Rarely Kill Companies. Slow Decisions Do.</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Companies Rarely Outgrow Their Structure. Growth usually slows when a company keeps running on a structure designed for a much smaller business. Redesigning how decisions move is what keeps it scaling.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Companies-Rarely-Outgrow-Their-Structure.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/70.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Companies-Rarely-Outgrow-Their-Structure.html" data-title="Companies Rarely Outgrow Their Structure" data-kind="Thinking" aria-pressed="false" aria-label="Save: Companies Rarely Outgrow Their Structure"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Companies-Rarely-Outgrow-Their-Structure.html" class="ten-arrow" aria-label="Read: Companies Rarely Outgrow Their Structure"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Companies-Rarely-Outgrow-Their-Structure.html">Companies Rarely Outgrow Their Structure</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Being Busy Is Not the Same as Leading. A full calendar has become a badge of executive leadership. It is better read as a record of the decisions and capabilities an organization still cannot manage without its leaders.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Being-Busy-Is-Not-the-Same-as-Leading.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/69.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Being-Busy-Is-Not-the-Same-as-Leading.html" data-title="Being Busy Is Not the Same as Leading " data-kind="Thinking" aria-pressed="false" aria-label="Save: Being Busy Is Not the Same as Leading "><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Being-Busy-Is-Not-the-Same-as-Leading.html" class="ten-arrow" aria-label="Read: Being Busy Is Not the Same as Leading "><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Being-Busy-Is-Not-the-Same-as-Leading.html">Being Busy Is Not the Same as Leading</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Scaling Magnifies Strengths and Weaknesses. Growth amplifies a company’s character more often than it changes it, turning good processes and strong cultures into advantages and exposing weaknesses that were easy to tolerate when the business was small.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Scaling-Magnifies-Strengths-and-Weaknesses.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/68.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Scaling-Magnifies-Strengths-and-Weaknesses.html" data-title="Scaling Magnifies Strengths and Weaknesses" data-kind="Thinking" aria-pressed="false" aria-label="Save: Scaling Magnifies Strengths and Weaknesses"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Scaling-Magnifies-Strengths-and-Weaknesses.html" class="ten-arrow" aria-label="Read: Scaling Magnifies Strengths and Weaknesses"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Scaling-Magnifies-Strengths-and-Weaknesses.html">Scaling Magnifies Strengths and Weaknesses</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Most Companies Don&#x27;t Have an Execution Problem. They Have a Decision Problem. Leaders tend to blame execution when strategy stalls. The failure usually starts earlier, in decisions that were unclear, delayed or misaligned.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Most-Companies-Don-t-Have-an-Execution-Problem.-They-Have-a-Decision-Problem..html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/67.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Most-Companies-Don-t-Have-an-Execution-Problem.-They-Have-a-Decision-Problem..html" data-title="Most Companies Don&#039;t Have an Execution Problem. They Have a Decision Problem." data-kind="Thinking" aria-pressed="false" aria-label="Save: Most Companies Don&#039;t Have an Execution Problem. They Have a Decision Problem."><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Most-Companies-Don-t-Have-an-Execution-Problem.-They-Have-a-Decision-Problem..html" class="ten-arrow" aria-label="Read: Most Companies Don&#039;t Have an Execution Problem. They Have a Decision Problem."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Most-Companies-Don-t-Have-an-Execution-Problem.-They-Have-a-Decision-Problem..html">Most Companies Don&#039;t Have an Execution Problem. They Have a Decision Problem.</a></h2>
             </article>
-            <article class="ten-card ten-tcard">
+            <article class="ten-card ten-tcard" data-say="Every Competitive Advantage Has an Expiry Date. Competitive advantages fade as markets move on. The companies that endure question the assumptions behind their success while performance is still strong, and build the next advantage before the current one runs out.">
                 <div class="ten-tcard-media">
                     <a href="thinking/Every-Competitive-Advantage-Has-an-Expiry-Date.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/66.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="thinking/Every-Competitive-Advantage-Has-an-Expiry-Date.html" data-title="Every Competitive Advantage Has an Expiry Date " data-kind="Thinking" aria-pressed="false" aria-label="Save: Every Competitive Advantage Has an Expiry Date "><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="thinking/Every-Competitive-Advantage-Has-an-Expiry-Date.html" class="ten-arrow" aria-label="Read: Every Competitive Advantage Has an Expiry Date "><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="thinking/Every-Competitive-Advantage-Has-an-Expiry-Date.html">Every Competitive Advantage Has an Expiry Date</a></h2>

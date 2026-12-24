@@ -359,6 +359,16 @@ html .ten-player-title:hover { color: #fff; text-decoration: underline; text-und
 .ten-player-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .ten-player-toggle svg { width: 26px; height: 26px; }
 .ten-player-close svg { width: 20px; height: 20px; fill: none; opacity: 0.8; }
+/* Save, beside close (like Spotify's add button): an outline bookmark that fills gold once the story is saved */
+.ten-player-save[hidden] { display: none; }
+.ten-player-save svg { width: 22px; height: 22px; fill: none; }
+.ten-player-save[aria-pressed="true"] { color: #ECA410; }
+.ten-player-save[aria-pressed="true"] svg path { fill: currentColor; }
+/* Phones: four buttons, so a little tighter, leaving the headline room */
+@media (max-width: 767.98px) {
+    .ten-player { gap: 6px; }
+    .ten-player-btn { width: 38px; height: 38px; }
+}
 .ten-player .i-pause,
 .ten-player[data-state="playing"] .i-play { display: none; }
 .ten-player[data-state="playing"] .i-pause { display: block; }
@@ -418,39 +428,100 @@ html .contact-page,
 html .discover-page,
 html main.blog-article-page { padding-top: 24px; padding-bottom: var(--ten-end); }
 
-/* Section pages (Brief, Thinking, Deep Dive, Playbook, Decisions, Room, Blog): a Spotify-style header,
-   the section's photograph with its name set on it and the gold play button inside it */
-html .cat-hero { margin-bottom: var(--ten-head); }
+/* Section pages (Brief, Thinking, Deep Dive, Playbook, Decisions, Room, Blog): a Spotify artist-page header.
+   The section's photograph runs the full width of the screen under the site header. On it: the name, the line
+   under it, then the listen controls: what to read (a glass pill) and the gold play button.
+   As the page scrolls the photo drifts down a little, a blurred copy of it fades in and the name fades out
+   (assets/js/ten-header.js sets --p from 0 to 1).
+   The photograph has no hard edge: it fades into the page at its foot (--fade, below the controls) and softly
+   at its top, so the banner melts into the page and the header. */
+html main.cat-page { padding-top: 0; }
+html .cat-hero { margin-bottom: 8px; }
 html .cat-hero-media {
-    position: relative; isolation: isolate; overflow: hidden;
-    height: clamp(220px, 21vw, 300px); border-radius: 20px; background: #0b1424;
+    --p: 0; --fade: 56px;
+    position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 316px;
 }
-html .cat-hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-html .cat-hero-media::after {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.32) 50%, rgba(0, 0, 0, 0.8) 100%),
-                linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 55%);
+html .cat-hero-art {
+    position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #0b1424;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0, #000 44px, #000 calc(100% - var(--fade)), transparent 100%);
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0, #000 44px, #000 calc(100% - var(--fade)), transparent 100%);
 }
-html .cat-hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 88px 20px 20px; }
+/* Dark mode: the header is black too, so the photograph rises out of black at its top as well */
+html[data-bs-theme=dark] .cat-hero-art {
+    background: #111;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 64px, #000 calc(100% - var(--fade)), transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 64px, #000 calc(100% - var(--fade)), transparent 100%);
+}
+html .cat-hero-img,
+html .cat-hero-blur {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transform: translate3d(0, calc(var(--p) * 22%), 0);
+}
+/* The blur is drawn once; scrolling only changes its opacity, which costs the browser nothing */
+html .cat-hero-blur {
+    opacity: var(--p); filter: blur(22px) saturate(1.1);
+    transform: translate3d(0, calc(var(--p) * 22%), 0) scale(1.12);
+}
+html .cat-hero-art::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0.42) 46%, rgba(0, 0, 0, 0.84) 100%);
+}
+html .cat-hero-text { position: relative; width: 100%; padding-bottom: 34px; }
+html .cat-hero .cat-title,
+html .cat-hero .cat-subtitle { opacity: calc(1 - var(--p) * 1.3); }
 html .cat-hero .cat-title {
     margin: 0; color: #fff; font-family: var(--ten-serif); font-weight: 700;
     font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem); line-height: 0.95; letter-spacing: -0.02em;
     text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
 }
-html .cat-hero .cat-subtitle { margin: 8px 0 0; color: rgba(255, 255, 255, 0.86); font-size: 0.95rem; }
-/* The play button sits in the photo's bottom-right corner, level with the subtitle */
-html .cat-hero .cat-banner-play-btn {
-    position: absolute; right: 20px; bottom: 20px; width: 52px; height: 52px;
+html .cat-hero .cat-subtitle { max-width: 34em; margin: 10px 0 0; color: rgba(255, 255, 255, 0.86); font-size: 0.95rem; line-height: 1.45; }
+/* On the photo, under the name: what to read on the left, the play button on the right */
+html .cat-hero-bar { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+html .cat-hero-picks { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html .cat-hero-bar .cat-banner-play-btn {
+    position: static; flex: none; width: 56px; height: 56px; margin-left: auto; background: var(--ten-gold);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
-@media (min-width: 768px) {
-    html .cat-hero-text { padding: 0 112px 26px 32px; }
-    html .cat-hero .cat-subtitle { font-size: 1rem; }
-    html .cat-hero .cat-banner-play-btn { right: 32px; bottom: 26px; width: 56px; height: 56px; }
+html .cat-hero-bar .cat-banner-play-btn svg { width: 24px; height: 24px; fill: var(--ten-navy); }
+html[data-bs-theme=dark] .cat-hero-bar .cat-banner-play-btn svg { fill: #000; }
+html .cat-hero-bar .cat-banner-play-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* What to read, on a photo (section banner, article cover): a clear glass pill like the save and share buttons,
+   white type, the icon in gold. A real <select> lies over it, so a keyboard, a screen reader and the phone's own
+   picker all work. */
+html .ten-pick {
+    position: relative; display: inline-flex; flex: 0 1 auto; align-items: center; gap: 7px; min-width: 0; height: 40px; padding: 0 10px 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background-color: rgba(0, 16, 38, 0.36); color: #fff;
+    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+    font-size: 0.875rem; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 0.2s, border-color 0.2s;
 }
-@media (min-width: 992px) {
-    html .cat-hero-text { padding: 0 128px 30px 40px; }
-    html .cat-hero .cat-banner-play-btn { right: 40px; bottom: 30px; width: 60px; height: 60px; }
+html[data-bs-theme=dark] .ten-pick { background-color: rgba(0, 0, 0, 0.42); }
+html .ten-pick[hidden] { display: none; }
+html .ten-pick > svg { flex: none; width: 18px; height: 18px; color: #ECA410; }
+html .ten-pick > .ten-pick-chev { width: 15px; height: 15px; color: rgba(255, 255, 255, 0.75); }
+html .ten-pick-name { min-width: 0; max-width: 8em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+html .ten-pick:hover { border-color: rgba(255, 255, 255, 0.5); background-color: rgba(0, 16, 38, 0.52); }
+html[data-bs-theme=dark] .ten-pick:hover { background-color: rgba(0, 0, 0, 0.6); }
+html .ten-pick:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
+html .ten-pick-select {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 999px;
+    opacity: 0; cursor: pointer; font-size: 16px; -webkit-appearance: none; appearance: none;
+}
+@media (max-width: 374.98px) {
+    html .ten-pick { gap: 5px; padding: 0 8px 0 10px; }
+    html .ten-pick-name { max-width: 4.6em; }
+}
+@media (min-width: 768px) {
+    html .cat-hero { margin-bottom: 12px; }
+    html .cat-hero-media { --fade: 64px; height: 334px; }
+    html .cat-hero-text { padding-bottom: 40px; }
+    html .cat-hero .cat-subtitle { font-size: 1rem; }
+    html .cat-hero-bar { margin-top: 20px; }
+    html .cat-hero-bar .cat-banner-play-btn { width: 60px; height: 60px; }
+}
+@media (min-width: 1200px) { html .cat-hero-media { --fade: 72px; height: 356px; } html .cat-hero-text { padding-bottom: 46px; } }
+@media (prefers-reduced-motion: reduce) {
+    html .cat-hero-img { transform: none; }
+    html .cat-hero-blur { transform: scale(1.12); }
 }
 
 /* Section pages: the stories as the home page's Thinking cards (card rules in ten-cards.css) */
@@ -481,6 +552,8 @@ html .ten-tgrid .ten-pill--img { left: 34px; }
     html .ten-tgrid .ten-arrow { top: 5px; left: 5px; width: 34px; height: 34px; }
     html .ten-tgrid .ten-arrow svg { width: 17px; height: 17px; }
     html .ten-tgrid .ten-tcard-title { margin-top: 10px; font-size: 0.9375rem; line-height: 1.3; }
+    html .ten-tgrid .ten-save--img { top: 8px; right: 8px; width: 30px; height: 30px; }
+    html .ten-tgrid .ten-save--img svg { width: 16px; height: 16px; }
 }
 
 /* Saved (saved.html): the stories kept on this device, as section-page cards, each with its bookmark to remove it */
@@ -488,15 +561,6 @@ html .ten-saved-page { padding: 24px 0 var(--ten-end); }
 .ten-saved-head { margin-bottom: 28px; }
 html .ten-saved-title { margin: 0; font-family: var(--ten-serif); font-weight: 600; font-size: 2.25rem; line-height: 1.08; letter-spacing: -0.02em; color: var(--tc-neutral-900); }
 .ten-saved-sub { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; color: var(--tc-neutral-600); }
-html .ten-saved-page .ten-save--img {
-    position: absolute; top: 8px; right: 8px; z-index: 3; width: 34px; height: 34px; margin: 0;
-    border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 10px; background: var(--ten-tint); color: #fff;
-    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
-}
-/* Gold with navy (light) or black (dark) on it: white on the light-mode gold is only about 3:1 */
-html .ten-saved-page .ten-save--img[aria-pressed="true"] { border-color: transparent; background: var(--ten-gold); color: #001026; }
-html[data-bs-theme=dark] .ten-saved-page .ten-save--img[aria-pressed="true"] { color: #000; }
-html .ten-saved-page .ten-save--img:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 .ten-saved-empty { display: flex; flex-direction: column; align-items: center; max-width: 420px; margin: 24px auto 0; padding: 40px 24px; border: 1px dashed var(--tc-neutral-200); border-radius: 24px; text-align: center; }
 .ten-saved-empty[hidden], .ten-tgrid[hidden] { display: none; }
 .ten-saved-empty-ico { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-bottom: 16px; border-radius: 50%; background: var(--ten-gold-soft, rgba(192, 128, 0, 0.12)); color: var(--ten-gold); }
@@ -577,6 +641,9 @@ html[data-bs-theme=dark] .blog-banner-actions .blog-circle-btn.saved { color: #0
 html .blog-banner-actions .blog-circle-btn.saved svg { fill: currentColor; }
 html .blog-banner-actions .blog-circle-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (min-width: 992px) { html .blog-banner-actions { top: 20px; right: 20px; } }
+/* What to read: bottom left on the cover, level with the play button (save and share stay top right) */
+html .blog-banner-tools { position: absolute; left: 14px; bottom: 20px; z-index: 2; display: flex; gap: 8px; max-width: calc(100% - 94px); }
+@media (min-width: 992px) { html .blog-banner-tools { left: 20px; bottom: 28px; max-width: calc(100% - 116px); } }
 /* Listen: a gold play button in the cover's bottom-right corner, like the one on the section photos.
    It shows pause while the story is being read. */
 html .blog-play-btn {

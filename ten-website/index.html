@@ -988,13 +988,30 @@
             .ten-ceo-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 11, 0) 48%, rgba(11, 11, 11, 0.62) 70%, rgba(11, 11, 11, 0.94) 100%); pointer-events: none; }
             .ten-ceo-tag { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; padding: 0 14px 14px; }
             .ten-ceo-name { font-family: var(--ten-serif); font-weight: 600; font-size: 1rem; line-height: 1.2; color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
-            .ten-ceo-rule { display: block; width: 22px; height: 2px; margin: 8px 0 7px; border-radius: 1px; background: #ECA410; }
-            .ten-ceo-role { font-size: 0.8125rem; line-height: 1.35; color: rgba(255, 255, 255, 0.76); }
+            .ten-ceo-rule { display: block; width: 22px; height: 2px; margin: 8px 0 2px; border-radius: 1px; background: #ECA410; }
+            /* The role, and the gold arrow where TEN has a story on the leader; the row keeps the arrow's height on every
+               card, so the names and roles line up across the row whether a card has an arrow or not */
+            .ten-ceo-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; }
+            .ten-ceo-role { min-width: 0; font-size: 0.8125rem; line-height: 1.35; color: rgba(255, 255, 255, 0.76); }
+            .ten-ceo-go {
+                flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+                border: 1.5px solid #ECA410; border-radius: 50%; color: #ECA410; transition: background-color 0.2s, color 0.2s;
+            }
+            .ten-ceo-go svg { width: 16px; height: 16px; }
+            /* One link over the whole card (bigger to hit than the arrow); the ring sits inside the card's rounded edge */
+            .ten-ceo-hit { position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
+            .ten-ceo .ten-ceo-hit:focus-visible { outline: 2px solid #ECA410; outline-offset: -3px; }
+            .ten-ceo--link:hover .ten-ceo-go,
+            .ten-ceo--link:focus-within .ten-ceo-go { background: #ECA410; color: #0B0B0B; }
+            .ten-ceo--link:hover .ten-media img { transform: scale(1.04); }
             @media (min-width: 768px) {
                 .ten-ceo-tag { padding: 0 18px 18px; }
                 .ten-ceo-name { font-size: 1.1875rem; }
-                .ten-ceo-rule { width: 28px; margin: 10px 0 9px; }
+                .ten-ceo-rule { width: 28px; margin: 10px 0 2px; }
                 .ten-ceo-role { font-size: 0.875rem; }
+                .ten-ceo-foot { min-height: 38px; }
+                .ten-ceo-go { width: 38px; height: 38px; }
+                .ten-ceo-go svg { width: 18px; height: 18px; }
             }
             .ten-credits { margin-top: 18px; font-size: 0.8125rem; line-height: 1.6; color: var(--ten-muted); }
             .ten-credits summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: var(--ten-muted); }
@@ -1223,48 +1240,52 @@
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">John Ternus</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Apple</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Apple</span></span>
                                     </figcaption>
                                 </figure>
                         </div>
                         <div class="swiper-slide">
-                                <figure class="ten-ceo">
+                                <figure class="ten-ceo ten-ceo--link">
                                     <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/jensen-huang.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Jensen Huang</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Nvidia</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Nvidia</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                                     </figcaption>
+                                    <a class="ten-ceo-hit" href="deep_dive/Nvidia--Building-An-Infrastructure-Monopoly.html" title="Nvidia: Building An Infrastructure Monopoly" aria-label="Read on TEN: Nvidia: Building An Infrastructure Monopoly"></a>
                                 </figure>
                         </div>
                         <div class="swiper-slide">
-                                <figure class="ten-ceo">
+                                <figure class="ten-ceo ten-ceo--link">
                                     <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/sundar-pichai.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Sundar Pichai</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Alphabet</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Alphabet</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                                     </figcaption>
+                                    <a class="ten-ceo-hit" href="brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html" title="Google Bets $15B on AI Infrastructure and Nuclear Power in Finland" aria-label="Read on TEN: Google Bets $15B on AI Infrastructure and Nuclear Power in Finland"></a>
                                 </figure>
                         </div>
                         <div class="swiper-slide">
-                                <figure class="ten-ceo">
+                                <figure class="ten-ceo ten-ceo--link">
                                     <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/satya-nadella.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Satya Nadella</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Microsoft</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Microsoft</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                                     </figcaption>
+                                    <a class="ten-ceo-hit" href="thinking/Being-Busy-Is-Not-the-Same-as-Leading.html" title="Being Busy Is Not the Same as Leading" aria-label="Read on TEN: Being Busy Is Not the Same as Leading"></a>
                                 </figure>
                         </div>
                         <div class="swiper-slide">
-                                <figure class="ten-ceo">
+                                <figure class="ten-ceo ten-ceo--link">
                                     <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/andy-jassy.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Andy Jassy</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Amazon</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Amazon</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                                     </figcaption>
+                                    <a class="ten-ceo-hit" href="thinking/Companies-Rarely-Outgrow-Their-Structure.html" title="Companies Rarely Outgrow Their Structure" aria-label="Read on TEN: Companies Rarely Outgrow Their Structure"></a>
                                 </figure>
                         </div>
                         <div class="swiper-slide">
@@ -1273,7 +1294,7 @@
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">C. C. Wei</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, TSMC</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, TSMC</span></span>
                                     </figcaption>
                                 </figure>
                         </div>
@@ -1283,7 +1304,7 @@
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Amin H. Nasser</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Saudi Aramco</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Saudi Aramco</span></span>
                                     </figcaption>
                                 </figure>
                         </div>
@@ -1293,7 +1314,7 @@
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Elon Musk</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Tesla</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Tesla</span></span>
                                     </figcaption>
                                 </figure>
                         </div>
@@ -1303,7 +1324,7 @@
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Mark Zuckerberg</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Meta</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Meta</span></span>
                                     </figcaption>
                                 </figure>
                         </div>
@@ -1313,7 +1334,7 @@
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Hock Tan</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
-                                        <span class="ten-ceo-role">CEO, Broadcom</span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Broadcom</span></span>
                                     </figcaption>
                                 </figure>
                         </div>

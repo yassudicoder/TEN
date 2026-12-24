@@ -306,26 +306,25 @@
     <!-- prettier-ignore -->
     <!-- Navbar -->
     <header>
-        <nav class="navbar navbar-expand-lg style-1">
-            <div class="d-flex align-items-center">
-                <a class="navbar-brand fw-bold fs-3" href="index.html">
-                    <img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative">
-                </a>
-            </div>
-
-            <ul class="ten-nav">
-                <li><a href="brief.html">Brief</a></li>
-                <li><a href="thinking.html">Thinking</a></li>
-                <li><a href="deep_dive.html">Deep Dive</a></li>
-                <li><a href="playbook.html">Playbook</a></li>
-                <li><a href="descisions.html" aria-current="page">Decisions</a></li>
-                <li><a href="room.html">Room</a></li>
-            </ul>
-
-            <div class="d-flex align-items-center gap-4">
-                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="ten-search-label" aria-hidden="true">Search</span><kbd class="ten-search-key" aria-hidden="true">/</kbd></button>
-                <div class="group-btn-right d-flex align-items-center">
-                    <div class="ten-lang" id="tenLang">
+        <nav class="navbar navbar-expand-lg style-1 ten-bar" aria-label="Main">
+            <a class="navbar-brand ten-mast" href="index.html"><img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+            <div class="ten-util">
+                <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
+                    </a>
+                <div class="ten-cats" id="tenCats">
+                    <button type="button" class="ten-cats-btn" aria-expanded="false" aria-controls="tenCatsMenu">Categories<svg class="ten-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <ul class="ten-cats-menu" id="tenCatsMenu" hidden>
+                        <li><a href="brief.html">Brief</a></li>
+                        <li><a href="thinking.html">Thinking</a></li>
+                        <li><a href="deep_dive.html">Deep Dive</a></li>
+                        <li><a href="playbook.html">Playbook</a></li>
+                        <li><a href="descisions.html" aria-current="page">Decisions</a></li>
+                        <li><a href="room.html">Room</a></li>
+                    </ul>
+                </div>
+                <a class="ten-leaders" href="index.html#leaders">Featured leaders</a>
+                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+                <div class="ten-lang" id="tenLang">
                         <button type="button" class="ten-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.500s-1.400 6.800-4.200 9.500c-2.800-2.700-4.200-5.900-4.200-9.500S9.200 5.200 12 2.500z" /></svg>
                             <span class="ten-lang-code">EN</span>
@@ -337,10 +336,7 @@
                             <li><button type="button" role="option" data-lang="hi" data-code="HI">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; <small>HI</small></button></li>
                         </ul>
                     </div>
-                    <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
-                    <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
-                    </a>
-                </div>
+                <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
             </div>
         </nav>
         <div id="google_translate_element" style="display:none"></div>
@@ -604,7 +600,7 @@
                 <li><a href="descisions.html" aria-current="page">Decisions</a></li>
                 <li><a href="room.html">Room</a></li>
             </ul>
-            <ul class="ten-side-sub"><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+            <ul class="ten-side-sub"><li><a href="index.html#leaders">Featured leaders</a></li><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
         </nav>
         <p class="ten-side-foot">&copy; 2026 The Executive Narrative</p>
     </div>
@@ -1110,7 +1106,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Open-AI-Models-Are-Changing-the-Rules-of-Competition-Every-technology-revolution-d9bbcf7e.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_114__h_600_w_900.jpg" alt="" decoding="async"></a>
+                    <a href="descisions/Open-AI-Models-Are-Changing-the-Rules-of-Competition-Every-technology-revolution-d9bbcf7e.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/114.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Open-AI-Models-Are-Changing-the-Rules-of-Competition-Every-technology-revolution-d9bbcf7e.html" class="ten-arrow" aria-label="Read: Open AI Models Are Changing the Rules of Competition"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1118,7 +1114,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/One-Bad-Executive-Hire-Can-Cost-Millions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_113__h_600_w_900.jpg" alt="" decoding="async"></a>
+                    <a href="descisions/One-Bad-Executive-Hire-Can-Cost-Millions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/113.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/One-Bad-Executive-Hire-Can-Cost-Millions.html" class="ten-arrow" aria-label="Read: One Bad Executive Hire Can Cost Millions"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1126,7 +1122,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Should-You-Conquer-One-Market-Before-Entering-Ten.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_112__h_600_w_900.jpg" alt="" decoding="async"></a>
+                    <a href="descisions/Should-You-Conquer-One-Market-Before-Entering-Ten.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/112.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Should-You-Conquer-One-Market-Before-Entering-Ten.html" class="ten-arrow" aria-label="Read: Should You Conquer One Market Before Entering Ten?"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1134,7 +1130,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/The-More-You-Control-Your-Company--the-Slower-It-Becomes.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_111__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/The-More-You-Control-Your-Company--the-Slower-It-Becomes.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/111.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/The-More-You-Control-Your-Company--the-Slower-It-Becomes.html" class="ten-arrow" aria-label="Read: The More You Control Your Company, the Slower It Becomes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1142,7 +1138,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Why-Efficient-Companies-Often-Stop-Innovating.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_110__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Why-Efficient-Companies-Often-Stop-Innovating.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/110.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Why-Efficient-Companies-Often-Stop-Innovating.html" class="ten-arrow" aria-label="Read: Why Efficient Companies Often Stop Innovating"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1150,7 +1146,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Growth-Can-Bankrupt-Great-Companies.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_109__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Growth-Can-Bankrupt-Great-Companies.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/109-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Growth-Can-Bankrupt-Great-Companies.html" class="ten-arrow" aria-label="Read: Growth Can Bankrupt Great Companies"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1158,7 +1154,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_95__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/95.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html" class="ten-arrow" aria-label="Read: Buying Companies Isn&#039;t Always the Fastest Way to Grow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1166,7 +1162,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/The-Best-CEOs-Don-t-Make-Every-Decision.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_107__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/The-Best-CEOs-Don-t-Make-Every-Decision.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/107-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/The-Best-CEOs-Don-t-Make-Every-Decision.html" class="ten-arrow" aria-label="Read: The Best CEOs Don&#039;t Make Every Decision"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1174,7 +1170,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Is-Owning-Your-Infrastructure-Still-Worth-It.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_106__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Is-Owning-Your-Infrastructure-Still-Worth-It.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/106-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Is-Owning-Your-Infrastructure-Still-Worth-It.html" class="ten-arrow" aria-label="Read: Is Owning Your Infrastructure Still Worth It?"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1182,7 +1178,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Brilliant-Ideas-Fail-Without-Relentless-Execution.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_105__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Brilliant-Ideas-Fail-Without-Relentless-Execution.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/105-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Brilliant-Ideas-Fail-Without-Relentless-Execution.html" class="ten-arrow" aria-label="Read: Brilliant Ideas Fail Without Relentless Execution"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1190,7 +1186,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Should-Every-Country-Get-the-Same-Strategy.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_102__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Should-Every-Country-Get-the-Same-Strategy.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/102-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Should-Every-Country-Get-the-Same-Strategy.html" class="ten-arrow" aria-label="Read: Should Every Country Get the Same Strategy?"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1198,7 +1194,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Shipping-Faster-Isn-t-Always-Winning-Faster.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_101__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Shipping-Faster-Isn-t-Always-Winning-Faster.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/101-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Shipping-Faster-Isn-t-Always-Winning-Faster.html" class="ten-arrow" aria-label="Read: Shipping Faster Isn&#039;t Always Winning Faster"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1206,7 +1202,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/The-Most-Profitable-Customer-Is-The-One-You-Already-Have.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_100__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/The-Most-Profitable-Customer-Is-The-One-You-Already-Have.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/100-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/The-Most-Profitable-Customer-Is-The-One-You-Already-Have.html" class="ten-arrow" aria-label="Read: The Most Profitable Customer Is The One You Already Have"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1214,7 +1210,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Why-Cheap-Is-Rarely-a-Winning-Strategy.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_99__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Why-Cheap-Is-Rarely-a-Winning-Strategy.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/99-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Why-Cheap-Is-Rarely-a-Winning-Strategy.html" class="ten-arrow" aria-label="Read: Why Cheap Is Rarely a Winning Strategy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1222,7 +1218,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/The-Office-Debate-Is-Asking-the-Wrong-Question.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_97__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/The-Office-Debate-Is-Asking-the-Wrong-Question.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/97.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/The-Office-Debate-Is-Asking-the-Wrong-Question.html" class="ten-arrow" aria-label="Read: The Office Debate Is Asking the Wrong Question"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1230,7 +1226,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="descisions/Can-Data-Replace-Executive-Judgment.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_96__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="descisions/Can-Data-Replace-Executive-Judgment.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/96.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="descisions/Can-Data-Replace-Executive-Judgment.html" class="ten-arrow" aria-label="Read: Can Data Replace Executive Judgment?"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1255,22 +1251,6 @@
             toastTimer = setTimeout(function () {
                 toastEl.classList.remove('show');
             }, 2600);
-        }
-
-        // Hero Play Button Toggle
-        var playBtn = document.getElementById('catHeroPlayBtn');
-        var isPlaying = false;
-        if (playBtn) {
-            playBtn.addEventListener('click', function () {
-                isPlaying = !isPlaying;
-                if (isPlaying) {
-                    playBtn.innerHTML = '<svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:#0e0e0f;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
-                    toast('Now playing Today\'s Brief edition');
-                } else {
-                    playBtn.innerHTML = '<svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:#0e0e0f;margin-left:3px;"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
-                    toast('Narration paused');
-                }
-            });
         }
 
         // Kebab menu dropdowns
@@ -1564,6 +1544,7 @@
     <script src="assets/js/gsap-custom.js"></script>
     <script src="assets/js/vendors/image-hover-effects.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/ten-player.js"></script>
 </body>
 
 

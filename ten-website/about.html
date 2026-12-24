@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts-literata.css">
     <link rel="stylesheet" href="assets/css/ten-brand.css">
 </head>
 
@@ -305,26 +307,25 @@
     <!-- prettier-ignore -->
     <!-- Navbar -->
     <header>
-        <nav class="navbar navbar-expand-lg style-1">
-            <div class="d-flex align-items-center">
-                <a class="navbar-brand fw-bold fs-3" href="index.html">
-                    <img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative">
-                </a>
-            </div>
-
-            <ul class="ten-nav">
-                <li><a href="brief.html">Brief</a></li>
-                <li><a href="thinking.html">Thinking</a></li>
-                <li><a href="deep_dive.html">Deep Dive</a></li>
-                <li><a href="playbook.html">Playbook</a></li>
-                <li><a href="descisions.html">Decisions</a></li>
-                <li><a href="room.html">Room</a></li>
-            </ul>
-
-            <div class="d-flex align-items-center gap-4">
-                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="ten-search-label" aria-hidden="true">Search</span><kbd class="ten-search-key" aria-hidden="true">/</kbd></button>
-                <div class="group-btn-right d-flex align-items-center">
-                    <div class="ten-lang" id="tenLang">
+        <nav class="navbar navbar-expand-lg style-1 ten-bar" aria-label="Main">
+            <a class="navbar-brand ten-mast" href="index.html"><img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+            <div class="ten-util">
+                <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
+                    </a>
+                <div class="ten-cats" id="tenCats">
+                    <button type="button" class="ten-cats-btn" aria-expanded="false" aria-controls="tenCatsMenu">Categories<svg class="ten-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <ul class="ten-cats-menu" id="tenCatsMenu" hidden>
+                        <li><a href="brief.html">Brief</a></li>
+                        <li><a href="thinking.html">Thinking</a></li>
+                        <li><a href="deep_dive.html">Deep Dive</a></li>
+                        <li><a href="playbook.html">Playbook</a></li>
+                        <li><a href="descisions.html">Decisions</a></li>
+                        <li><a href="room.html">Room</a></li>
+                    </ul>
+                </div>
+                <a class="ten-leaders" href="index.html#leaders">Featured leaders</a>
+                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+                <div class="ten-lang" id="tenLang">
                         <button type="button" class="ten-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.500s-1.400 6.800-4.200 9.500c-2.800-2.700-4.200-5.900-4.200-9.500S9.200 5.200 12 2.500z" /></svg>
                             <span class="ten-lang-code">EN</span>
@@ -336,10 +337,7 @@
                             <li><button type="button" role="option" data-lang="hi" data-code="HI">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; <small>HI</small></button></li>
                         </ul>
                     </div>
-                    <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
-                    <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
-                    </a>
-                </div>
+                <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
             </div>
         </nav>
         <div id="google_translate_element" style="display:none"></div>
@@ -603,7 +601,7 @@
                 <li><a href="descisions.html">Decisions</a></li>
                 <li><a href="room.html">Room</a></li>
             </ul>
-            <ul class="ten-side-sub"><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+            <ul class="ten-side-sub"><li><a href="index.html#leaders">Featured leaders</a></li><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
         </nav>
         <p class="ten-side-foot">&copy; 2026 The Executive Narrative</p>
     </div>
@@ -1007,278 +1005,68 @@
 </style>
 
 <main id="content" tabindex="-1" class="about-page">
-    <div class="container">
-        
-        <!-- SECTION 1: HERO -->
-        <section class="about-hero">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-6 col-12">
-                    <span class="about-kicker">About TEN</span>
-                    <h1 class="about-hero-title">Ideas.<br>Perspectives.<br>What’s Next.</h1>
-                    <p class="about-hero-lede">TEN is a global editorial platform for leaders, decision-makers and curious minds who want more than just information.</p>
-                </div>
-                <div class="col-lg-6 col-12">
-                    <div class="about-hero-media">
-                        <img src="assets/imgs/about/1.png" alt="TEN - The Executive Narrative" class="about-img">
-                    </div>
-                </div>
+<div class="container ten-about">
+
+    <header class="ta-head">
+        <h1 class="ta-title">Written for the people who decide.</h1>
+        <p class="ta-dek">The Executive Narrative is a global publication for executives, investors and entrepreneurs. We cover business, technology, markets and leadership, and our pieces set out what happened, why it matters and what could come next.</p>
+    </header>
+
+    <section class="ta-sec ta-split" aria-labelledby="ta-why">
+        <h2 class="ta-h2" id="ta-why">Why TEN exists</h2>
+        <div class="ta-prose">
+            <p>More is published every day than anyone could read. For the people who run companies and manage capital, the hard part is knowing which of it matters, and finding the time to think it through.</p>
+            <p>TEN was set up as a place to do that: somewhere executives, leaders and entrepreneurs can step away from the noise and spend a few minutes with ideas worth thinking about.</p>
+            <p>We leave breaking news to the wires and write for readers who want what comes after it: the context, the figures and the questions a headline leaves open.</p>
+        </div>
+    </section>
+
+    <section class="ta-sec ta-split" aria-labelledby="ta-how">
+        <h2 class="ta-h2" id="ta-how">How we write</h2>
+        <dl class="ta-principles">
+            <div>
+                <dt>Inform</dt>
+                <dd>Complex subjects in plain language, so a busy reader can follow them in one sitting.</dd>
             </div>
-        </section>
-
-        <!-- SECTION 2: OUR STORY -->
-        <section class="about-story">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-6 col-12 order-2 order-lg-1">
-                    <div class="about-story-media">
-                        <img src="assets/imgs/about/2.png" alt="Our Story" class="about-img">
-                    </div>
-                </div>
-                <div class="col-lg-6 col-12 order-1 order-lg-2">
-                    <span class="about-kicker">Our Story</span>
-                    <h2 class="about-section-title">From information<br class="d-none d-md-block">to insight.</h2>
-                    <p class="about-text">Every day, the world produces more information than anyone can meaningfully consume. Yet for decision-makers, the challenge has never been finding information — it is knowing what matters.</p>
-                    <p class="about-text">TEN was created around this simple observation: to build a place where executives, leaders and entrepreneurs can step away from the noise and spend a few minutes with ideas that are worth thinking about.</p>
-                </div>
+            <div>
+                <dt>Challenge</dt>
+                <dd>Views that disagree with one another, including some our readers will not share.</dd>
             </div>
-        </section>
-
-        <!-- SECTION 3: OUR PURPOSE & PULL QUOTE -->
-        <section class="about-purpose">
-            <div class="row g-4 g-lg-5">
-                <div class="col-lg-6 col-12">
-                    <span class="about-kicker">Our Purpose</span>
-                    <h2 class="about-section-title">A publication<br class="d-none d-md-block">for what’s next.</h2>
-                    <p class="about-text">TEN brings together stories, analysis, ideas and perspectives across business, technology, leadership, markets, society and the forces shaping what comes next.</p>
-                    <p class="about-text">Not another breaking-news feed. Not another content platform chasing clicks. A publication built around context, perspective and the questions behind the headlines.</p>
-                </div>
-                <div class="col-lg-6 col-12 about-quote-col">
-                    <div class="about-quote-box">
-                        <blockquote class="about-quote">
-                            &ldquo;The most important question isn’t always &lsquo;What happened?&rsquo;<br>
-                            It is &lsquo;What does it mean &mdash; and what happens next?&rsquo;&thinsp;&rdquo;
-                        </blockquote>
-                        <div class="about-quote-bar"></div>
-                    </div>
-                </div>
+            <div>
+                <dt>Perspective</dt>
+                <dd>The history, figures and incentives behind the day&rsquo;s headline.</dd>
             </div>
-        </section>
-
-        <!-- SECTION 4: OUR EDITORIAL APPROACH -->
-        <section class="about-approach">
-            <span class="about-kicker">Our Editorial Approach</span>
-            <h2 class="about-section-title">Inform. Challenge. Put things in perspective.</h2>
-            <div class="approach-grid">
-                <!-- Inform -->
-                <div class="approach-item">
-                    <div class="approach-icon-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
-                    </div>
-                    <div class="approach-info">
-                        <h4>Inform</h4>
-                        <p>Bring clarity to complex topics.</p>
-                    </div>
-                </div>
-                <!-- Challenge -->
-                <div class="approach-item">
-                    <div class="approach-icon-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                    </div>
-                    <div class="approach-info">
-                        <h4>Challenge</h4>
-                        <p>Introduce diverse views and ideas.</p>
-                    </div>
-                </div>
-                <!-- Perspective -->
-                <div class="approach-item">
-                    <div class="approach-icon-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="20" x2="18" y2="10"></line>
-                            <line x1="12" y1="20" x2="12" y2="4"></line>
-                            <line x1="6" y1="20" x2="6" y2="14"></line>
-                        </svg>
-                    </div>
-                    <div class="approach-info">
-                        <h4>Perspective</h4>
-                        <p>Look beyond the headlines.</p>
-                    </div>
-                </div>
-                <!-- Better Questions -->
-                <div class="approach-item">
-                    <div class="approach-icon-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 18h6"></path>
-                            <path d="M10 22h4"></path>
-                            <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"></path>
-                        </svg>
-                    </div>
-                    <div class="approach-info">
-                        <h4>Better Questions</h4>
-                        <p>Help you think deeper.</p>
-                    </div>
-                </div>
+            <div>
+                <dt>Better questions</dt>
+                <dd>We aim to leave readers with the questions worth asking next.</dd>
             </div>
-        </section>
+        </dl>
+    </section>
 
-        <!-- SECTION 5: SIX WAYS TO SEE THE WORLD -->
-        <section class="about-ways">
-            <div class="about-ways-header">
-                <div>
-                    <span class="about-kicker">Six Ways to See the World</span>
-                    <h2 class="about-section-title mb-0">The Executive Narrative</h2>
-                </div>
-                <p class="about-ways-sub">TEN is organised around different forms of thinking, designed for the way leaders consume ideas today.</p>
-            </div>
-            
-            <div class="about-ways-grid">
-                <!-- 1. Brief -->
-                <a href="brief.html" class="way-card">
-                    <div class="way-card-img">
-                        <img src="assets/imgs/about/3.png" alt="Brief">
-                    </div>
-                    <div class="way-card-body">
-                        <div class="way-card-top">
-                            <div class="way-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                </svg>
-                            </div>
-                            <h3 class="way-card-title">Brief</h3>
-                        </div>
-                        <p class="way-card-desc">The signals worth knowing.</p>
-                    </div>
-                </a>
+    <section class="ta-sec" aria-labelledby="ta-read">
+        <div class="ta-ways-head">
+            <h2 class="ta-h2" id="ta-read">Six ways to read TEN</h2>
+            <p>Each section takes a different form, from a few minutes on the day&rsquo;s news to a long read or a conversation.</p>
+        </div>
+        <ul class="ta-ways">
+            <li><a class="ta-way" href="brief.html"><span class="ta-way-img"><img src="assets/imgs/about/cards/brief.webp" width="960" height="640" alt="" loading="lazy"></span><span class="ta-way-name">Brief</span><span class="ta-way-desc">The business news worth knowing, in a few minutes.</span></a></li>
+            <li><a class="ta-way" href="deep_dive.html"><span class="ta-way-img"><img src="assets/imgs/about/cards/deep-dive.webp" width="960" height="640" alt="" loading="lazy"></span><span class="ta-way-name">Deep Dive</span><span class="ta-way-desc">Long reads on a single company, market or idea.</span></a></li>
+            <li><a class="ta-way" href="thinking.html"><span class="ta-way-img"><img src="assets/imgs/about/cards/thinking.webp" width="960" height="640" alt="" loading="lazy"></span><span class="ta-way-name">Thinking</span><span class="ta-way-desc">Essays and frameworks on strategy and leadership.</span></a></li>
+            <li><a class="ta-way" href="descisions.html"><span class="ta-way-img"><img src="assets/imgs/about/cards/decisions.webp" width="960" height="640" alt="" loading="lazy"></span><span class="ta-way-name">Decisions</span><span class="ta-way-desc">The choices leaders face, and how to weigh them.</span></a></li>
+            <li><a class="ta-way" href="playbook.html"><span class="ta-way-img"><img src="assets/imgs/about/cards/playbook.webp" width="960" height="640" alt="" loading="lazy"></span><span class="ta-way-name">Playbook</span><span class="ta-way-desc">Practical approaches to complex operating problems.</span></a></li>
+            <li><a class="ta-way" href="room.html"><span class="ta-way-img"><img src="assets/imgs/about/cards/room.webp" width="960" height="640" alt="" loading="lazy"></span><span class="ta-way-name">Room</span><span class="ta-way-desc">Conversations with the people shaping what comes next.</span></a></li>
+        </ul>
+    </section>
 
-                <!-- 2. Deep Dive -->
-                <a href="deep_dive.html" class="way-card">
-                    <div class="way-card-img">
-                        <img src="assets/imgs/about/4.png" alt="Deep Dive">
-                    </div>
-                    <div class="way-card-body">
-                        <div class="way-card-top">
-                            <div class="way-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14 2 14 8 20 8"></polyline>
-                                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                                </svg>
-                            </div>
-                            <h3 class="way-card-title">Deep Dive</h3>
-                        </div>
-                        <p class="way-card-desc">The story behind the story.</p>
-                    </div>
-                </a>
+    <section class="ta-sec ta-contact" aria-labelledby="ta-write">
+        <div>
+            <h2 class="ta-h2" id="ta-write">Write to us</h2>
+            <p>Questions, story ideas, contributions and partnership enquiries go to the editorial team.</p>
+        </div>
+        <a class="ta-btn" href="contact.html">Contact the team<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5.5 15.5 10 11 14.5"/></svg></a>
+    </section>
 
-                <!-- 3. Thinking -->
-                <a href="thinking.html" class="way-card">
-                    <div class="way-card-img">
-                        <img src="assets/external/ten_anetazo/assets/imgs/page/Thinking.jpg" alt="Thinking" style="object-position: 76% 50%">
-                    </div>
-                    <div class="way-card-body">
-                        <div class="way-card-top">
-                            <div class="way-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 18h6"></path>
-                                    <path d="M10 22h4"></path>
-                                    <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="way-card-title">Thinking</h3>
-                        </div>
-                        <p class="way-card-desc">Ideas, perspectives and frameworks.</p>
-                    </div>
-                </a>
-
-                <!-- 4. Decisions -->
-                <a href="decisions.html" class="way-card">
-                    <div class="way-card-img">
-                        <img src="assets/imgs/about/6.png" alt="Decisions">
-                    </div>
-                    <div class="way-card-body">
-                        <div class="way-card-top">
-                            <div class="way-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                                    <line x1="6" y1="20" x2="6" y2="14"></line>
-                                </svg>
-                            </div>
-                            <h3 class="way-card-title">Decisions</h3>
-                        </div>
-                        <p class="way-card-desc">What leaders need to consider.</p>
-                    </div>
-                </a>
-
-                <!-- 5. Playbook -->
-                <a href="playbook.html" class="way-card">
-                    <div class="way-card-img">
-                        <img src="assets/imgs/about/7.png" alt="Playbook">
-                    </div>
-                    <div class="way-card-body">
-                        <div class="way-card-top">
-                            <div class="way-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="way-card-title">Playbook</h3>
-                        </div>
-                        <p class="way-card-desc">Practical approaches to complex problems.</p>
-                    </div>
-                </a>
-
-                <!-- 6. Room -->
-                <a href="room.html" class="way-card">
-                    <div class="way-card-img">
-                        <img src="assets/imgs/about/8.png" alt="Room">
-                    </div>
-                    <div class="way-card-body">
-                        <div class="way-card-top">
-                            <div class="way-card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                                    <line x1="12" y1="19" x2="12" y2="23"></line>
-                                    <line x1="8" y1="23" x2="16" y2="23"></line>
-                                </svg>
-                            </div>
-                            <h3 class="way-card-title">Room</h3>
-                        </div>
-                        <p class="way-card-desc">Conversations with people shaping what’s next.</p>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- SECTION 6: CTA STRIP -->
-        <section class="about-cta-section">
-            <div class="about-cta-box">
-                <div class="about-cta-content">
-                    <h3>Be part of the conversation.</h3>
-                    <p>Read, listen, contribute or simply explore &mdash; and be a part of The Executive Narrative.</p>
-                </div>
-                <div>
-                    <a href="contact.html" class="about-cta-btn">
-                        Get in touch
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </div>
+</div>
 </main>
 
 <!-- Footer -->

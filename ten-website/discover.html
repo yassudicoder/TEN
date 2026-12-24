@@ -305,26 +305,25 @@
     <!-- prettier-ignore -->
     <!-- Navbar -->
     <header>
-        <nav class="navbar navbar-expand-lg style-1">
-            <div class="d-flex align-items-center">
-                <a class="navbar-brand fw-bold fs-3" href="index.html">
-                    <img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative">
-                </a>
-            </div>
-
-            <ul class="ten-nav">
-                <li><a href="brief.html">Brief</a></li>
-                <li><a href="thinking.html">Thinking</a></li>
-                <li><a href="deep_dive.html">Deep Dive</a></li>
-                <li><a href="playbook.html">Playbook</a></li>
-                <li><a href="descisions.html">Decisions</a></li>
-                <li><a href="room.html">Room</a></li>
-            </ul>
-
-            <div class="d-flex align-items-center gap-4">
-                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="ten-search-label" aria-hidden="true">Search</span><kbd class="ten-search-key" aria-hidden="true">/</kbd></button>
-                <div class="group-btn-right d-flex align-items-center">
-                    <div class="ten-lang" id="tenLang">
+        <nav class="navbar navbar-expand-lg style-1 ten-bar" aria-label="Main">
+            <a class="navbar-brand ten-mast" href="index.html"><img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+            <div class="ten-util">
+                <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
+                    </a>
+                <div class="ten-cats" id="tenCats">
+                    <button type="button" class="ten-cats-btn" aria-expanded="false" aria-controls="tenCatsMenu">Categories<svg class="ten-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <ul class="ten-cats-menu" id="tenCatsMenu" hidden>
+                        <li><a href="brief.html">Brief</a></li>
+                        <li><a href="thinking.html">Thinking</a></li>
+                        <li><a href="deep_dive.html">Deep Dive</a></li>
+                        <li><a href="playbook.html">Playbook</a></li>
+                        <li><a href="descisions.html">Decisions</a></li>
+                        <li><a href="room.html">Room</a></li>
+                    </ul>
+                </div>
+                <a class="ten-leaders" href="index.html#leaders">Featured leaders</a>
+                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+                <div class="ten-lang" id="tenLang">
                         <button type="button" class="ten-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.500s-1.400 6.800-4.200 9.500c-2.800-2.700-4.200-5.900-4.200-9.500S9.200 5.200 12 2.500z" /></svg>
                             <span class="ten-lang-code">EN</span>
@@ -336,10 +335,7 @@
                             <li><button type="button" role="option" data-lang="hi" data-code="HI">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; <small>HI</small></button></li>
                         </ul>
                     </div>
-                    <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
-                    <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
-                    </a>
-                </div>
+                <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
             </div>
         </nav>
         <div id="google_translate_element" style="display:none"></div>
@@ -603,7 +599,7 @@
                 <li><a href="descisions.html">Decisions</a></li>
                 <li><a href="room.html">Room</a></li>
             </ul>
-            <ul class="ten-side-sub"><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+            <ul class="ten-side-sub"><li><a href="index.html#leaders">Featured leaders</a></li><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
         </nav>
         <p class="ten-side-foot">&copy; 2026 The Executive Narrative</p>
     </div>
@@ -946,8 +942,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Toyota Targets $6.4B Annual Factory Automation Spend</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* $6.4B annual potential spend: Toyota estimates about ¥1 trillion per year from 2028.* ~400,000 robots: The potential deployment includes both humanoid and conventional industrial robots.* Beyond assembly: Automation will </p>
+                    <p class="discover-card-desc">$6.4B annual potential spend: Toyota estimates about ¥1 trillion per year from 2028.</p>
                 </div>
             </a>
                         <a href="brief/Paramount-Moves-Closer-to-Clearing--110B-Warner-Bros.-Deal.html" class="discover-card" data-category="brief" data-title="paramount moves closer to clearing $110b warner bros. deal" data-desc="
@@ -963,8 +958,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Paramount Moves Closer to Clearing $110B Warner Bros. Deal</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :* $110B transaction: One of the largest media deals ever proposed.* Potential settlement: Talks could resolve a major remaining obstacle to closing.* Possible conditions: CNN content monitoring and commitments on theatrical relea</p>
+                    <p class="discover-card-desc">$110B transaction: One of the largest media deals ever proposed.</p>
                 </div>
             </a>
                         <a href="brief/Applied-Materials-Commits--5B-to-Build-India-s-Semiconductor-Ecosystem.html" class="discover-card" data-category="brief" data-title="applied materials commits $5b to build india’s semiconductor ecosystem" data-desc="
@@ -980,8 +974,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways* $5B long-term commitment: Investment will be deployed over the next decade.* Supply chain at the centre: Applied Materials plans to expand India-based supply-chain capacity 10x&amp;nbsp;by 2035.* 140-acre research park: New advanced </p>
+                    <p class="discover-card-desc">$5B long-term commitment: Investment will be deployed over the next decade.</p>
                 </div>
             </a>
                         <a href="brief/LNG-Canada-Moves-Toward--33B-Phase-2-Expansion.html" class="discover-card" data-category="brief" data-title=" lng canada moves toward $33b phase 2 expansion" data-desc="
@@ -997,8 +990,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title"> LNG Canada Moves Toward $33B Phase 2 Expansion</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* Capacity could double: Phase 2 would add 14 mtpa to the existing 14 mtpa facility.* Major capital project: Canada estimates Phase 2 could attract around **C$33 billion** in private-sector capital.* Strong Asian access: LN</p>
+                    <p class="discover-card-desc">Capacity could double: Phase 2 would add 14 mtpa to the existing 14 mtpa facility.</p>
                 </div>
             </a>
                         <a href="brief/Nexperia-and-Tata-Electronics-Build-Semiconductor-Manufacturing-Partnership.html" class="discover-card" data-category="brief" data-title="nexperia and tata electronics build semiconductor manufacturing partnership" data-desc="
@@ -1014,8 +1006,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;*&amp;nbsp;End-to-end partnership: Covers both front-end wafer fabrication and back-end assembly/testing.* Dholera + Jagiroad: Nexperia’s MOSFETs are planned for production at Tata’s 300mm Gujarat fab, while packaging and testi</p>
+                    <p class="discover-card-desc">End-to-end partnership: Covers both front-end wafer fabrication and back-end assembly/testing.</p>
                 </div>
             </a>
                         <a href="descisions/Applied-Materials-Commits--5B-to-India-Semiconductor-Expansion.html" class="discover-card" data-category="descisions" data-title="applied materials commits $5b to india semiconductor expansion" data-desc="
@@ -1031,8 +1022,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Applied Materials Commits $5B to India Semiconductor Expansion</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways* $5B investment: Applied Materials plans to expand its India operations over the next decade.* Beyond chip fabs:** Investment focuses on **R&amp;amp;D, supply-chain scale-up and talent**, strengthening supporting layers of the semicon</p>
+                    <p class="discover-card-desc">$5B investment: Applied Materials plans to expand its India operations over the next decade.</p>
                 </div>
             </a>
                         <a href="brief/EQT-and-Norges-Join-Forces-to-Bid-for-Acciona-Energia.html" class="discover-card" data-category="brief" data-title="eqt and norges join forces to bid for acciona energia" data-desc="
@@ -1048,8 +1038,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">EQT and Norges Join Forces to Bid for Acciona Energia</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* €11.9B enterprise value&amp;nbsp;:&amp;nbsp; Acciona Energia’s estimated value including debt.* Institutional partnership: EQT would hold about **75%** of the consortium, with Norges Bank Investment Management holding 25%.* Renew</p>
+                    <p class="discover-card-desc">€11.9B enterprise value: Acciona Energia’s estimated value including debt.</p>
                 </div>
             </a>
                         <a href="brief/Silver-Lake-Backed-Altera-Prepares-for--2B--IPO.html" class="discover-card" data-category="brief" data-title="silver lake-backed altera prepares for $2b+ ipo" data-desc="
@@ -1065,8 +1054,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Silver Lake-Backed Altera Prepares for $2B+ IPO</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :*&amp;nbsp;$2B+ potential IPO: Altera could seek to raise more than $2 billion, with a confidential filing expected in the coming weeks.* PE exit opportunity: Silver Lake acquired a 51% stake from Intel for $4.46 billion&amp;nbsp;in 2025</p>
+                    <p class="discover-card-desc">$2B+ potential IPO: Altera could seek to raise more than $2 billion, with a confidential filing expected in the coming weeks.</p>
                 </div>
             </a>
                         <a href="brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html" class="discover-card" data-category="brief" data-title="saudi pif weighs combining ea and savvy games" data-desc="
@@ -1082,8 +1070,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Saudi PIF Weighs Combining EA and Savvy Games</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;*Potential mega-consolidation: EA’s EA Sports FC, Battlefield,&amp;nbsp;and The Sims&amp;nbsp;could sit alongside Savvy’s mobile properties including Monopoly Go!&amp;nbsp;and Pokémon GO.*PIF is consolidating assets: The proposal would</p>
+                    <p class="discover-card-desc">Potential mega-consolidation: EA’s EA Sports FC, Battlefield, and The Sims could sit alongside Savvy’s mobile properties including Monopoly Go! and Pokémon GO.</p>
                 </div>
             </a>
                         <a href="brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html" class="discover-card" data-category="brief" data-title="google bets $15b on ai infrastructure and nuclear power in finland" data-desc="
@@ -1099,8 +1086,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Google Bets $15B on AI Infrastructure and Nuclear Power in Finland</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* $15.1B investment:&amp;nbsp;Google’s largest single investment in Europe, focused on AI and digital infrastructure.* Power becomes part of AI infrastructure:&amp;nbsp;Google signed a 22-year agreement for up to 50% of the output </p>
+                    <p class="discover-card-desc">$15.1B investment: Google’s largest single investment in Europe, focused on AI and digital infrastructure.</p>
                 </div>
             </a>
                         <a href="brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html" class="discover-card" data-category="brief" data-title="uae commits $1 billion to ai-powered satellite infrastructure in france" data-desc="key takeaways :&amp;nbsp;* $1b infrastructure commitment: marlan space, backed by uae investment group ihc, is financing the 50-satellite constellation and related launches.* ai moves into orbit: instead of sending raw satellite data to earth for process">
@@ -1115,7 +1101,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France</h2>
-                    <p class="discover-card-desc">Key Takeaways :&amp;nbsp;* $1B infrastructure commitment: Marlan Space, backed by UAE investment group IHC, is financing the 50-satellite constellation and related launches.* AI moves into orbit: Instead of sending raw satellite data to Earth for process</p>
+                    <p class="discover-card-desc">$1B infrastructure commitment: Marlan Space, backed by UAE investment group IHC, is financing the 50-satellite constellation and related launches.</p>
                 </div>
             </a>
                         <a href="brief/Volkswagen-Turns-to-JSW-for-a-More-Local-India-Strategy.html" class="discover-card" data-category="brief" data-title="volkswagen turns to jsw for a more local india strategy" data-desc="key takeaways :&amp;nbsp;* local partner strategy: volkswagen is considering jsw as a strategic partner to share investment, capabilities and operational responsibilities in india.* localisation becomes central: the companies would explore greater local ">
@@ -1130,7 +1116,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">Volkswagen Turns to JSW for a More Local India Strategy</h2>
-                    <p class="discover-card-desc">Key Takeaways :&amp;nbsp;* Local partner strategy: Volkswagen is considering JSW as a strategic partner to share investment, capabilities and operational responsibilities in India.* Localisation becomes central: The companies would explore greater local </p>
+                    <p class="discover-card-desc">Local partner strategy: Volkswagen is considering JSW as a strategic partner to share investment, capabilities and operational responsibilities in India.</p>
                 </div>
             </a>
                         <a href="brief/GE-Aerospace-Bets--11.75B-on-Vertical-Integration.html" class="discover-card" data-category="brief" data-title="ge aerospace bets $11.75b on vertical integration" data-desc="
@@ -1146,8 +1132,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">GE Aerospace Bets $11.75B on Vertical Integration</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp; *&amp;nbsp;$11.75B acquisition: GE Aerospace will buy CPP from Warburg Pincus and Berkshire Partners,&amp;nbsp;with the transaction expected to close in the second half of 2027.* Critical manufacturing moves in-house: CPP produces</p>
+                    <p class="discover-card-desc">$11.75B acquisition: GE Aerospace will buy CPP from Warburg Pincus and Berkshire Partners, with the transaction expected to close in the second half of 2027.</p>
                 </div>
             </a>
                         <a href="brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html" class="discover-card" data-category="brief" data-title="abu dhabi capital takes control of 752mw african power platform" data-desc="
@@ -1163,8 +1148,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">Abu Dhabi Capital Takes Control of 752MW African Power Platform</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* 90% controlling stake: ePointZero will acquire the interests held by Actis and Africa50, while Azura&#039;s founding partner Amaya Capital retains 10%.* Immediate operating scale: Azura has 752MW&amp;nbsp;across Nigeria, Senegal a</p>
+                    <p class="discover-card-desc">90% controlling stake: ePointZero will acquire the interests held by Actis and Africa50, while Azura&#039;s founding partner Amaya Capital retains 10%.</p>
                 </div>
             </a>
                         <a href="brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html" class="discover-card" data-category="brief" data-title="china’s $53.6b financial recapitalisation could redirect insurer capital into stocks" data-desc="
@@ -1180,8 +1164,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* 360B yuan capital programme:Five state-owned insurers and three banks will raise up to 360 billion yuan, with the Ministry of Finance providing 300 billion yuan through special bonds.* Insurers could gain greater equity c</p>
+                    <p class="discover-card-desc">360B yuan capital programme:Five state-owned insurers and three banks will raise up to 360 billion yuan, with the Ministry of Finance providing 300 billion yuan through special bonds.</p>
                 </div>
             </a>
                         <a href="brief/Waterland-Prepares-Higher-Bid-for-Gamma-Communications.html" class="discover-card" data-category="brief" data-title="waterland prepares higher bid for gamma communications" data-desc="
@@ -1197,8 +1180,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Waterland Prepares Higher Bid for Gamma Communications</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* £1.08B deal under challenge: Gamma agreed to Epiris&#039;s 1,120p-per-share cash offer, valuing its equity at roughly £1.015B and enterprise value at about £1.079B.* Waterland wants to go higher: The Dutch PE firm is reportedl</p>
+                    <p class="discover-card-desc">£1.08B deal under challenge: Gamma agreed to Epiris&#039;s 1,120p-per-share cash offer, valuing its equity at roughly £1.015B and enterprise value at about £1.079B.</p>
                 </div>
             </a>
                         <a href="brief/South-Korea-Weighs--22.3B-Texas-Gas-Plant-to-Power-AI-Demand.html" class="discover-card" data-category="brief" data-title="south korea weighs $22.3b texas gas plant to power ai demand" data-desc="
@@ -1214,8 +1196,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand</h2>
-                    <p class="discover-card-desc">
-    Key Takeaway :&amp;nbsp;* 6.3GW of potential new power: The proposed Encinal, Texas project would add large-scale gas generation aimed at supporting growing electricity demand from AI data centres.* Potential $22.3B commitment: Korean media reporte</p>
+                    <p class="discover-card-desc">Key Takeaway:</p>
                 </div>
             </a>
                         <a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" class="discover-card" data-category="brief" data-title="tcs unit commits up to $7.4b to build india’s ai infrastructure" data-desc="
@@ -1231,8 +1212,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :* $7.4B infrastructure commitment&amp;nbsp;:HyperVault has secured **264 acres** in Hyderabad for a campus designed to reach up to 1GW of capacity.* Built for high-density AI:&amp;nbsp;The facility is designed for liquid-cooled, high-den</p>
+                    <p class="discover-card-desc">$7.4B infrastructure commitment:HyperVault has secured</p>
                 </div>
             </a>
                         <a href="brief/Yotta-Targets-Up-to--1.5B-IPO-as-India-s-AI-Infrastructure-Race-Accelerates.html" class="discover-card" data-category="brief" data-title="yotta targets up to $1.5b ipo as india’s ai infrastructure race accelerates" data-desc="
@@ -1248,8 +1228,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Yotta Targets Up to $1.5B IPO as India’s AI Infrastructure Race Accelerates</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* $1.5B capital target: Yotta plans to file draft IPO papers in October and raise up to $1.5B, although the eventual IPO portion could be smaller because pre-IPO fundraising has already covered part of its target.* AI infra</p>
+                    <p class="discover-card-desc">$1.5B capital target: Yotta plans to file draft IPO papers in October and raise up to $1.5B, although the eventual IPO portion could be smaller because pre-IPO fundraising has already covered part of its target.</p>
                 </div>
             </a>
                         <a href="brief/OpenAI-Deepens-Financial-Ties-With-SB-Energy-Ahead-of-IPO.html" class="discover-card" data-category="brief" data-title="openai deepens financial ties with sb energy ahead of ipo" data-desc="
@@ -1265,8 +1244,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">OpenAI Deepens Financial Ties With SB Energy Ahead of IPO</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* $5.5 billion in warrants:&amp;nbsp;SB Energy granted OpenAI warrants that were valued at approximately $5.5 billion by June 2026. OpenAI could potentially hold around 5% of SB Energy&amp;nbsp;and has board-designation rights if i</p>
+                    <p class="discover-card-desc">$5.5 billion in warrants: SB Energy granted OpenAI warrants that were valued at approximately $5.5 billion by June 2026. OpenAI could potentially hold around 5% of SB Energy and has board-designation rights if i</p>
                 </div>
             </a>
                         <a href="brief/Anthropic-Locks-In--35-Billion-of-AI-Compute-as-Nvidia-Deepens-Infrastructure-Role.html" class="discover-card" data-category="brief" data-title="anthropic locks in $35 billion of ai compute as nvidia deepens infrastructure role" data-desc="
@@ -1282,8 +1260,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Anthropic Locks In $35 Billion of AI Compute as Nvidia Deepens Infrastructure Role</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* $35 billion cloud commitment: Anthropic has agreed to spend $35 billion on computing capacity from Lambda, an Nvidia-backed cloud provider.&amp;nbsp;* 350 MW Texas facility:The capacity will come from a data center under deve</p>
+                    <p class="discover-card-desc">$35 billion cloud commitment: Anthropic has agreed to spend $35 billion on computing capacity from Lambda, an Nvidia-backed cloud provider.</p>
                 </div>
             </a>
                         <a href="brief/KKR-Set-for--3.3-Billion-Windfall-From-Aon-s--17-Billion-USI-Acquisition.html" class="discover-card" data-category="brief" data-title="kkr set for $3.3 billion windfall from aon&#039;s $17 billion usi acquisition" data-desc="
@@ -1299,8 +1276,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">KKR Set for $3.3 Billion Windfall From Aon&#039;s $17 Billion USI Acquisition</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* $17 billion acquisition:&amp;nbsp;Aon will acquire USI in an all-cash transaction, with the deal expected to close in **Q4 2026**. * Major KKR exit&amp;nbsp;: KKR expects approximately $3.3 billion of after-tax proceeds&amp;nbsp;and </p>
+                    <p class="discover-card-desc">$17 billion acquisition: Aon will acquire USI in an all-cash transaction, with the deal expected to close in</p>
                 </div>
             </a>
                         <a href="brief/SLB-Expands-Into-Data-Centre-Infrastructure-With--4.1-Billion-Kelvion-Acquisition.html" class="discover-card" data-category="brief" data-title="slb expands into data-centre infrastructure with $4.1 billion kelvion acquisition" data-desc="
@@ -1316,8 +1292,7 @@
                         <span>5 min read</span>
                     </div>
                     <h2 class="discover-card-title">SLB Expands Into Data-Centre Infrastructure With $4.1 Billion Kelvion Acquisition</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* $4.1 billion total transaction value:&amp;nbsp;SLB will pay $3.4 billion in cash and assume about $700 million of Kelvion&#039;s debt. ([Reuters][1])* Data centres are Kelvion&#039;s largest and fastest-growing end market, giving SLB e</p>
+                    <p class="discover-card-desc">$4.1 billion total transaction value: SLB will pay $3.4 billion in cash and assume about $700 million of Kelvion&#039;s debt. ([Reuters][1])</p>
                 </div>
             </a>
                         <a href="brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html" class="discover-card" data-category="brief" data-title="vodafone qatar creates subsidiary to expand telecom infrastructure assets" data-desc="
@@ -1333,8 +1308,7 @@
                         <span>4 min read</span>
                     </div>
                     <h2 class="discover-card-title">Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets</h2>
-                    <p class="discover-card-desc">
-    Key Takeaways :&amp;nbsp;* Infinity Signal Services LLC&amp;nbsp;will manage Vodafone Qatar&#039;s tower assets and passive telecommunications infrastructure.* The subsidiary is intended to support future network growth and expansion.* Vodafone Qatar expect</p>
+                    <p class="discover-card-desc">Infinity Signal Services LLC will manage Vodafone Qatar&#039;s tower assets and passive telecommunications infrastructure.</p>
                 </div>
             </a>
             

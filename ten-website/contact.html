@@ -297,6 +297,8 @@
             border-color: #C08000 !important;
         }
     </style>
+    <link rel="preload" href="assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts-literata.css">
     <link rel="stylesheet" href="assets/css/ten-brand.css">
 </head>
 
@@ -305,26 +307,25 @@
     <!-- prettier-ignore -->
     <!-- Navbar -->
     <header>
-        <nav class="navbar navbar-expand-lg style-1">
-            <div class="d-flex align-items-center">
-                <a class="navbar-brand fw-bold fs-3" href="index.html">
-                    <img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative">
-                </a>
-            </div>
-
-            <ul class="ten-nav">
-                <li><a href="brief.html">Brief</a></li>
-                <li><a href="thinking.html">Thinking</a></li>
-                <li><a href="deep_dive.html">Deep Dive</a></li>
-                <li><a href="playbook.html">Playbook</a></li>
-                <li><a href="descisions.html">Decisions</a></li>
-                <li><a href="room.html">Room</a></li>
-            </ul>
-
-            <div class="d-flex align-items-center gap-4">
-                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="ten-search-label" aria-hidden="true">Search</span><kbd class="ten-search-key" aria-hidden="true">/</kbd></button>
-                <div class="group-btn-right d-flex align-items-center">
-                    <div class="ten-lang" id="tenLang">
+        <nav class="navbar navbar-expand-lg style-1 ten-bar" aria-label="Main">
+            <a class="navbar-brand ten-mast" href="index.html"><img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+            <div class="ten-util">
+                <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
+                    </a>
+                <div class="ten-cats" id="tenCats">
+                    <button type="button" class="ten-cats-btn" aria-expanded="false" aria-controls="tenCatsMenu">Categories<svg class="ten-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <ul class="ten-cats-menu" id="tenCatsMenu" hidden>
+                        <li><a href="brief.html">Brief</a></li>
+                        <li><a href="thinking.html">Thinking</a></li>
+                        <li><a href="deep_dive.html">Deep Dive</a></li>
+                        <li><a href="playbook.html">Playbook</a></li>
+                        <li><a href="descisions.html">Decisions</a></li>
+                        <li><a href="room.html">Room</a></li>
+                    </ul>
+                </div>
+                <a class="ten-leaders" href="index.html#leaders">Featured leaders</a>
+                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+                <div class="ten-lang" id="tenLang">
                         <button type="button" class="ten-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.500s-1.400 6.800-4.200 9.500c-2.800-2.700-4.200-5.900-4.200-9.500S9.200 5.200 12 2.500z" /></svg>
                             <span class="ten-lang-code">EN</span>
@@ -336,10 +337,7 @@
                             <li><button type="button" role="option" data-lang="hi" data-code="HI">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; <small>HI</small></button></li>
                         </ul>
                     </div>
-                    <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
-                    <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
-                    </a>
-                </div>
+                <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
             </div>
         </nav>
         <div id="google_translate_element" style="display:none"></div>
@@ -603,7 +601,7 @@
                 <li><a href="descisions.html">Decisions</a></li>
                 <li><a href="room.html">Room</a></li>
             </ul>
-            <ul class="ten-side-sub"><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+            <ul class="ten-side-sub"><li><a href="index.html#leaders">Featured leaders</a></li><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
         </nav>
         <p class="ten-side-foot">&copy; 2026 The Executive Narrative</p>
     </div>
@@ -920,129 +918,72 @@
 </style>
 
 <main id="content" tabindex="-1" class="contact-page">
-    <div class="container">
-        
-        <!-- SECTION 1: HERO -->
-        <section class="contact-hero">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-6 col-12">
-                    <span class="contact-kicker">Contact</span>
-                    <h1 class="contact-hero-title">Let’s<br>Start a<br>Conversation</h1>
-                    <p class="contact-hero-lede">Questions, ideas, collaborations or interested in writing for TEN? We’d love to hear from you.</p>
+<div class="container ten-contact">
+
+    <div class="tco-grid">
+        <header class="tco-intro">
+            <h1 class="tco-title">Contact us</h1>
+            <p class="tco-dek">Questions, story ideas, collaborations, or interested in writing for TEN? Send the team a message.</p>
+            <dl class="tco-details">
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:contact@theexecutivenarrative.com">contact@theexecutivenarrative.com</a></dd>
                 </div>
-                <div class="col-lg-6 col-12">
-                    <div class="contact-hero-media">
-                        <img src="assets/imgs/about/1.png" alt="TEN - Start a Conversation" class="contact-img">
-                    </div>
+                <div>
+                    <dt>Replies</dt>
+                    <dd>We typically respond within 1–2 business days.</dd>
+                </div>
+                <div>
+                    <dt>Offices</dt>
+                    <dd>New Jersey (headquarters), Riyadh and Mumbai</dd>
+                </div>
+            </dl>
+        </header>
+
+        <form class="tco-form" id="tenContactForm" aria-labelledby="tco-form-title">
+            <h2 class="tco-form-title" id="tco-form-title">Send a message</h2>
+            <div class="tco-field">
+                <label for="contactTopic">Topic</label>
+                <select id="contactTopic" name="topic" required>
+                    <option>General inquiry</option>
+                    <option>Editorial &amp; submissions</option>
+                    <option>Partnerships &amp; collaborations</option>
+                    <option>Press &amp; media</option>
+                    <option>Writing for TEN</option>
+                </select>
+            </div>
+            <div class="tco-pair">
+                <div class="tco-field">
+                    <label for="contactName">Name</label>
+                    <input type="text" id="contactName" name="name" autocomplete="name" required>
+                </div>
+                <div class="tco-field">
+                    <label for="contactEmail">Email</label>
+                    <input type="email" id="contactEmail" name="email" autocomplete="email" spellcheck="false" required>
                 </div>
             </div>
-        </section>
-
-        <!-- SECTION 2: FORM & DIRECT INFO -->
-        <section class="contact-body">
-            <div class="row g-4 g-lg-5 align-items-start">
-                
-                <!-- Left: Message Form -->
-                <div class="col-lg-7 col-12">
-                    <div class="contact-card">
-                        <h2 class="contact-form-title">Send us a message</h2>
-                        
-                        <form id="tenContactForm" onsubmit="event.preventDefault(); alert('Thank you for reaching out! Your message has been received.'); this.reset();">
-                            <div class="contact-group">
-                                <label for="contactTopic" class="contact-label">I'm reaching out about</label>
-                                <select id="contactTopic" class="contact-field" required>
-                                    <option value="general">General inquiry</option>
-                                    <option value="editorial">Editorial &amp; Submissions</option>
-                                    <option value="partnerships">Partnerships &amp; Collaborations</option>
-                                    <option value="press">Press &amp; Media</option>
-                                    <option value="author">Writing for TEN</option>
-                                </select>
-                            </div>
-
-                            <div class="row g-3 contact-group">
-                                <div class="col-md-6 col-12">
-                                    <label for="contactName" class="contact-label">Your name</label>
-                                    <input type="text" id="contactName" class="contact-field" placeholder="Enter your name" required>
-                                </div>
-                                <div class="col-md-6 col-12">
-                                    <label for="contactEmail" class="contact-label">Your email</label>
-                                    <input type="email" id="contactEmail" class="contact-field" placeholder="Enter your email" required>
-                                </div>
-                            </div>
-
-                            <div class="contact-group">
-                                <label for="contactMsg" class="contact-label">Your message</label>
-                                <textarea id="contactMsg" class="contact-field" rows="5" placeholder="Tell us more..." required></textarea>
-                            </div>
-
-                            <button type="submit" class="contact-submit-btn">
-                                Send Message
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </button>
-
-                            <p class="contact-note">We typically respond within 1–2 business days.</p>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Right: Direct Contact & Global Map -->
-                <div class="col-lg-5 col-12">
-                    <div class="contact-direct-panel">
-                        <div class="contact-mail-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                        </div>
-
-                        <h3 class="contact-direct-title">Or reach us directly</h3>
-                        <a href="mailto:contact@theexecutivenarrative.com" class="contact-email-link">contact@theexecutivenarrative.com</a>
-                        
-                        <p class="contact-statement">TEN is a global editorial platform exploring ideas, perspectives and analysis for today’s decision-makers.</p>
-
-                        <!-- Global Reach Map Graphic -->
-                        <div class="contact-map-wrap">
-                            <svg class="contact-map-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Global locations map">
-                                <!-- World dots outline simplified -->
-                                <path class="d0" d="M30 45h0M45 42h0M60 40h0M75 42h0M90 48h0M105 55h0M120 60h0M135 62h0M150 60h0M165 55h0M180 52h0M195 50h0M210 52h0M225 56h0M240 62h0M255 70h0M270 75h0M285 78h0M300 80h0M315 78h0M330 75h0M345 72h0M360 70h0" />
-                                <path class="d1" d="M70 70h0M85 75h0M100 80h0M115 82h0M130 80h0M145 75h0M160 72h0M175 70h0M190 72h0M205 78h0M220 85h0M235 90h0M250 92h0M265 90h0M280 85h0M295 82h0M310 80h0M325 82h0M340 85h0M355 88h0" />
-                                <path class="d0" d="M60 100h0M75 105h0M90 110h0M105 112h0M120 110h0M135 105h0M150 100h0M165 98h0M180 100h0M195 105h0M210 112h0M225 118h0M240 120h0M255 118h0M270 112h0M285 108h0M300 105h0M315 108h0M330 112h0" />
-                                <path class="d1" d="M80 130h0M95 135h0M110 138h0M125 135h0M140 130h0M155 125h0M170 122h0M185 125h0M200 132h0M215 138h0M230 142h0M245 140h0M260 135h0M275 130h0M290 125h0M305 122h0M320 125h0" />
-                                
-                                <!-- Connection Arcs -->
-                                <path class="arc" d="M108 72 Q 165 40 228 92" />
-                                <path class="arc" d="M228 92 Q 252 80 278 108" />
-
-                                <!-- Node 1: New Jersey (Headquarters) -->
-                                <circle class="glow" cx="108" cy="72" r="10" />
-                                <circle class="node" cx="108" cy="72" r="3.5" />
-
-                                <!-- Node 2: Riyadh (Regional Office) -->
-                                <circle class="glow" cx="228" cy="92" r="10" />
-                                <circle class="node" cx="228" cy="92" r="3.5" />
-
-                                <!-- Node 3: Mumbai (Delivery Center) -->
-                                <circle class="glow" cx="278" cy="108" r="10" />
-                                <circle class="node" cx="278" cy="108" r="3.5" />
-                            </svg>
-
-                            <div class="contact-location-list">
-                                <span class="contact-location-item"><span class="contact-location-dot"></span> New Jersey (HQ)</span>
-                                <span class="contact-location-item"><span class="contact-location-dot"></span> Riyadh</span>
-                                <span class="contact-location-item"><span class="contact-location-dot"></span> Mumbai</span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
+            <div class="tco-field">
+                <label for="contactMsg">Message</label>
+                <textarea id="contactMsg" name="message" rows="6" required></textarea>
             </div>
-        </section>
-
+            <div class="tco-send">
+                <button type="submit" class="tco-btn">Send message<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <p class="tco-note">This opens your email app with the message filled in, ready to send.</p>
+            </div>
+        </form>
     </div>
+
+</div>
+<script>
+    // No mail server behind this static site: hand the message to the reader's email app
+    document.getElementById("tenContactForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var f = event.target.elements;
+        var subject = f.topic.value + " — " + f.name.value.trim();
+        var body = f.message.value.trim() + "\n\n" + f.name.value.trim() + "\n" + f.email.value.trim();
+        location.href = "mailto:contact@theexecutivenarrative.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+</script>
 </main>
 
 <!-- Footer -->

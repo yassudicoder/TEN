@@ -1,8 +1,9 @@
 /* TEN header: the bar stays fixed at the top.
    - At the very top it is part of the page; once the page scrolls it turns to frosted glass.
    - Reading down slides it out of the way; any scroll up brings it straight back.
-   - Search and the side menu work as soon as the page shows (the template only wired them up after
-     every image and script had loaded). "/" opens search, Escape closes search or the menu. */
+   - Search, the categories list and the side menu work as soon as the page shows (the template only wired
+     them up after every image and script had loaded). "/" opens search; Escape closes the categories list,
+     search or the menu. */
 (function () {
     'use strict';
     var bar = document.querySelector('.navbar.style-1');
@@ -112,14 +113,44 @@
         if (closeSide) closeSide.addEventListener('click', closeMenu);
     }
 
+    /* ---- categories: a disclosure list of the six sections ---- */
+    var cats = bar.querySelector('.ten-cats');
+    var catsBtn = cats && cats.querySelector('.ten-cats-btn');
+    var catsMenu = cats && cats.querySelector('.ten-cats-menu');
+
+    function catsOpen() { return !!(catsBtn && catsBtn.getAttribute('aria-expanded') === 'true'); }
+
+    function setCats(open) {
+        if (!catsBtn || !catsMenu) return;
+        catsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        catsMenu.hidden = !open;
+    }
+
+    if (catsBtn && catsMenu) {
+        catsBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            setCats(!catsOpen());
+        });
+        document.addEventListener('click', function (e) {
+            if (catsOpen() && !cats.contains(e.target)) setCats(false);
+        });
+        cats.addEventListener('focusout', function (e) {
+            if (catsOpen() && e.relatedTarget && !cats.contains(e.relatedTarget)) setCats(false);
+        });
+    }
+
     /* ---- keyboard ---- */
     document.addEventListener('keydown', function (e) {
         if (e.key === '/' && !searchOpen() && !menuOpen() && !e.ctrlKey && !e.metaKey && !e.altKey) {
             var t = e.target;
             if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+            setCats(false);
             openSearch(e);
         } else if (e.key === 'Escape') {
-            if (searchOpen()) {
+            if (catsOpen()) {
+                setCats(false);
+                catsBtn.focus();
+            } else if (searchOpen()) {
                 closeSearch();
                 if (searchBtn) searchBtn.focus();
             } else if (menuOpen()) {

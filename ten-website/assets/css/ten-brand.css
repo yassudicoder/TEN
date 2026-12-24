@@ -9,6 +9,7 @@
     --ten-navy: #001026;
     --ten-gold: #C08000;
     --ten-gold-navy: #ECA410;
+    --ten-gold-ink: #8A5A00;   /* gold as small text on a light ground (5.5:1) */
     --ten-serif: "Playfair Display", Georgia, "Times New Roman", serif;
     --ten-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -40,6 +41,7 @@
 /* Same specificity as :root and loaded later, so the dark mapping has to be restated here */
 [data-bs-theme=dark] {
     --ten-gold: #ECA410;
+    --ten-gold-ink: #ECA410;
     --tc-neutral-50: var(--tc-neutral-dark-50);
     --tc-neutral-100: var(--tc-neutral-dark-100);
     --tc-neutral-200: var(--tc-neutral-dark-200);
@@ -60,20 +62,22 @@
 #preloader { display: none !important; }
 
 /* ---------- Header ----------
-   The bar is fixed to the top and the <header> element keeps its place in the page, so nothing jumps.
-   At the top of the page the bar is the page itself (no fill, no line). Once the page scrolls it turns
-   to frosted glass with a hairline; reading down slides it away and any scroll up brings it back
-   (assets/js/ten-header.js). */
-:root { --ten-hh: 64px; }
-@media (min-width: 992px) { :root { --ten-hh: 76px; } }
-html { scroll-padding-top: calc(var(--ten-hh) + 16px); }
+   Laid out like a newspaper masthead: a slim row of controls (categories and featured leaders on the left;
+   search, language and theme on the right) above the TEN logo, centred.
+   The bar is fixed to the top and the <header> element keeps its place in the page, so nothing jumps. At the top
+   of the page the bar is the page itself (no fill). Once the page scrolls it folds to one frosted row with the
+   logo small in the middle; reading down slides it away and any scroll up brings it back (assets/js/ten-header.js).
+   Phones and tablets: one row, menu and search on the left, the logo centred, language and theme on the right. */
+:root { --ten-hh: 64px; --ten-hh-min: 64px; }   /* --ten-hh-min: the bar once the page has scrolled */
+@media (min-width: 992px) { :root { --ten-hh: 112px; --ten-hh-min: 60px; } }
+html { scroll-padding-top: 80px; }
 html body > header { position: relative; min-height: var(--ten-hh); }
 html .navbar.style-1 {
     position: fixed; top: 0; left: 0; right: 0; z-index: 190;
-    height: var(--ten-hh); min-height: var(--ten-hh);
+    display: block; height: var(--ten-hh); min-height: 0; padding: 0 12px;
     border-bottom: 1px solid transparent;
     background-color: transparent;
-    transition: transform 0.45s var(--ten-ease), background-color 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.45s var(--ten-ease), height 0.45s var(--ten-ease), background-color 0.25s ease, border-color 0.25s ease;
 }
 html .navbar.style-1.is-scrolled {
     border-bottom-color: rgba(0, 16, 38, 0.08);
@@ -83,55 +87,74 @@ html .navbar.style-1.is-scrolled {
 }
 html[data-bs-theme=dark] .navbar.style-1.is-scrolled { border-bottom-color: rgba(255, 255, 255, 0.09); background-color: rgba(0, 0, 0, 0.72); }
 html .navbar.style-1.is-hidden { transform: translateY(-100%); }
-@media (prefers-reduced-motion: reduce) { html .navbar.style-1 { transition: none; } }
 
 /* Header content lines up with the page container (template widths: 960 / 1140 / 1195) */
 @media (min-width: 992px) {
-    .navbar.style-1 { --ten-cw: 960px; padding-left: calc((100% - var(--ten-cw)) / 2 + 12px); padding-right: calc((100% - var(--ten-cw)) / 2 + 12px); }
+    .navbar.style-1 { --ten-cw: 960px; padding-left: calc((100% - var(--ten-cw)) / 2 + 12px) !important; padding-right: calc((100% - var(--ten-cw)) / 2 + 12px) !important; }
 }
 @media (min-width: 1200px) { .navbar.style-1 { --ten-cw: 1140px; } }
 @media (min-width: 1400px) { .navbar.style-1 { --ten-cw: 1195px; } }
 
-/* Logo: on phones the lockup is cropped to its TEN mark (the left 46.5% of the artwork);
-   tablet and up show the whole lockup. Light and dark artwork swap with the theme. */
-.navbar.style-1 .navbar-brand { display: flex; align-items: center; }
-.navbar.style-1 .navbar-brand img.ten-logo { display: block; width: 75px; max-width: none; height: 30px; margin: 0; object-fit: cover; object-position: left center; }
-@media (min-width: 768px) {
-    .navbar.style-1 .navbar-brand img.ten-logo { width: auto; height: 40px; object-fit: contain; }
-}
-@media (min-width: 992px) and (max-width: 1199.98px) {
-    .navbar.style-1 .navbar-brand img.ten-logo { height: 34px; }
-}
+/* The row of controls. Phones and tablets: menu and search left, language and theme right. */
+.ten-util { position: relative; display: flex; align-items: center; gap: 2px; height: 64px; }
+.ten-util > * { flex: none; }
+.ten-util .navbar-toggler { order: 1; }
+.ten-util .search-btn { order: 2; }
+html .ten-util .ten-lang { order: 3; margin-left: auto; }
+.ten-util .dark-light-switcher { order: 4; }
+html .navbar .ten-util .ten-cats,
+html .navbar .ten-util .ten-leaders { display: none; }
+@media (min-width: 576px) { .ten-util { gap: 4px; } }
+
+/* The logo, centred: on phones cropped to its TEN mark (the left 46.5% of the artwork), the whole lockup from 576px.
+   Light and dark artwork swap with the theme. */
+html .navbar.style-1 .ten-mast { position: absolute; top: 0; left: 50%; z-index: 1; display: flex; align-items: center; height: 64px; margin: 0; padding: 0; transform: translateX(-50%); }
+html .navbar.style-1 .ten-mast::after { display: none; }
+.navbar.style-1 .ten-mast img.ten-logo { display: block; width: 75px; max-width: none; height: 30px; margin: 0; object-fit: cover; object-position: left center; }
+@media (min-width: 576px) { .navbar.style-1 .ten-mast img.ten-logo { width: auto; object-fit: contain; } }
+@media (min-width: 768px) { .navbar.style-1 .ten-mast img.ten-logo { height: 34px; } }
 .ten-logo--dark { display: none !important; }
 [data-bs-theme=dark] .ten-logo--light { display: none !important; }
 [data-bs-theme=dark] .ten-logo--dark { display: block !important; }
 
-/* Section links: laptop and up (phones and tablets use the menu and the bottom bar) */
-.ten-nav { display: none; }
+/* Laptop and up: the control row on top, with a hairline under it, and the masthead below */
 @media (min-width: 992px) {
-    .ten-nav { display: flex; align-items: center; gap: 22px; margin: 0 auto; padding: 0 20px; list-style: none; }
-    .ten-nav a { position: relative; display: block; padding: 10px 0; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.005em; white-space: nowrap; color: var(--tc-neutral-600); transition: color 0.2s ease; }
-    .ten-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; border-radius: 2px; background: var(--ten-gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ten-ease); }
-    .ten-nav a:hover,
-    .ten-nav a[aria-current="page"] { color: var(--tc-neutral-900); }
-    .ten-nav a:hover::after,
-    .ten-nav a[aria-current="page"]::after { transform: scaleX(1); }
+    .ten-util { gap: 4px; height: 44px; transition: height 0.45s var(--ten-ease); }
+    .ten-util::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(0, 16, 38, 0.08); transition: opacity 0.25s ease; }
+    html[data-bs-theme=dark] .ten-util::after { background: rgba(255, 255, 255, 0.1); }
+    html .navbar .ten-util .navbar-toggler { display: none; }
+    html .navbar .ten-util .ten-cats,
+    html .navbar .ten-util .ten-leaders { display: inline-flex; }
+    .ten-cats { order: 1; position: relative; margin-left: -12px; }
+    .ten-leaders { order: 2; }
+    html .ten-util .search-btn { order: 3; margin-left: auto; }
+    html .ten-util .ten-lang { order: 4; margin-left: 0; }
+    .ten-util .dark-light-switcher { order: 5; margin-right: -10px; }
+    html .navbar.style-1 .ten-mast { top: 44px; height: 68px; transition: top 0.45s var(--ten-ease), height 0.45s var(--ten-ease); }
+    .navbar.style-1 .ten-mast img.ten-logo { height: 44px; transition: height 0.45s var(--ten-ease); }
+    /* Folded: one row, the logo small in the middle */
+    html .navbar.style-1.is-scrolled { height: 60px; }
+    .navbar.style-1.is-scrolled .ten-util { height: 60px; }
+    .navbar.style-1.is-scrolled .ten-util::after { opacity: 0; }
+    html .navbar.style-1.is-scrolled .ten-mast { top: 0; height: 60px; }
+    .navbar.style-1.is-scrolled .ten-mast img.ten-logo { height: 28px; }
 }
-@media (min-width: 1200px) { .ten-nav { gap: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+    html .navbar.style-1,
+    html .navbar.style-1 .ten-util,
+    html .navbar.style-1 .ten-mast,
+    html .navbar.style-1 .ten-mast img.ten-logo { transition: none; }
+}
 
-/* Controls on the right: one family of 40px round buttons, no dividers */
-html .navbar.style-1 > .d-flex.align-items-center.gap-4,
-html .navbar.style-1 .group-btn-right { gap: 2px !important; flex-shrink: 0; }
-@media (min-width: 576px) {
-    html .navbar.style-1 > .d-flex.align-items-center.gap-4,
-    html .navbar.style-1 .group-btn-right { gap: 4px !important; }
-}
+/* Controls: one family of 40px round buttons, no dividers */
 html .navbar .search-btn,
 html .navbar .ten-lang-btn,
 html .navbar .dark-light-switcher,
-html .navbar .navbar-toggler {
+html .navbar .navbar-toggler,
+html .navbar .ten-cats-btn,
+html .navbar .ten-leaders {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    width: auto; height: 40px; min-width: 40px; margin: 0; padding: 0;
+    width: auto; height: 40px; min-width: 40px; margin-top: 0; margin-bottom: 0; padding: 0;
     border: 0; border-radius: 999px; box-shadow: none; background: transparent;
     font: inherit; line-height: 1; color: var(--tc-neutral-900); cursor: pointer;
     transform: none; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -140,16 +163,38 @@ html .navbar .search-btn:hover,
 html .navbar .ten-lang-btn:hover,
 html .navbar .ten-lang-btn[aria-expanded="true"],
 html .navbar .dark-light-switcher:hover,
-html .navbar .navbar-toggler:hover { background-color: rgba(0, 16, 38, 0.06); transform: none; }
+html .navbar .navbar-toggler:hover,
+html .navbar .ten-cats-btn:hover,
+html .navbar .ten-cats-btn[aria-expanded="true"],
+html .navbar .ten-leaders:hover { background-color: rgba(0, 16, 38, 0.06); color: var(--tc-neutral-900); transform: none; }
 html[data-bs-theme=dark] .navbar .search-btn:hover,
 html[data-bs-theme=dark] .navbar .ten-lang-btn:hover,
 html[data-bs-theme=dark] .navbar .ten-lang-btn[aria-expanded="true"],
 html[data-bs-theme=dark] .navbar .dark-light-switcher:hover,
-html[data-bs-theme=dark] .navbar .navbar-toggler:hover { background-color: rgba(255, 255, 255, 0.09); }
+html[data-bs-theme=dark] .navbar .navbar-toggler:hover,
+html[data-bs-theme=dark] .navbar .ten-cats-btn:hover,
+html[data-bs-theme=dark] .navbar .ten-cats-btn[aria-expanded="true"],
+html[data-bs-theme=dark] .navbar .ten-leaders:hover { background-color: rgba(255, 255, 255, 0.09); }
 html .navbar .search-btn::after { content: none; }
 html .navbar .ten-ico { display: block; flex-shrink: 0; width: 20px; height: 20px; }
 html[data-bs-theme=dark] .navbar .dark-light-switcher .svg-dark,
 html:not([data-bs-theme=dark]) .navbar .dark-light-switcher .svg-white { display: none; }
+
+/* Categories and Featured leaders: small tracked capitals, like the words in the logo */
+html .navbar .ten-cats-btn,
+html .navbar .ten-leaders { padding: 0 12px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.ten-cats-btn .ten-chev { width: 12px; height: 12px; margin-right: -2px; opacity: 0.6; transition: transform 0.2s ease; }
+.ten-cats-btn[aria-expanded="true"] .ten-chev { transform: rotate(180deg); }
+.ten-cats-menu {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 300; min-width: 224px; margin: 0; padding: 6px; list-style: none;
+    border: 1px solid var(--tc-neutral-200); border-radius: 16px; background-color: var(--tc-system-white); box-shadow: 0 18px 40px rgba(0, 16, 38, 0.16);
+}
+html[data-bs-theme=dark] .ten-cats-menu { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+.ten-cats-menu[hidden] { display: none; }
+.ten-cats-menu a { display: block; padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--tc-neutral-900); }
+.ten-cats-menu a:hover,
+.ten-cats-menu a:focus-visible { background: rgba(192, 128, 0, 0.12); color: var(--tc-neutral-900); outline: 0; }
+.ten-cats-menu a[aria-current="page"] { color: var(--ten-gold-ink); font-weight: 600; }
 
 /* Language: globe, code, chevron in one pill */
 html .ten-lang { height: auto; margin: 0; padding: 0; border: 0; }
@@ -161,22 +206,12 @@ html .ten-lang-menu { top: calc(100% + 10px); right: 0; border-radius: 16px; box
 html[data-bs-theme=dark] .ten-lang-menu { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
 .ten-lang-menu li button[aria-selected="true"] { color: var(--ten-gold); }
 
-/* Search: a round icon on phones and tablets; on wide screens a quiet pill with its "/" shortcut */
-html .navbar .ten-search-label,
-html .navbar .ten-search-key { display: none; }
-@media (min-width: 1200px) {
-    html .navbar .search-btn { gap: 8px; margin-right: 8px; padding: 0 7px 0 13px; border: 1px solid var(--tc-neutral-200); color: var(--tc-neutral-500); }
-    html .navbar .search-btn:hover { border-color: var(--tc-neutral-300); background-color: transparent; color: var(--tc-neutral-900); }
-    html[data-bs-theme=dark] .navbar .search-btn:hover { background-color: transparent; }
-    html .navbar .ten-search-label { display: inline; padding-right: 26px; font-size: 14px; font-weight: 400; }
-    html .navbar .ten-search-key { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid var(--tc-neutral-300); border-radius: 6px; background: transparent; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1; color: var(--tc-neutral-500); box-shadow: none; }
-}
-
+html .navbar .ten-cats-btn:focus-visible,
+html .navbar .ten-leaders:focus-visible,
 html .navbar .search-btn:focus-visible,
 html .navbar .ten-lang-btn:focus-visible,
 html .navbar .dark-light-switcher:focus-visible,
 html .navbar .navbar-toggler:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; box-shadow: none; }
-.ten-nav a:focus-visible,
 .ten-side a:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 3px; border-radius: 4px; }
 
 /* Skip link: hidden until a keyboard user tabs to it */
@@ -224,25 +259,94 @@ html .popup-search { position: fixed; top: calc(var(--ten-hh) + 16px) !important
 .ten-side-sub { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px !important; }
 .ten-side-sub a { font-size: 0.95rem; color: var(--tc-neutral-600); }
 .ten-side-sub a:hover { color: var(--tc-neutral-900); }
-.ten-side-foot { margin: 0 0 32px; font-size: 0.8125rem; color: var(--tc-neutral-500); }
+.ten-side-foot { margin: 0 0 32px; font-size: 0.8125rem; color: var(--tc-neutral-600); }
 @media (max-width: 575.98px) {
     .sidebar-left { width: 100%; max-width: 100%; padding: 0 24px; }
 }
 
-/* ---------- Mobile bottom bar ---------- */
+/* ---------- Mobile tab bar ----------
+   Frosted glass floating over the page. Tabs as in a music app: icon over label in a quiet grey, and the
+   current tab in full ink with its icon filled, on a lighter pane of glass. */
 html .mobile-nav-container { bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 460px; }
-html .mobile-navbar { padding: 7px 8px; border: 1px solid rgba(0, 16, 38, 0.08); border-radius: 22px; background-color: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); box-shadow: 0 10px 30px rgba(0, 16, 38, 0.14); }
-[data-bs-theme=dark] .mobile-navbar { border-color: rgba(255, 255, 255, 0.08); background-color: rgba(20, 20, 20, 0.8); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
-html .mobile-navbar .nav-item { padding: 5px 0 7px; border-radius: 16px; }
-html .mobile-navbar .nav-icon-wrapper { margin-bottom: 4px; }
-html .mobile-navbar .nav-icon { width: 21px; height: 21px; stroke-width: 1.7; }
-html .mobile-navbar .nav-item.active { background-color: rgba(192, 128, 0, 0.1); }
-[data-bs-theme=dark] .mobile-navbar .nav-item.active { background-color: rgba(236, 164, 16, 0.12); }
-html .mobile-navbar .nav-item.active .nav-icon { transform: none; }
+html .mobile-navbar {
+    padding: 6px; border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 26px;
+    background-color: rgba(255, 255, 255, 0.52);
+    -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 12px 32px rgba(0, 16, 38, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+[data-bs-theme=dark] .mobile-navbar {
+    border-color: rgba(255, 255, 255, 0.1); background-color: rgba(30, 30, 30, 0.55);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html .mobile-navbar .nav-item { padding: 6px 0 7px; border-radius: 20px; color: var(--tc-neutral-600); transition: background-color 0.25s ease, transform 0.2s ease; }
 html .mobile-navbar .nav-item::after { content: none; }
-.mobile-navbar .nav-item.active .nav-icon { stroke: var(--ten-gold); }
-.mobile-navbar .nav-item.active .nav-label { color: var(--ten-gold); }
-.mobile-navbar .nav-item::after { background-color: var(--ten-gold); }
+html .mobile-navbar .nav-icon-wrapper { margin-bottom: 3px; }
+html .mobile-navbar .nav-icon { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none; transform: none; transition: fill-opacity 0.2s ease; }
+html .mobile-navbar .nav-label { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; color: currentColor; }
+html .mobile-navbar .nav-item.active { color: var(--tc-neutral-900); background-color: rgba(255, 255, 255, 0.72); box-shadow: 0 1px 3px rgba(0, 16, 38, 0.08), inset 0 1px 0 #fff; }
+[data-bs-theme=dark] .mobile-navbar .nav-item.active { background-color: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+html .mobile-navbar .nav-item.active .nav-icon { stroke: currentColor; fill: currentColor; fill-opacity: 0.2; transform: none; }
+html .mobile-navbar .nav-item.active .nav-label { color: currentColor; font-weight: 700; }
+
+/* ---------- Now playing (assets/js/ten-player.js) ----------
+   A glass bar like a music app's mini player: tinted from the photo of the story being read, white type,
+   play/pause, next and close, and a thin gold progress line along its foot. On phones it sits just above
+   the tab bar (the script measures it); on wider screens it floats at the bottom centre. */
+.ten-player {
+    --ten-player-tint: rgba(0, 16, 38, 0.8);
+    position: fixed; left: 50%; bottom: var(--ten-player-lift, calc(16px + env(safe-area-inset-bottom))); z-index: 1998;
+    display: flex; align-items: center; gap: 10px;
+    width: calc(100% - 24px); max-width: 460px; height: 60px; padding: 0 4px 0 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px;
+    background-color: var(--ten-player-tint);
+    -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+    box-shadow: 0 14px 34px rgba(0, 16, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #fff; opacity: 0; transform: translate(-50%, 14px);
+    transition: transform 0.4s var(--ten-ease), opacity 0.25s ease, background-color 0.6s ease;
+}
+[data-bs-theme=dark] .ten-player { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+.ten-player[hidden] { display: none; }
+.ten-player.is-on { opacity: 1; transform: translate(-50%, 0); }
+.ten-player-art { flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: 8px; background: rgba(255, 255, 255, 0.12); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+.ten-player-art[hidden] { display: none; }
+.ten-player-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ten-player-text { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+html .ten-player-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; font-weight: 600; line-height: 1.25; color: #fff; text-decoration: none; }
+html .ten-player-title:hover { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.ten-player-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; line-height: 1.2; color: rgba(255, 255, 255, 0.72); }
+.ten-player-btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
+    border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.ten-player-btn:hover { background-color: rgba(255, 255, 255, 0.12); }
+.ten-player-btn:active { transform: scale(0.92); }
+.ten-player-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.ten-player-toggle svg { width: 26px; height: 26px; }
+.ten-player-close svg { width: 20px; height: 20px; fill: none; opacity: 0.8; }
+.ten-player .i-pause,
+.ten-player[data-state="playing"] .i-play { display: none; }
+.ten-player[data-state="playing"] .i-pause { display: block; }
+.ten-player-btn:focus-visible,
+.ten-player-title:focus-visible { outline: 2px solid #ECA410; outline-offset: 2px; }
+.ten-player-track { position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(255, 255, 255, 0.2); }
+.ten-player-fill { display: block; height: 100%; background: #ECA410; transform: scaleX(0); transform-origin: left center; transition: transform 0.3s linear; }
+@media (min-width: 768px) {
+    .ten-player { bottom: 24px; max-width: 520px; height: 64px; padding: 0 6px 0 10px; }
+    .ten-player-art { width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ten-player { transform: translate(-50%, 0); transition: opacity 0.2s ease; }
+    .ten-player-fill { transition: none; }
+}
+
+/* The story being read: its arrow turns gold and its headline is underlined */
+.ten-tcard.is-speaking .ten-arrow { background: var(--ten-gold); color: var(--ten-on-gold); }
+.ten-tcard.is-speaking .ten-title a { background-size: 100% 1px; }
+/* Section photo's play button shows pause while it plays */
+html .cat-banner-play-btn .pause-icon,
+html .cat-banner-play-btn[data-state="playing"] .play-icon:not(.pause-icon) { display: none; }
+html .cat-banner-play-btn[data-state="playing"] .pause-icon { display: block; margin-left: 0; }
 
 /* ---------- Footer: the site's own light footer (cream, dotted map, gold routes) ----------
    Its look lives in each page's footer styles; here only a hairline to part it from the page,
@@ -323,15 +427,6 @@ html .ten-tgrid .ten-tcard-media::before { content: ""; position: absolute; left
 html .ten-tgrid .ten-tcard-media::after { content: ""; position: absolute; z-index: 4; left: -7px; top: 8px; bottom: 8px; width: 28px; background: var(--ten-coil) 0 0 / 28px 16px; background-repeat: space; pointer-events: none; }
 html .ten-tgrid .ten-pill--img { left: 34px; }
 
-/* About */
-html .about-hero { padding-bottom: var(--ten-half); }
-html .about-story,
-html .about-purpose,
-html .about-approach,
-html .about-ways { padding: var(--ten-half) 0; }
-html .about-ways-header { margin-bottom: var(--ten-head); }
-html .about-cta-section { padding-top: var(--ten-half); }
-
 /* Contact */
 html .contact-hero { padding-bottom: var(--ten-gap); }
 html .contact-form-title { margin-bottom: var(--ten-head); }
@@ -344,7 +439,6 @@ html .discover-pills { margin-bottom: calc(var(--ten-head) - 12px); }
 /* Articles: the page padding alone sets the space above the footer */
 html .blog-tags-section { margin-bottom: 0; }
 html .blog-body:last-child { margin-bottom: 0; }
-html .about-text:last-child { margin-bottom: 0; }
 
 /* Articles: everything on the header's edges (logo to menu), like the section pages: the headline, the
    cover as a low banner across the full width with save and share on it, then the text in a book face. */
@@ -451,3 +545,171 @@ html .blog-body.ten-news .ten-source {
     color: rgba(0, 16, 38, 0.6) !important;
 }
 html[data-bs-theme=dark] .blog-body.ten-news .ten-source { border-top-color: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.6) !important; }
+/* The source's link: the deeper gold small text needs (the brand gold is 3.1:1 on the page at this size) */
+html .blog-body.ten-news .ten-source a { color: var(--ten-gold-ink) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* ---------- About: an editorial page, typography first ----------
+   A serif statement with its standfirst, a short essay with a gold drop cap, four principles, the six
+   sections as photo cards, and a plain line to write in. No kickers, icons or stock photographs. */
+html .ten-about { --ta-ink: var(--tc-neutral-900); --ta-read: rgba(0, 16, 38, 0.88); --ta-muted: var(--tc-neutral-600); --ta-line: rgba(0, 16, 38, 0.1); }
+html[data-bs-theme=dark] .ten-about { --ta-read: rgba(255, 255, 255, 0.86); --ta-line: rgba(255, 255, 255, 0.12); }
+
+html .ta-head { padding: 24px 0 var(--ten-gap); }
+html .ta-head::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 28px; background: var(--ten-gold); }
+html .ta-title { max-width: 13ch; margin: 0; font-family: var(--ten-serif); font-size: clamp(2.6rem, 1.3rem + 4.6vw, 5.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.025em; color: var(--ta-ink); text-wrap: balance; }
+html .ta-dek { max-width: 34em; margin: 28px 0 0; font-family: "Literata", Georgia, "Times New Roman", serif; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.6; color: var(--ta-muted); text-wrap: pretty; }
+@media (min-width: 992px) {
+    html .ta-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; align-items: end; padding-top: 40px; }
+    html .ta-head::before { grid-column: 1 / -1; }
+    html .ta-dek { margin: 0; padding-bottom: 12px; }
+}
+
+html .ta-sec { padding: var(--ten-gap) 0; border-top: 1px solid var(--ta-line); }
+html .ta-h2 { margin: 0 0 var(--ten-head); font-family: var(--ten-serif); font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; color: var(--ta-ink); text-wrap: balance; }
+@media (min-width: 992px) {
+    html .ta-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 64px; align-items: start; }
+    html .ta-split > .ta-h2 { position: sticky; top: calc(var(--ten-hh-min) + 24px); margin: 0; }
+}
+
+/* The essay: the articles' book face and drop cap */
+html .ta-prose { max-width: 38em; font-family: "Literata", Georgia, "Times New Roman", serif; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); line-height: 1.8; color: var(--ta-read); }
+html .ta-prose p { margin: 0 0 1em; font: inherit; color: inherit; }
+html .ta-prose p:last-child { margin-bottom: 0; }
+html .ta-prose > p:first-child { display: flow-root; }
+html .ta-prose > p:first-child::first-letter { float: left; margin: 0.08em 0.12em 0 0; font-family: var(--ten-serif); font-weight: 600; font-size: 4.2em; line-height: 0.8; color: var(--ten-gold); }
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    html .ta-prose > p:first-child::first-letter { float: none; margin: 0 0.14em 0 0; font-size: inherit; line-height: inherit; -webkit-initial-letter: 3; initial-letter: 3; }
+}
+
+/* Principles: short gold rule, serif term, one plain sentence */
+html .ta-principles { display: grid; gap: 32px; margin: 0; }
+@media (min-width: 576px) { html .ta-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 40px; } }
+html .ta-principles > div::before { content: ""; display: block; width: 24px; height: 2px; margin-bottom: 18px; background: var(--ten-gold); }
+html .ta-principles dt { margin: 0 0 8px; font-family: var(--ten-serif); font-size: 1.375rem; font-weight: 600; line-height: 1.2; color: var(--ta-ink); }
+html .ta-principles dd { max-width: 26em; margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ta-muted); }
+
+/* Six sections: photo, serif name with a gold arrow, one line */
+html .ta-ways-head { margin-bottom: 32px; }
+html .ta-ways-head p { max-width: 28em; margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ta-muted); }
+@media (min-width: 768px) {
+    html .ta-ways-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 40px; }
+    html .ta-ways-head .ta-h2 { margin: 0; }
+    html .ta-ways-head p { text-align: right; }
+}
+html .ta-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 992px) { html .ta-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; } }
+html .ta-way { display: block; color: inherit; text-decoration: none; }
+html .ta-way-img { display: block; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 16px; background: var(--tc-neutral-100); }
+html .ta-way-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ten-ease); }
+html .ta-way:hover .ta-way-img img { transform: scale(1.04); }
+html .ta-way-name { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-family: var(--ten-serif); font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem); font-weight: 600; line-height: 1.2; color: var(--ta-ink); }
+html .ta-way-name::after { content: ""; flex: none; width: 18px; height: 18px; background-color: var(--ten-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h11.5M11 5.5 15.5 10 11 14.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h11.5M11 5.5 15.5 10 11 14.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.45s var(--ten-ease); }
+html .ta-way:hover .ta-way-name::after,
+html .ta-way:focus-visible .ta-way-name::after { opacity: 1; transform: none; }
+@media (hover: none) { html .ta-way-name::after { opacity: 1; transform: none; } }
+html .ta-way-desc { display: block; margin-top: 6px; font-size: 0.9375rem; line-height: 1.55; color: var(--ta-muted); }
+html .ta-way:focus-visible { outline: none; }
+html .ta-way:focus-visible .ta-way-img { outline: 2px solid var(--ten-gold); outline-offset: 3px; }
+@media (max-width: 575.98px) {
+    html .ta-way-img { border-radius: 12px; }
+    html .ta-way-name { margin-top: 12px; }
+    html .ta-way-desc { font-size: 0.875rem; }
+}
+@media (prefers-reduced-motion: reduce) { html .ta-way-img img, html .ta-way-name::after { transition: none; } }
+
+/* Write to us */
+html .ta-contact { padding-bottom: 0; }
+html .ta-contact .ta-h2 { margin-bottom: 12px; }
+html .ta-contact p { max-width: 32em; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--ta-muted); }
+@media (min-width: 768px) { html .ta-contact { display: flex; align-items: center; justify-content: space-between; gap: 40px; } }
+html .ta-btn { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; height: 52px; margin-top: 24px; padding: 0 26px; border-radius: 999px; background: var(--ten-navy); color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none; transition: transform 0.15s ease, background-color 0.2s ease; }
+@media (min-width: 768px) { html .ta-btn { margin-top: 0; } }
+html .ta-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ten-ease); }
+html .ta-btn:hover { color: #fff; background: #0b2a52; }
+html .ta-btn:hover svg { transform: translateX(3px); }
+html .ta-btn:active { transform: scale(0.98); }
+html .ta-btn:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 3px; }
+html[data-bs-theme=dark] .ta-btn { background: var(--ten-gold-navy); color: #000; }
+html[data-bs-theme=dark] .ta-btn:hover { background: #f5b532; color: #000; }
+
+/* ---------- Contact: where to write, beside a plain form that hands the message to the reader's email app ---------- */
+html .ten-contact {
+    --tco-ink: var(--tc-neutral-900); --tco-muted: var(--tc-neutral-600); --tco-line: rgba(0, 16, 38, 0.1);
+    --tco-edge: rgba(0, 16, 38, 0.45); --tco-card: #fff; --tco-input: #fff; --tco-ring: rgba(192, 128, 0, 0.22);
+}
+html[data-bs-theme=dark] .ten-contact {
+    --tco-line: rgba(255, 255, 255, 0.12); --tco-edge: rgba(255, 255, 255, 0.4); --tco-card: #0b0b0b; --tco-input: #000; --tco-ring: rgba(236, 164, 16, 0.28);
+}
+html .tco-grid { display: grid; gap: var(--ten-gap); padding-top: 24px; }
+@media (min-width: 992px) {
+    html .tco-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 80px; align-items: start; padding-top: 40px; }
+}
+html .tco-intro::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 28px; background: var(--ten-gold); }
+html .tco-title { margin: 0; font-family: var(--ten-serif); font-size: clamp(2.6rem, 1.4rem + 4vw, 4.75rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.025em; color: var(--tco-ink); text-wrap: balance; }
+html .tco-dek { max-width: 30em; margin: 24px 0 0; font-family: "Literata", Georgia, "Times New Roman", serif; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem); line-height: 1.6; color: var(--tco-muted); text-wrap: pretty; }
+html .tco-details { margin: 40px 0 0; border-top: 1px solid var(--tco-line); }
+html .tco-details > div { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--tco-line); }
+@media (min-width: 576px) { html .tco-details > div { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 16px; padding: 16px 0; } }
+html .tco-details dt { font-size: 0.875rem; font-weight: 500; line-height: 1.6; color: var(--tco-muted); }
+html .tco-details dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--tco-ink); overflow-wrap: break-word; text-wrap: pretty; }
+html .tco-details a { color: inherit; text-decoration: underline; text-decoration-color: var(--ten-gold); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-thickness 0.15s ease; }
+html .tco-details a:hover { color: inherit; text-decoration-thickness: 2px; }
+html .tco-details a:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 3px; border-radius: 2px; }
+
+html .tco-form { padding: 28px 20px 24px; border: 1px solid var(--tco-line); border-radius: 20px; background: var(--tco-card); }
+@media (min-width: 768px) { html .tco-form { padding: 40px; } }
+html .tco-form-title { margin: 0 0 24px; font-family: var(--ten-serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--tco-ink); }
+html .tco-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin-bottom: 20px; }
+html .tco-field label { margin: 0; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--tco-ink); }
+html .tco-field input,
+html .tco-field select,
+html .tco-field textarea {
+    width: 100%; min-height: 48px; margin: 0; padding: 12px 14px; border: 1px solid var(--tco-edge); border-radius: 12px;
+    background-color: var(--tco-input); color: var(--tco-ink); font: inherit; font-size: 1rem; line-height: 1.4;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+html .tco-field textarea { min-height: 156px; resize: vertical; }
+html .tco-field select {
+    appearance: none; padding-right: 44px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858b94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+}
+html .tco-field input:focus,
+html .tco-field select:focus,
+html .tco-field textarea:focus { outline: none; border-color: var(--ten-gold); box-shadow: 0 0 0 3px var(--tco-ring); }
+html .tco-pair { display: grid; gap: 0 16px; }
+@media (min-width: 576px) { html .tco-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html .tco-send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 4px; }
+html .tco-btn {
+    display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border: 0; border-radius: 999px;
+    background: var(--ten-navy); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+html .tco-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ten-ease); }
+html .tco-btn:hover { background: #0b2a52; }
+html .tco-btn:hover svg { transform: translateX(3px); }
+html .tco-btn:active { transform: scale(0.98); }
+html .tco-btn:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 3px; }
+html[data-bs-theme=dark] .tco-btn { background: var(--ten-gold-navy); color: #000; }
+html[data-bs-theme=dark] .tco-btn:hover { background: #f5b532; }
+html .tco-note { flex: 1 1 14em; max-width: 26em; margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--tco-muted); }
+
+/* ---------- Site-wide finish ---------- */
+/* Search popup: its button stays put on hover (no lift, no gold glow) */
+html .popup-search .popup-search-content form button.btn:hover { transform: none; box-shadow: none; }
+/* Discover: gold labels in the deeper gold, and a placeholder dark enough to read */
+html .discover-pill-btn.active,
+html .discover-card-badge { color: var(--ten-gold-ink); }
+html .discover-search-input::placeholder { color: var(--tc-neutral-600); opacity: 1; }
+/* Headings break into even lines; paragraphs avoid a lone word on the last line */
+html main h1, html main h2, html main h3, html .ten-footer h2, html .ten-footer h3 { text-wrap: balance; }
+html main p, html .ten-footer p { text-wrap: pretty; }
+/* Footer: the map fades out above the row of offices, so "Mumbai, India" is not read through its dots */
+@media (min-width: 768px) {
+    html .ten-footer .tf-map {
+        -webkit-mask-image: radial-gradient(circle at 45% 42%, #000 30%, transparent 68%), linear-gradient(180deg, #000 38%, transparent 58%);
+        -webkit-mask-composite: source-in;
+                mask-image: radial-gradient(circle at 45% 42%, #000 30%, transparent 68%), linear-gradient(180deg, #000 38%, transparent 58%);
+                mask-composite: intersect;
+    }
+}

@@ -306,26 +306,25 @@
     <!-- prettier-ignore -->
     <!-- Navbar -->
     <header>
-        <nav class="navbar navbar-expand-lg style-1">
-            <div class="d-flex align-items-center">
-                <a class="navbar-brand fw-bold fs-3" href="index.html">
-                    <img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative">
-                </a>
-            </div>
-
-            <ul class="ten-nav">
-                <li><a href="brief.html">Brief</a></li>
-                <li><a href="thinking.html">Thinking</a></li>
-                <li><a href="deep_dive.html">Deep Dive</a></li>
-                <li><a href="playbook.html" aria-current="page">Playbook</a></li>
-                <li><a href="descisions.html">Decisions</a></li>
-                <li><a href="room.html">Room</a></li>
-            </ul>
-
-            <div class="d-flex align-items-center gap-4">
-                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="ten-search-label" aria-hidden="true">Search</span><kbd class="ten-search-key" aria-hidden="true">/</kbd></button>
-                <div class="group-btn-right d-flex align-items-center">
-                    <div class="ten-lang" id="tenLang">
+        <nav class="navbar navbar-expand-lg style-1 ten-bar" aria-label="Main">
+            <a class="navbar-brand ten-mast" href="index.html"><img class="ten-logo ten-logo--light" src="assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+            <div class="ten-util">
+                <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
+                    </a>
+                <div class="ten-cats" id="tenCats">
+                    <button type="button" class="ten-cats-btn" aria-expanded="false" aria-controls="tenCatsMenu">Categories<svg class="ten-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <ul class="ten-cats-menu" id="tenCatsMenu" hidden>
+                        <li><a href="brief.html">Brief</a></li>
+                        <li><a href="thinking.html">Thinking</a></li>
+                        <li><a href="deep_dive.html">Deep Dive</a></li>
+                        <li><a href="playbook.html" aria-current="page">Playbook</a></li>
+                        <li><a href="descisions.html">Decisions</a></li>
+                        <li><a href="room.html">Room</a></li>
+                    </ul>
+                </div>
+                <a class="ten-leaders" href="index.html#leaders">Featured leaders</a>
+                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+                <div class="ten-lang" id="tenLang">
                         <button type="button" class="ten-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.500s-1.400 6.800-4.200 9.500c-2.800-2.700-4.200-5.900-4.200-9.500S9.200 5.200 12 2.500z" /></svg>
                             <span class="ten-lang-code">EN</span>
@@ -337,10 +336,7 @@
                             <li><button type="button" role="option" data-lang="hi" data-code="HI">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; <small>HI</small></button></li>
                         </ul>
                     </div>
-                    <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
-                    <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
-                    </a>
-                </div>
+                <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
             </div>
         </nav>
         <div id="google_translate_element" style="display:none"></div>
@@ -604,7 +600,7 @@
                 <li><a href="descisions.html">Decisions</a></li>
                 <li><a href="room.html">Room</a></li>
             </ul>
-            <ul class="ten-side-sub"><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+            <ul class="ten-side-sub"><li><a href="index.html#leaders">Featured leaders</a></li><li><a href="discover.html">Discover</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
         </nav>
         <p class="ten-side-foot">&copy; 2026 The Executive Narrative</p>
     </div>
@@ -1102,7 +1098,7 @@
         <section class="ten-tgrid" aria-label="Stories">
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Building-Organizations-That-Win-Through-Strategic-Simplicity.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_135__h_220_w_320.jpg" alt="" decoding="async"></a>
+                    <a href="playbook/Building-Organizations-That-Win-Through-Strategic-Simplicity.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/135-sm.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Building-Organizations-That-Win-Through-Strategic-Simplicity.html" class="ten-arrow" aria-label="Read: Building Organizations That Win Through Strategic Simplicity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1110,7 +1106,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Creating-Leadership-Systems-That-Scale-Beyond-Founders.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_134__h_220_w_320.jpg" alt="" decoding="async"></a>
+                    <a href="playbook/Creating-Leadership-Systems-That-Scale-Beyond-Founders.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/134-sm.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Creating-Leadership-Systems-That-Scale-Beyond-Founders.html" class="ten-arrow" aria-label="Read: Creating Leadership Systems That Scale Beyond Founders"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1118,7 +1114,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Building-Organizations-That-Compound-Competitive-Advantage.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_133__h_220_w_320.jpg" alt="" decoding="async"></a>
+                    <a href="playbook/Building-Organizations-That-Compound-Competitive-Advantage.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/133-sm.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Building-Organizations-That-Compound-Competitive-Advantage.html" class="ten-arrow" aria-label="Read: Building Organizations That Compound Competitive Advantage"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1126,7 +1122,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Designing-Organizations-Around-Customer-Problems-Instead-of-Customer-Requests.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_132__h_220_w_320.jpg" alt="" decoding="async"></a>
+                    <a href="playbook/Designing-Organizations-Around-Customer-Problems-Instead-of-Customer-Requests.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/132-sm.jpg" alt="" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Designing-Organizations-Around-Customer-Problems-Instead-of-Customer-Requests.html" class="ten-arrow" aria-label="Read: Designing Organizations Around Customer Problems Instead of Customer Requests"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1134,7 +1130,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Building-Ecosystems-Instead-of-Expanding-Product-Lines.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_131__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Building-Ecosystems-Instead-of-Expanding-Product-Lines.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/131-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Building-Ecosystems-Instead-of-Expanding-Product-Lines.html" class="ten-arrow" aria-label="Read: Building Ecosystems Instead of Expanding Product Lines"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1142,7 +1138,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_130__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/130-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html" class="ten-arrow" aria-label="Read: Building Long-Term Competitive Advantage Through Capital Allocation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1150,7 +1146,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_129__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/129.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html" class="ten-arrow" aria-label="Read: Scaling Through Standardization Without Killing Innovation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1158,7 +1154,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_128__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/128.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html" class="ten-arrow" aria-label="Read: Building Resilient Organizations That Thrive Through Change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1166,7 +1162,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Designing-Culture-as-an-Operating-System.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_126__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Designing-Culture-as-an-Operating-System.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/126-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Designing-Culture-as-an-Operating-System.html" class="ten-arrow" aria-label="Read: Designing Culture as an Operating System"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1174,7 +1170,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Building-Organizations-That-Execute-Strategy-Consistently.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_125__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Building-Organizations-That-Execute-Strategy-Consistently.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/125-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <div class="ten-notch"><a href="playbook/Building-Organizations-That-Execute-Strategy-Consistently.html" class="ten-arrow" aria-label="Read: Building Organizations That Execute Strategy Consistently"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1182,7 +1178,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Why-Great-Product-Companies-Don-t-Build-Features.-They-Build-Strategic-Roadmaps.-707ca218.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_124__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Why-Great-Product-Companies-Don-t-Build-Features.-They-Build-Strategic-Roadmaps.-707ca218.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/124-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="playbook/Why-Great-Product-Companies-Don-t-Build-Features.-They-Build-Strategic-Roadmaps.-707ca218.html" class="ten-arrow" aria-label="Read: Why Great Product Companies Don&#039;t Build Features. They Build Strategic Roadmaps."><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1190,7 +1186,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/The-Playbook-for-Building-Organizational-Learning-as-a-Competitive-Advantage.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_123__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/The-Playbook-for-Building-Organizational-Learning-as-a-Competitive-Advantage.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/123-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="playbook/The-Playbook-for-Building-Organizational-Learning-as-a-Competitive-Advantage.html" class="ten-arrow" aria-label="Read: The Playbook for Building Organizational Learning as a Competitive Advantage"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1198,7 +1194,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/The-Executive-Playbook-for-Building-Engineering-Organizations-That-Keep-Innovating.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_122__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/The-Executive-Playbook-for-Building-Engineering-Organizations-That-Keep-Innovating.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/122-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="playbook/The-Executive-Playbook-for-Building-Engineering-Organizations-That-Keep-Innovating.html" class="ten-arrow" aria-label="Read: The Executive Playbook for Building Engineering Organizations That Keep Innovating"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1206,7 +1202,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/The-Playbook-Behind-Organizations-That-Outexecute-Their-Competition.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_121__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/The-Playbook-Behind-Organizations-That-Outexecute-Their-Competition.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/121-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="playbook/The-Playbook-Behind-Organizations-That-Outexecute-Their-Competition.html" class="ten-arrow" aria-label="Read: The Playbook Behind Organizations That Outexecute Their Competition"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1214,7 +1210,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/Why-High-Performing-Organizations-Design-Better-Decisions--Not-Bigger-Hierarchies.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_120__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/Why-High-Performing-Organizations-Design-Better-Decisions--Not-Bigger-Hierarchies.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/120-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="playbook/Why-High-Performing-Organizations-Design-Better-Decisions--Not-Bigger-Hierarchies.html" class="ten-arrow" aria-label="Read: Why High-Performing Organizations Design Better Decisions, Not Bigger Hierarchies"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1222,7 +1218,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/The-Executive-Playbook-for-Building-Platform-Businesses-That-Compound-Over-Time.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_119__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/The-Executive-Playbook-for-Building-Platform-Businesses-That-Compound-Over-Time.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/119-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="playbook/The-Executive-Playbook-for-Building-Platform-Businesses-That-Compound-Over-Time.html" class="ten-arrow" aria-label="Read: The Executive Playbook for Building Platform Businesses That Compound Over Time"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1230,7 +1226,7 @@
             </article>
             <article class="ten-card ten-tcard">
                 <div class="ten-tcard-media">
-                    <a href="playbook/The-Executive-Playbook-for-Turning-Customer-Trust-into-a-Sustainable-Competitive-Advantage.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_118__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="playbook/The-Executive-Playbook-for-Turning-Customer-Trust-into-a-Sustainable-Competitive-Advantage.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/118-sm.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">6 min read</span>
                     <div class="ten-notch"><a href="playbook/The-Executive-Playbook-for-Turning-Customer-Trust-into-a-Sustainable-Competitive-Advantage.html" class="ten-arrow" aria-label="Read: The Executive Playbook for Turning Customer Trust into a Sustainable Competitive Advantage"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1255,22 +1251,6 @@
             toastTimer = setTimeout(function () {
                 toastEl.classList.remove('show');
             }, 2600);
-        }
-
-        // Hero Play Button Toggle
-        var playBtn = document.getElementById('catHeroPlayBtn');
-        var isPlaying = false;
-        if (playBtn) {
-            playBtn.addEventListener('click', function () {
-                isPlaying = !isPlaying;
-                if (isPlaying) {
-                    playBtn.innerHTML = '<svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:#0e0e0f;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
-                    toast('Now playing Today\'s Brief edition');
-                } else {
-                    playBtn.innerHTML = '<svg viewBox="0 0 24 24" style="width:26px;height:26px;fill:#0e0e0f;margin-left:3px;"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
-                    toast('Narration paused');
-                }
-            });
         }
 
         // Kebab menu dropdowns
@@ -1564,6 +1544,7 @@
     <script src="assets/js/gsap-custom.js"></script>
     <script src="assets/js/vendors/image-hover-effects.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/ten-player.js"></script>
 </body>
 
 

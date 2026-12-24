@@ -3,7 +3,8 @@
    - Reading down slides it out of the way; any scroll up brings it straight back.
    - Search, the categories list and the side menu work as soon as the page shows (the template only wired
      them up after every image and script had loaded). "/" opens search; Escape closes the categories list,
-     search or the menu. */
+     search or the menu.
+   - Phones and tablets: language and theme live in the menu (see placeTools). */
 (function () {
     'use strict';
     var bar = document.querySelector('.navbar.style-1');
@@ -113,6 +114,29 @@
         if (closeSide) closeSide.addEventListener('click', closeMenu);
     }
 
+    /* ---- language and theme: in the bar on laptops; on phones and tablets the bar keeps only the logo, search
+       and the menu, and these two move into the menu's Settings group. The same elements move (their scripts
+       stay attached); CSS orders them inside the bar. ---- */
+    var util = bar.querySelector('.ten-util');
+    var lang = document.getElementById('tenLang');
+    var theme = bar.querySelector('.dark-light-switcher');
+    var langSlot = side && side.querySelector('[data-slot="lang"]');
+    var themeSlot = side && side.querySelector('[data-slot="theme"]');
+    var wide = window.matchMedia('(min-width: 992px)');
+
+    function placeTools() {
+        if (!util || !langSlot || !themeSlot) return;
+        var inBar = wide.matches;
+        [[lang, langSlot], [theme, themeSlot]].forEach(function (pair) {
+            var el = pair[0], home = inBar ? util : pair[1];
+            if (el && el.parentNode !== home) home.appendChild(el);
+        });
+        document.documentElement.classList.add('ten-tools-placed');
+    }
+    placeTools();
+    if (wide.addEventListener) wide.addEventListener('change', placeTools);
+    else if (wide.addListener) wide.addListener(placeTools);
+
     /* ---- categories: a disclosure list of the six sections ---- */
     var cats = bar.querySelector('.ten-cats');
     var catsBtn = cats && cats.querySelector('.ten-cats-btn');
@@ -140,6 +164,12 @@
     }
 
     /* ---- keyboard ---- */
+    // The language list closes itself on Escape (its own script runs first); note whether it was open, so that
+    // the same key press does not also close the menu it sits in
+    var langWasOpen = false;
+    document.addEventListener('keydown', function () {
+        langWasOpen = !!(lang && lang.querySelector('[aria-expanded="true"]'));
+    }, true);
     document.addEventListener('keydown', function (e) {
         if (e.key === '/' && !searchOpen() && !menuOpen() && !e.ctrlKey && !e.metaKey && !e.altKey) {
             var t = e.target;
@@ -153,6 +183,8 @@
             } else if (searchOpen()) {
                 closeSearch();
                 if (searchBtn) searchBtn.focus();
+            } else if (langWasOpen) {
+                // handled by the language script
             } else if (menuOpen()) {
                 closeMenu();
                 if (toggler) toggler.focus();

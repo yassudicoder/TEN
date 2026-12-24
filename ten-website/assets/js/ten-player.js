@@ -54,17 +54,26 @@
     var fill = bar.querySelector('.ten-player-fill');
     var live = bar.querySelector('.ten-sr');
 
-    // On phones the bar sits just above the floating tab bar
+    // On phones the bar docks onto the top of the tab bar: the same width, its foot on the tab bar's top edge, so the
+    // two read as one panel (the tab bar squares its top corners while it is there). Wider screens: it floats.
+    var tabs = document.querySelector('.mobile-nav-container');
     function place() {
-        var tabs = document.querySelector('.mobile-nav-container');
-        var lift = 0;
-        if (tabs && getComputedStyle(tabs).display !== 'none') {   // fixed, so offsetParent cannot tell
+        var docked = false, lift = 0, width = 0;
+        if (tabs) {
+            var cs = getComputedStyle(tabs);   // fixed, so offsetParent cannot tell whether it shows
             var r = tabs.getBoundingClientRect();
-            if (r.height) lift = Math.max(0, window.innerHeight - r.top) + 8;
+            if (cs.display !== 'none' && r.height) {
+                docked = true;
+                lift = (parseFloat(cs.bottom) || 0) + r.height - 1;   // 1px over the tab bar's top border: no seam
+                width = r.width;
+            }
         }
-        bar.style.setProperty('--ten-player-lift', lift ? lift + 'px' : '');
+        bar.classList.toggle('is-docked', docked);
+        bar.style.setProperty('--ten-player-lift', docked ? lift + 'px' : '');
+        bar.style.setProperty('--ten-player-w', docked ? width + 'px' : '');
     }
-    window.addEventListener('resize', function () { if (!bar.hidden) place(); });
+    function dock(on) { if (tabs) tabs.classList.toggle('has-player', on && bar.classList.contains('is-docked')); }
+    window.addEventListener('resize', function () { if (!bar.hidden) { place(); dock(true); } });
 
     // The bar's tint: the photo's average colour, deepened so white type always reads on it
     var tintCanvas = document.createElement('canvas');
@@ -100,13 +109,14 @@
         place();
         bar.hidden = false;
         document.documentElement.classList.add('ten-has-player');
+        dock(true);
         window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { bar.classList.add('is-on'); }); });
     }
 
     function hide() {
         bar.classList.remove('is-on');
         document.documentElement.classList.remove('ten-has-player');
-        hideTimer = setTimeout(function () { bar.hidden = true; }, 320);
+        hideTimer = setTimeout(function () { bar.hidden = true; dock(false); }, 320);
     }
 
     function progress(p) {

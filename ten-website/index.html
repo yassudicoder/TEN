@@ -767,14 +767,22 @@
             .ten-save:hover { border-color: var(--ten-muted); color: var(--ten-ink); }
             .ten-save[aria-pressed="true"] { border-color: var(--ten-gold); background: var(--ten-gold); color: var(--ten-on-gold); }
             .ten-save[aria-pressed="true"] path { fill: currentColor; }
-            /* Bookmark sitting on a card's photo (every story card): clear glass with a white mark, gold once saved */
+            /* Bookmark sitting on a card's photo (every story card): frosted glass like the card's arrow (a light sheen, a white
+               hairline, the photo blurred through it; black glass in dark mode), gold once saved */
             .ten-save--img {
                 position: absolute; top: 12px; right: 12px; z-index: 3; width: 34px; height: 34px; margin: 0; border-radius: 50%;
-                border-color: rgba(255, 255, 255, 0.28); background: var(--ten-tint); color: #fff;
-                -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+                border-color: rgba(255, 255, 255, 0.6); background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.46) 100%);
+                color: var(--ten-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 16, 38, 0.18);
+                -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
             }
-            .ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.5); background: var(--ten-tint-hover); color: #fff; }
-            .ten-save--img[aria-pressed="true"] { border-color: transparent; }
+            .ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.92); color: var(--ten-ink); }
+            [data-bs-theme=dark] .ten-save--img {
+                border-color: rgba(255, 255, 255, 0.16); background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%), rgba(17, 17, 17, 0.62);
+                color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35);
+            }
+            [data-bs-theme=dark] .ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(17, 17, 17, 0.8); color: #fff; }
+            .ten-save--img[aria-pressed="true"],
+            [data-bs-theme=dark] .ten-save--img[aria-pressed="true"] { border-color: transparent; background: var(--ten-gold); color: var(--ten-on-gold); }
             .ten-save--img:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
             .ten-hero a:focus-visible, .ten-sec a:focus-visible, .ten-sec button:focus-visible, .ten-hero button:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 
@@ -840,7 +848,20 @@
             }
 
             /* ---------- 2. Brief: one panel of short items (photo on the left, headline beside it, centred) ---------- */
-            .ten-brief-panel { --ten-bgap: 28px; padding: 16px; border: 1px solid var(--ten-line); border-radius: 24px; background: var(--ten-card); }
+            /* The panel is the hero card's frosted glass: under it, the first three stories' photos, blurred to a wash
+               of their colours (--ten-glow, set on the panel), so the glass has something to frost */
+            .ten-brief-panel {
+                --ten-bgap: 28px; position: relative; isolation: isolate; overflow: hidden; padding: 16px;
+                border: 1px solid var(--ten-line); border-radius: 24px; background: var(--ten-glass);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 48px -32px rgba(0, 16, 38, 0.35);
+            }
+            .ten-brief-panel::before {
+                content: ""; position: absolute; inset: -48px; z-index: -1; pointer-events: none;
+                background-image: var(--ten-glow); background-size: 34% 100%; background-position: 0 0, 50% 0, 100% 0; background-repeat: no-repeat;
+                filter: blur(44px) saturate(160%) brightness(1.25); opacity: 0.32;
+            }
+            [data-bs-theme=dark] .ten-brief-panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 48px -32px rgba(0, 0, 0, 0.8); }
+            [data-bs-theme=dark] .ten-brief-panel::before { filter: blur(44px) saturate(150%); opacity: 0.26; }
             .ten-brief { display: flex; align-items: stretch; gap: 14px; }
             .ten-brief-img { position: relative; flex: none; display: block; width: 116px; aspect-ratio: 6 / 5; overflow: hidden; border-radius: var(--ten-r-img); background: var(--ten-soft); }
             .ten-brief-body { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
@@ -931,6 +952,17 @@
             }
             a.ten-pill--img { transition: background-color 0.2s, border-color 0.2s; }
             a.ten-pill--img:hover { border-color: rgba(255, 255, 255, 0.5); background: var(--ten-tint-hover); color: #fff; }
+            /* The arrow in the notch: frosted glass (the hero panel's blur and hairline, a light sheen from the top left and a
+               highlight along its top edge) instead of a solid white disc. Same place, size and gold hover as before. */
+            .ten-tcard .ten-arrow {
+                border: 1px solid var(--ten-line); background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.5) 100%);
+                -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 16, 38, 0.06), 0 8px 20px rgba(0, 16, 38, 0.1);
+            }
+            [data-bs-theme=dark] .ten-tcard .ten-arrow { border-color: rgba(255, 255, 255, 0.12); background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%), rgba(17, 17, 17, 0.72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.35); }
+            .ten-tcard:hover .ten-arrow,
+            .ten-tcard.is-speaking .ten-arrow,
+            .ten-tcard .ten-arrow:focus-visible { border-color: transparent; background: var(--ten-gold); color: var(--ten-on-gold); }
             /* A card headline: 16px on phones, 17px on wider screens, the same as the Brief's headlines */
             .ten-tcard-title { margin-top: 14px; font-size: 1rem; line-height: 1.32; -webkit-line-clamp: 3; }
             @media (min-width: 992px) { .ten-tcard-title { font-size: 1.0625rem; } }
@@ -939,23 +971,31 @@
             /* The banner: black and white squares with the full TEN logo in each (assets/imgs/brand/ten-chess.png, made
                by make_chess.py; one tile is two squares across, and the squares grow with the screen so the logo stays
                readable). It runs edge to edge and behind the whole row of portraits. */
-            .ten-ceo-band { --ten-sq: 80px; position: relative; isolation: isolate; padding: 40px 0; }
+            /* Seen through frosted glass: the board is blurred (--ten-blur grows with the squares; the board is drawn
+               larger than the band so the blur has no soft edge), then a thin frost and a hairline at the top and foot */
+            .ten-ceo-band { --ten-sq: 80px; --ten-blur: calc(var(--ten-sq) * 0.16); position: relative; isolation: isolate; overflow: hidden; padding: 40px 0; }
             .ten-ceo-band::before {
-                content: ""; position: absolute; inset: 0; z-index: -1;
+                content: ""; position: absolute; inset: calc(var(--ten-blur) * -3); z-index: -2;
                 background: #0A0A0A url("assets/imgs/brand/ten-chess.png") 50% 50% / calc(var(--ten-sq) * 2) repeat;
+                filter: blur(var(--ten-blur));
             }
-            [data-bs-theme=dark] .ten-ceo-band::before { filter: brightness(0.86); }
+            .ten-ceo-band::after {
+                content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0.1);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+            }
+            [data-bs-theme=dark] .ten-ceo-band::before { filter: blur(var(--ten-blur)) brightness(0.86); }
+            [data-bs-theme=dark] .ten-ceo-band::after { background: rgba(0, 0, 0, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.06); }
             /* The label, then the portraits; the gap between them is the carousel's own gap */
             .ten-ceo-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
             /* Swiper centres itself with auto margins, which in a grid would size it to its slides: fill the column instead */
             .ten-ceo-layout > .swiper { width: 100%; min-width: 0; margin: 0; }
             /* TEN | GLOBAL CEO, set like the logo (the TEN mark with its gold E bar, a gold rule, the words stacked in
-               smaller tracked capitals), runs up a dark label as tall as the portraits, from their bottom edge */
-            .ten-ceo-mark {
-                --h: 22px; --pad: 12px; position: relative; width: calc(var(--h) * 1.16 + var(--pad) * 2); margin: 0; line-height: 0;
-                border-radius: var(--ten-r-card); background: #0B0B0B;
-                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.35), 0 18px 36px -18px rgba(0, 0, 0, 0.7);
-            }
+               smaller tracked capitals), runs up beside the portraits from their bottom edge. Its TEN is the footer
+               logo's size (that logo is 250px wide, so its TEN stands 41px); on phones the portraits are shorter than
+               the lockup, so there it scales down to stay within their height */
+            .ten-ceo-mark { --h: min(41px, 11.6vw - 13px); --pad: 12px; position: relative; width: calc(var(--h) * 1.16 + var(--pad) * 2); margin: 0; line-height: 0; }
+            /* No label behind it: a soft shadow keeps the white lockup clear where the blurred board is light */
+            .ten-ceo-mark .ten-lockup { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45)); }
             .ten-lockup {
                 position: absolute; left: var(--pad); bottom: 14px; display: inline-flex; align-items: center; gap: calc(var(--h) * 0.3);
                 width: max-content; white-space: nowrap; transform-origin: 0 100%; transform: rotate(-90deg) translateY(100%);
@@ -965,17 +1005,20 @@
             .ten-lockup-rule { flex: none; width: 2px; height: calc(var(--h) * 1.16); background: #ECA410; }
             .ten-lockup-words { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--h) * 0.18); font-family: var(--ten-serif); font-weight: 600; font-size: calc(var(--h) * 0.42); line-height: 0.74; letter-spacing: 0.24em; text-transform: uppercase; color: #fff; }
             .ten-lockup-words > span { display: block; margin-right: -0.24em; }
-            @media (min-width: 576px) { .ten-ceo-layout { column-gap: 16px; } }
+            @media (min-width: 576px) {
+                .ten-ceo-layout { column-gap: 16px; }
+                .ten-ceo-mark { --h: 35px; }
+            }
             @media (min-width: 768px) {
                 .ten-ceo-band { --ten-sq: 96px; padding: 56px 0; }
-                .ten-ceo-mark { --h: 26px; --pad: 16px; }
+                .ten-ceo-mark { --h: 41px; --pad: 16px; }
                 .ten-lockup { bottom: 18px; }
             }
             @media (min-width: 992px) { .ten-ceo-layout { column-gap: 20px; } }
             @media (min-width: 1200px) {
                 .ten-ceo-band { --ten-sq: 112px; padding: 64px 0; }
                 .ten-ceo-layout { column-gap: 24px; }
-                .ten-ceo-mark { --h: 30px; --pad: 18px; }
+                .ten-ceo-mark { --pad: 18px; }
             }
 
             /* CEO card: the portrait, darkening at its foot, with the name, a short gold rule and the role on it */
@@ -1145,7 +1188,7 @@
                         <a class="ten-viewall" href="brief.html" aria-label="View all Brief"><span class="ten-viewall-txt">View all</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                 </div>
-                <div class="ten-brief-panel">
+                <div class="ten-brief-panel" style="--ten-glow: url('assets/imgs/uploads/PROD_IMG_171__h_206_w_310.jpg'), url('assets/imgs/uploads/PROD_IMG_174__h_206_w_310.jpg'), url('assets/imgs/uploads/PROD_IMG_173__h_206_w_310.jpg')">
                     <div class="swiper ten-swiper ten-swiper-brief">
                         <div class="swiper-wrapper">
                         <div class="swiper-slide">
@@ -1236,7 +1279,7 @@
                             <div class="swiper-wrapper">
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/john-ternus.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/john-ternus-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">John Ternus</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1246,7 +1289,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/jensen-huang.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/jensen-huang-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Jensen Huang</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1257,7 +1300,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/sundar-pichai.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/sundar-pichai-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Sundar Pichai</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1268,7 +1311,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/satya-nadella.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/satya-nadella-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Satya Nadella</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1279,7 +1322,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/andy-jassy.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/andy-jassy-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Andy Jassy</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1290,7 +1333,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/cc-wei.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/cc-wei-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">C. C. Wei</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1300,7 +1343,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/amin-nasser.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/amin-nasser-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Amin H. Nasser</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1310,7 +1353,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/elon-musk.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/elon-musk-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Elon Musk</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1320,7 +1363,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/mark-zuckerberg.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/mark-zuckerberg-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Mark Zuckerberg</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1330,7 +1373,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/hock-tan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/hock-tan-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Hock Tan</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1388,7 +1431,7 @@
             </div>
         </section>
 
-        <section class="ten-sec ten-sec--last" id="tenThinking" aria-labelledby="tenThinkingTitle">
+        <section class="ten-sec" id="tenThinking" aria-labelledby="tenThinkingTitle">
             <div class="container">
                 <div class="ten-head ten-head--mark">
                     <div class="ten-head-text">
@@ -1465,6 +1508,408 @@
                                     <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html" class="ten-arrow" aria-label="Read: The Best Companies Change Before They Have To"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="thinking/The-Best-Companies-Change-Before-They-Have-To.html">The Best Companies Change Before They Have To</a></h3>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ten-sec" id="tenDecisions" aria-labelledby="tenDecisionsTitle">
+            <div class="container">
+                <div class="ten-head ten-head--mark">
+                    <div class="ten-head-text">
+                        <h2 class="ten-mark" id="tenDecisionsTitle"><span class="ten-mark-word">Decisions</span><span class="ten-sr">: </span><span class="ten-mark-rule" aria-hidden="true"></span><span class="ten-mark-words"><span>Choices</span><span>leaders</span><span>face</span></span></h2>
+                    </div>
+                    <div class="ten-head-actions">
+                        <button type="button" class="ten-listen" data-swiper="descisions" aria-pressed="false"><span class="ten-listen-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4c0 .8.9 1.3 1.6.9l9.6-6.2c.6-.4.6-1.3 0-1.7l-9.6-6.2c-.7-.5-1.6 0-1.6.8Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg></span><span class="ten-listen-txt">Listen</span><span class="ten-sr"> to Decisions</span></button>
+                        <a class="ten-viewall" href="descisions.html" aria-label="View all Decisions"><span class="ten-viewall-txt">View all</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                </div>
+                <div class="swiper ten-swiper ten-swiper-stories ten-swiper-descisions">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Applied Materials Commits $5B to India Semiconductor Expansion. The chip-equipment maker will spend the money over a decade on research, supply chains and skills, including a 140-acre research park.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/Applied-Materials-Commits--5B-to-India-Semiconductor-Expansion.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/external/ten_anetazo/assets/imgs/uploads/PROD_IMG_193__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/Applied-Materials-Commits--5B-to-India-Semiconductor-Expansion.html" data-title="Applied Materials Commits $5B to India Semiconductor Expansion" data-kind="Decisions" aria-pressed="false" aria-label="Save: Applied Materials Commits $5B to India Semiconductor Expansion"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/Applied-Materials-Commits--5B-to-India-Semiconductor-Expansion.html" class="ten-arrow" aria-label="Read: Applied Materials Commits $5B to India Semiconductor Expansion"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/Applied-Materials-Commits--5B-to-India-Semiconductor-Expansion.html">Applied Materials Commits $5B to India Semiconductor Expansion</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Open AI Models Are Changing the Rules of Competition. Open AI models give every company the same intelligence, shifting competition from owning AI to applying it with judgment.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/Open-AI-Models-Are-Changing-the-Rules-of-Competition-Every-technology-revolution-d9bbcf7e.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/114.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/Open-AI-Models-Are-Changing-the-Rules-of-Competition-Every-technology-revolution-d9bbcf7e.html" data-title="Open AI Models Are Changing the Rules of Competition" data-kind="Decisions" aria-pressed="false" aria-label="Save: Open AI Models Are Changing the Rules of Competition"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/Open-AI-Models-Are-Changing-the-Rules-of-Competition-Every-technology-revolution-d9bbcf7e.html" class="ten-arrow" aria-label="Read: Open AI Models Are Changing the Rules of Competition"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/Open-AI-Models-Are-Changing-the-Rules-of-Competition-Every-technology-revolution-d9bbcf7e.html">Open AI Models Are Changing the Rules of Competition</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="One Bad Executive Hire Can Cost Millions. A bad executive hire shapes years of decisions. Boards that let urgency override judgment pay far more than a salary.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/One-Bad-Executive-Hire-Can-Cost-Millions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/113.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/One-Bad-Executive-Hire-Can-Cost-Millions.html" data-title="One Bad Executive Hire Can Cost Millions" data-kind="Decisions" aria-pressed="false" aria-label="Save: One Bad Executive Hire Can Cost Millions"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/One-Bad-Executive-Hire-Can-Cost-Millions.html" class="ten-arrow" aria-label="Read: One Bad Executive Hire Can Cost Millions"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/One-Bad-Executive-Hire-Can-Cost-Millions.html">One Bad Executive Hire Can Cost Millions</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Should You Conquer One Market Before Entering Ten? Entering many markets is easily mistaken for leading them. Lasting global businesses usually dominate at home first and expand only once they have something worth repeating.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/Should-You-Conquer-One-Market-Before-Entering-Ten.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/112.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/Should-You-Conquer-One-Market-Before-Entering-Ten.html" data-title="Should You Conquer One Market Before Entering Ten?" data-kind="Decisions" aria-pressed="false" aria-label="Save: Should You Conquer One Market Before Entering Ten?"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/Should-You-Conquer-One-Market-Before-Entering-Ten.html" class="ten-arrow" aria-label="Read: Should You Conquer One Market Before Entering Ten?"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/Should-You-Conquer-One-Market-Before-Entering-Ten.html">Should You Conquer One Market Before Entering Ten?</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="The More You Control Your Company, the Slower It Becomes. As companies grow, decisions drift upward and the organization slows. Leaders who keep their companies fast build systems that produce good decisions without them.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/The-More-You-Control-Your-Company--the-Slower-It-Becomes.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/111.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/The-More-You-Control-Your-Company--the-Slower-It-Becomes.html" data-title="The More You Control Your Company, the Slower It Becomes" data-kind="Decisions" aria-pressed="false" aria-label="Save: The More You Control Your Company, the Slower It Becomes"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/The-More-You-Control-Your-Company--the-Slower-It-Becomes.html" class="ten-arrow" aria-label="Read: The More You Control Your Company, the Slower It Becomes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/The-More-You-Control-Your-Company--the-Slower-It-Becomes.html">The More You Control Your Company, the Slower It Becomes</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Why Efficient Companies Often Stop Innovating. Companies that master efficiency often become its prisoners. Success brings structure and predictability, and many organizations stop exploring.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/Why-Efficient-Companies-Often-Stop-Innovating.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/110.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/Why-Efficient-Companies-Often-Stop-Innovating.html" data-title="Why Efficient Companies Often Stop Innovating" data-kind="Decisions" aria-pressed="false" aria-label="Save: Why Efficient Companies Often Stop Innovating"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/Why-Efficient-Companies-Often-Stop-Innovating.html" class="ten-arrow" aria-label="Read: Why Efficient Companies Often Stop Innovating"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/Why-Efficient-Companies-Often-Stop-Innovating.html">Why Efficient Companies Often Stop Innovating</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Growth Can Bankrupt Great Companies. Fast growth consumes cash and stretches the operation long before it pays back. Sometimes the soundest decision a board can make is to slow down on purpose.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/Growth-Can-Bankrupt-Great-Companies.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/109.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/Growth-Can-Bankrupt-Great-Companies.html" data-title="Growth Can Bankrupt Great Companies" data-kind="Decisions" aria-pressed="false" aria-label="Save: Growth Can Bankrupt Great Companies"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/Growth-Can-Bankrupt-Great-Companies.html" class="ten-arrow" aria-label="Read: Growth Can Bankrupt Great Companies"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/Growth-Can-Bankrupt-Great-Companies.html">Growth Can Bankrupt Great Companies</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Buying Companies Isn&#x27;t Always the Fastest Way to Grow. An acquisition can buy speed but rarely the capabilities that made the target valuable. The strongest companies buy to accelerate advantages they already have.">
+                                <div class="ten-tcard-media">
+                                    <a href="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/95.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">6 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html" data-title="Buying Companies Isn&#039;t Always the Fastest Way to Grow" data-kind="Decisions" aria-pressed="false" aria-label="Save: Buying Companies Isn&#039;t Always the Fastest Way to Grow"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html" class="ten-arrow" aria-label="Read: Buying Companies Isn&#039;t Always the Fastest Way to Grow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html">Buying Companies Isn&#039;t Always the Fastest Way to Grow</a></h3>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ten-sec" id="tenDeepDive" aria-labelledby="tenDeepDiveTitle">
+            <div class="container">
+                <div class="ten-head ten-head--mark">
+                    <div class="ten-head-text">
+                        <h2 class="ten-mark" id="tenDeepDiveTitle"><span class="ten-mark-word">Deep Dive</span><span class="ten-sr">: </span><span class="ten-mark-rule" aria-hidden="true"></span><span class="ten-mark-words"><span>Companies</span><span>markets</span><span>ideas</span></span></h2>
+                    </div>
+                    <div class="ten-head-actions">
+                        <button type="button" class="ten-listen" data-swiper="deepdive" aria-pressed="false"><span class="ten-listen-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4c0 .8.9 1.3 1.6.9l9.6-6.2c.6-.4.6-1.3 0-1.7l-9.6-6.2c-.7-.5-1.6 0-1.6.8Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg></span><span class="ten-listen-txt">Listen</span><span class="ten-sr"> to Deep Dive</span></button>
+                        <a class="ten-viewall" href="deep_dive.html" aria-label="View all Deep Dive"><span class="ten-viewall-txt">View all</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                </div>
+                <div class="swiper ten-swiper ten-swiper-stories ten-swiper-deepdive">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Zoho: The Bootstrapped SaaS Engine Powering Millions. Zoho has built a business-software group with more than a million paying customers without outside capital, by making its own products and infrastructure and paying for growth from its profits.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/65.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html" data-title="Zoho: The Bootstrapped SaaS Engine Powering Millions" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Zoho: The Bootstrapped SaaS Engine Powering Millions"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html" class="ten-arrow" aria-label="Read: Zoho: The Bootstrapped SaaS Engine Powering Millions"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html">Zoho: The Bootstrapped SaaS Engine Powering Millions</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Kitopi: Reengineering the Cloud Kitchen OS. Kitopi began by cooking for other restaurant brands on its own kitchen software. It now owns and franchises brands, a shift that brought the Dubai company to a profitability milestone in early 2026.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/64.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html" data-title="Kitopi: Reengineering the Cloud Kitchen OS" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Kitopi: Reengineering the Cloud Kitchen OS"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html" class="ten-arrow" aria-label="Read: Kitopi: Reengineering the Cloud Kitchen OS"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html">Kitopi: Reengineering the Cloud Kitchen OS</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Ather Energy: Why Ather Chose Quality Over Speed. Ather Energy spent years designing its own scooter hardware and software while several rivals faded. In the quarter to September 2026 the approach delivered its first net profit.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/62.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html" data-title="Ather Energy: Why Ather Chose Quality Over Speed" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Ather Energy: Why Ather Chose Quality Over Speed"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html" class="ten-arrow" aria-label="Read: Ather Energy: Why Ather Chose Quality Over Speed"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html">Ather Energy: Why Ather Chose Quality Over Speed</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Moniepoint: The Fintech Quietly Transforming African Commerce. Moniepoint built Nigeria’s largest merchant-payments network by putting card terminals and bank accounts into small shops. Its next test is turning that reach into lending and growth beyond Nigeria.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/60.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html" data-title="Moniepoint: The Fintech Quietly Transforming African Commerce" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Moniepoint: The Fintech Quietly Transforming African Commerce"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html" class="ten-arrow" aria-label="Read: Moniepoint: The Fintech Quietly Transforming African Commerce"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html">Moniepoint: The Fintech Quietly Transforming African Commerce</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Nubank: How Nubank Built One of the World’s Largest Digital Banks. Nubank turned a no-fee credit card into one of the world’s largest digital banks by running at a fraction of an incumbent’s cost and lending to people the big banks had passed over.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/59.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" data-title="Nubank: How Nubank Built One of the World’s Largest Digital Banks" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Nubank: How Nubank Built One of the World’s Largest Digital Banks"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" class="ten-arrow" aria-label="Read: Nubank: How Nubank Built One of the World’s Largest Digital Banks"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html">Nubank: How Nubank Built One of the World’s Largest Digital Banks</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="DEWA: How Dubai Built One of the World&#x27;s Most Efficient Utilities. Dubai’s utility loses less power in its wires and less time to outages than almost any other, because it runs the whole system from plant to meter and keeps investing in an automated grid.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/58.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html" data-title="DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html" class="ten-arrow" aria-label="Read: DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html">DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="E Ink: The Company Behind Millions of Screens You&#x27;ve Never Heard Of. E Ink supplies the electronic ink inside e-readers and digital shelf labels. By owning that technology instead of fighting in the crowded panel business, it has built a small, highly profitable franchise.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/56.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html" data-title="E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html" class="ten-arrow" aria-label="Read: E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html">E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility. ADNOC Distribution still earns most of its money from fuel. It is using record profits to turn its stations into hubs for food, services and charging, ahead of a slow shift to electric cars.">
+                                <div class="ten-tcard-media">
+                                    <a href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/55.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" data-title="ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" class="ten-arrow" aria-label="Read: ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html">ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility</a></h3>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ten-sec" id="tenPlaybook" aria-labelledby="tenPlaybookTitle">
+            <div class="container">
+                <div class="ten-head ten-head--mark">
+                    <div class="ten-head-text">
+                        <h2 class="ten-mark" id="tenPlaybookTitle"><span class="ten-mark-word">Playbook</span><span class="ten-sr">: </span><span class="ten-mark-rule" aria-hidden="true"></span><span class="ten-mark-words"><span>Practical</span><span>operating</span><span>approaches</span></span></h2>
+                    </div>
+                    <div class="ten-head-actions">
+                        <button type="button" class="ten-listen" data-swiper="playbook" aria-pressed="false"><span class="ten-listen-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4c0 .8.9 1.3 1.6.9l9.6-6.2c.6-.4.6-1.3 0-1.7l-9.6-6.2c-.7-.5-1.6 0-1.6.8Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg></span><span class="ten-listen-txt">Listen</span><span class="ten-sr"> to Playbook</span></button>
+                        <a class="ten-viewall" href="playbook.html" aria-label="View all Playbook"><span class="ten-viewall-txt">View all</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                </div>
+                <div class="swiper ten-swiper ten-swiper-stories ten-swiper-playbook">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Building Organizations That Win Through Strategic Simplicity. Complexity builds up in every growing company without anyone choosing it. The leaders who keep it in check fix a few hard constraints and make removing things a routine part of management.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Building-Organizations-That-Win-Through-Strategic-Simplicity.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/135.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Building-Organizations-That-Win-Through-Strategic-Simplicity.html" data-title="Building Organizations That Win Through Strategic Simplicity" data-kind="Playbook" aria-pressed="false" aria-label="Save: Building Organizations That Win Through Strategic Simplicity"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Building-Organizations-That-Win-Through-Strategic-Simplicity.html" class="ten-arrow" aria-label="Read: Building Organizations That Win Through Strategic Simplicity"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Building-Organizations-That-Win-Through-Strategic-Simplicity.html">Building Organizations That Win Through Strategic Simplicity</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Creating Leadership Systems That Scale Beyond Founders. Founder-led companies run on one person’s judgment. Making them outlast the founder means writing down how decisions are made, sorting them by what is at stake and giving other leaders real authority early.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Creating-Leadership-Systems-That-Scale-Beyond-Founders.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/134.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Creating-Leadership-Systems-That-Scale-Beyond-Founders.html" data-title="Creating Leadership Systems That Scale Beyond Founders" data-kind="Playbook" aria-pressed="false" aria-label="Save: Creating Leadership Systems That Scale Beyond Founders"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Creating-Leadership-Systems-That-Scale-Beyond-Founders.html" class="ten-arrow" aria-label="Read: Creating Leadership Systems That Scale Beyond Founders"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Creating-Leadership-Systems-That-Scale-Beyond-Founders.html">Creating Leadership Systems That Scale Beyond Founders</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Building Organizations That Compound Competitive Advantage. Most competitive advantages fade as rivals copy them. The ones that last grow stronger with use, because the organization turns each round of experience into a better starting point for the next.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Building-Organizations-That-Compound-Competitive-Advantage.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/133.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Building-Organizations-That-Compound-Competitive-Advantage.html" data-title="Building Organizations That Compound Competitive Advantage" data-kind="Playbook" aria-pressed="false" aria-label="Save: Building Organizations That Compound Competitive Advantage"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Building-Organizations-That-Compound-Competitive-Advantage.html" class="ten-arrow" aria-label="Read: Building Organizations That Compound Competitive Advantage"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Building-Organizations-That-Compound-Competitive-Advantage.html">Building Organizations That Compound Competitive Advantage</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Designing Organizations Around Customer Problems Instead of Customer Requests. A customer request is the customer’s guess at a solution. Companies that organize around the problem behind it build fewer, better products and stop letting the loudest account set the agenda.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Designing-Organizations-Around-Customer-Problems-Instead-of-Customer-Requests.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/132.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Designing-Organizations-Around-Customer-Problems-Instead-of-Customer-Requests.html" data-title="Designing Organizations Around Customer Problems Instead of Customer Requests" data-kind="Playbook" aria-pressed="false" aria-label="Save: Designing Organizations Around Customer Problems Instead of Customer Requests"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Designing-Organizations-Around-Customer-Problems-Instead-of-Customer-Requests.html" class="ten-arrow" aria-label="Read: Designing Organizations Around Customer Problems Instead of Customer Requests"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Designing-Organizations-Around-Customer-Problems-Instead-of-Customer-Requests.html">Designing Organizations Around Customer Problems Instead of Customer Requests</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Building Ecosystems Instead of Expanding Product Lines. Adding products gives customers more things to buy. An ecosystem makes each product more useful because of the others, which is harder to design and far harder for rivals to attack.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Building-Ecosystems-Instead-of-Expanding-Product-Lines.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/131.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Building-Ecosystems-Instead-of-Expanding-Product-Lines.html" data-title="Building Ecosystems Instead of Expanding Product Lines" data-kind="Playbook" aria-pressed="false" aria-label="Save: Building Ecosystems Instead of Expanding Product Lines"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Building-Ecosystems-Instead-of-Expanding-Product-Lines.html" class="ten-arrow" aria-label="Read: Building Ecosystems Instead of Expanding Product Lines"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Building-Ecosystems-Instead-of-Expanding-Product-Lines.html">Building Ecosystems Instead of Expanding Product Lines</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Building Long-Term Competitive Advantage Through Capital Allocation. Chief executives spend most of their time on operations, yet where the cash goes shapes long-term value as much. Treating allocation as a discipline, with rules and reviews, funds lasting advantage.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/130.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html" data-title="Building Long-Term Competitive Advantage Through Capital Allocation" data-kind="Playbook" aria-pressed="false" aria-label="Save: Building Long-Term Competitive Advantage Through Capital Allocation"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html" class="ten-arrow" aria-label="Read: Building Long-Term Competitive Advantage Through Capital Allocation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html">Building Long-Term Competitive Advantage Through Capital Allocation</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Scaling Through Standardization Without Killing Innovation. Standardization need not smother innovation. Applied to handoffs and routine work instead of everything, it gives front-line teams a stable base from which to experiment, as McDonald’s, Toyota, Amazon, IKEA and Zara show.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/129.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html" data-title="Scaling Through Standardization Without Killing Innovation" data-kind="Playbook" aria-pressed="false" aria-label="Save: Scaling Through Standardization Without Killing Innovation"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html" class="ten-arrow" aria-label="Read: Scaling Through Standardization Without Killing Innovation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html">Scaling Through Standardization Without Killing Innovation</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Building Resilient Organizations That Thrive Through Change. Established companies that fail under disruption are usually too rigid to adapt. Five practices drawn from Microsoft, Adobe, Netflix, IBM and Amazon show how to build change into the way a business runs.">
+                                <div class="ten-tcard-media">
+                                    <a href="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/128.jpg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html" data-title="Building Resilient Organizations That Thrive Through Change" data-kind="Playbook" aria-pressed="false" aria-label="Save: Building Resilient Organizations That Thrive Through Change"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html" class="ten-arrow" aria-label="Read: Building Resilient Organizations That Thrive Through Change"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html">Building Resilient Organizations That Thrive Through Change</a></h3>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ten-sec ten-sec--last" id="tenRoom" aria-labelledby="tenRoomTitle">
+            <div class="container">
+                <div class="ten-head ten-head--mark">
+                    <div class="ten-head-text">
+                        <h2 class="ten-mark" id="tenRoomTitle"><span class="ten-mark-word">Room</span><span class="ten-sr">: </span><span class="ten-mark-rule" aria-hidden="true"></span><span class="ten-mark-words"><span>Conversations</span><span>shaping</span><span>what’s next</span></span></h2>
+                    </div>
+                    <div class="ten-head-actions">
+                        <button type="button" class="ten-listen" data-swiper="room" aria-pressed="false"><span class="ten-listen-ico"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4c0 .8.9 1.3 1.6.9l9.6-6.2c.6-.4.6-1.3 0-1.7l-9.6-6.2c-.7-.5-1.6 0-1.6.8Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg></span><span class="ten-listen-txt">Listen</span><span class="ten-sr"> to Room</span></button>
+                        <a class="ten-viewall" href="room.html" aria-label="View all Room"><span class="ten-viewall-txt">View all</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                </div>
+                <div class="swiper ten-swiper ten-swiper-stories ten-swiper-room">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="The Innovation Pipeline Fallacy. Big innovation pipelines are sold as a hedge against disruption. More often they swamp a company’s capacity to choose and shelter managers from accountability.">
+                                <div class="ten-tcard-media">
+                                    <a href="room/innovation-pipeline-fallacy-resource-allocation.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-36712887__h600_w900.jpeg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="room/innovation-pipeline-fallacy-resource-allocation.html" data-title="The Innovation Pipeline Fallacy" data-kind="Room" aria-pressed="false" aria-label="Save: The Innovation Pipeline Fallacy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="room/innovation-pipeline-fallacy-resource-allocation.html" class="ten-arrow" aria-label="Read: The Innovation Pipeline Fallacy"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="room/innovation-pipeline-fallacy-resource-allocation.html">The Innovation Pipeline Fallacy</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="The Information Trap in High-Pressure Decisions. Under pressure, leaders ask for more data in the belief that it will reduce uncertainty. Past a point it does the opposite, delaying decisions and crowding out the judgment a crisis demands.">
+                                <div class="ten-tcard-media">
+                                    <a href="room/the-information-trap-in-high-pressure-decisions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-5831256__h600_w900.jpeg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="room/the-information-trap-in-high-pressure-decisions.html" data-title="The Information Trap in High-Pressure Decisions" data-kind="Room" aria-pressed="false" aria-label="Save: The Information Trap in High-Pressure Decisions"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="room/the-information-trap-in-high-pressure-decisions.html" class="ten-arrow" aria-label="Read: The Information Trap in High-Pressure Decisions"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="room/the-information-trap-in-high-pressure-decisions.html">The Information Trap in High-Pressure Decisions</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="The Illusion of the War Room. In a crisis, leaders instinctively pull decisions into a small war room. It looks decisive but slows decisions, degrades their quality and teaches capable operators to stop acting.">
+                                <div class="ten-tcard-media">
+                                    <a href="room/the-illusion-of-the-war-room.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-7433882__h600_w900.jpeg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">3 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="room/the-illusion-of-the-war-room.html" data-title="The Illusion of the War Room" data-kind="Room" aria-pressed="false" aria-label="Save: The Illusion of the War Room"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="room/the-illusion-of-the-war-room.html" class="ten-arrow" aria-label="Read: The Illusion of the War Room"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="room/the-illusion-of-the-war-room.html">The Illusion of the War Room</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="Bad News Travels Slowly to the Top. Most problems are known at the front line long before they reach the executive floor. Each layer softens the message, and a leader’s first reaction decides whether the next warning comes at all.">
+                                <div class="ten-tcard-media">
+                                    <a href="room/bad-news-travels-slowly-to-the-top.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-6949476__h600_w900.jpeg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="room/bad-news-travels-slowly-to-the-top.html" data-title="Bad News Travels Slowly to the Top" data-kind="Room" aria-pressed="false" aria-label="Save: Bad News Travels Slowly to the Top"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="room/bad-news-travels-slowly-to-the-top.html" class="ten-arrow" aria-label="Read: Bad News Travels Slowly to the Top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="room/bad-news-travels-slowly-to-the-top.html">Bad News Travels Slowly to the Top</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="The Hidden Cost of the Heroic Rescue. Leaders who step in to save a failing project win praise. Repeated rescues hide broken systems and wear out the rescuer, and prevention deserves the same reward as the fix.">
+                                <div class="ten-tcard-media">
+                                    <a href="room/the-hidden-cost-of-the-heroic-rescue.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-8428065__h600_w900.jpeg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">5 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="room/the-hidden-cost-of-the-heroic-rescue.html" data-title="The Hidden Cost of the Heroic Rescue" data-kind="Room" aria-pressed="false" aria-label="Save: The Hidden Cost of the Heroic Rescue"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="room/the-hidden-cost-of-the-heroic-rescue.html" class="ten-arrow" aria-label="Read: The Hidden Cost of the Heroic Rescue"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="room/the-hidden-cost-of-the-heroic-rescue.html">The Hidden Cost of the Heroic Rescue</a></h3>
+                            </article>
+                        </div>
+                        <div class="swiper-slide">
+                            <article class="ten-card ten-tcard" data-say="The Loudest Voice in the Room Is Rarely the Best Informed. In high-stakes meetings, rank and confidence claim the airtime while the people closest to the facts stay quiet. Leaders who want better decisions change the order in which voices are heard.">
+                                <div class="ten-tcard-media">
+                                    <a href="room/the-loudest-voice-in-the-room.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/external/pexels/pexels-photo-3861924__h600_w900.jpeg" alt="" loading="lazy" decoding="async"></a>
+                                    <span class="ten-pill ten-pill--img">4 min read</span>
+                                    <button type="button" class="ten-save ten-save--img" data-url="room/the-loudest-voice-in-the-room.html" data-title="The Loudest Voice in the Room Is Rarely the Best Informed" data-kind="Room" aria-pressed="false" aria-label="Save: The Loudest Voice in the Room Is Rarely the Best Informed"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                                    <div class="ten-notch"><svg class="ten-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="ten-ring-track" cx="28" cy="28" r="26.5"/><circle class="ten-ring-bar" cx="28" cy="28" r="26.5" pathLength="100"/></svg><a href="room/the-loudest-voice-in-the-room.html" class="ten-arrow" aria-label="Read: The Loudest Voice in the Room Is Rarely the Best Informed"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                                </div>
+                                <h3 class="ten-title ten-tcard-title"><a href="room/the-loudest-voice-in-the-room.html">The Loudest Voice in the Room Is Rarely the Best Informed</a></h3>
                             </article>
                         </div>
                     </div>
@@ -1637,7 +2082,7 @@
                 <h6>Legal</h6>
                 <ul>
                     <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
                     <li><a href="#">Cookie Policy</a></li>
                     <li><a href="#">Editorial Policy</a></li>
                 </ul>
@@ -1715,24 +2160,28 @@
 
         function resume(key) {
             var s = swipers[key];
-            if (!s || reduceMotion || !s.autoplay) return;
+            if (!s || reduceMotion || !s.autoplay || !s.params.autoplay || !s.params.autoplay.enabled) return;
             if (s.el.closest('.is-narrating') || s.el.dataset.held) return;
             s.autoplay.start();
         }
         window.tenResumeAutoplay = resume;
 
         // Every carousel scrolls by itself, pauses under the pointer or keyboard focus, and stays inside the page margin.
+        // One with too few cards to loop (Room has three) stays still and is swiped by hand.
         function make(key, selector, delay, bp) {
             var el = document.querySelector(selector);
             if (!el || typeof Swiper === 'undefined') return;
+            var most = 1;
+            Object.keys(bp).forEach(function (k) { most = Math.max(most, Math.ceil(bp[k].slidesPerView)); });
+            var moves = el.querySelectorAll('.swiper-slide').length > most + 1;
             var s = new Swiper(el, {
-                loop: true,
+                loop: moves,
                 speed: 700,
                 grabCursor: true,
                 slidesPerView: bp[0].slidesPerView,
                 spaceBetween: bp[0].spaceBetween,
                 breakpoints: bp,
-                autoplay: reduceMotion ? false : { delay: delay, disableOnInteraction: false, pauseOnMouseEnter: true }
+                autoplay: reduceMotion || !moves ? false : { delay: delay, disableOnInteraction: false, pauseOnMouseEnter: true }
             });
             swipers[key] = s;
             el.addEventListener('focusin', function () {
@@ -1778,12 +2227,20 @@
             768: { slidesPerView: 2, spaceBetween: 32 },
             1200: { slidesPerView: 3, spaceBetween: 40 }
         });
-        make('thinking', '.ten-swiper-thinking', 5500, {
-            0: { slidesPerView: 1.4, spaceBetween: 14 },
-            576: { slidesPerView: 2.2, spaceBetween: 16 },
-            992: { slidesPerView: 3, spaceBetween: 20 },
-            1200: { slidesPerView: 4, spaceBetween: 24 }
-        });
+        // Thinking, then Decisions, Deep Dive, Playbook and Room: one card size, each row on its own beat
+        function stories() {
+            return {
+                0: { slidesPerView: 1.4, spaceBetween: 14 },
+                576: { slidesPerView: 2.2, spaceBetween: 16 },
+                992: { slidesPerView: 3, spaceBetween: 20 },
+                1200: { slidesPerView: 4, spaceBetween: 24 }
+            };
+        }
+        make('thinking', '.ten-swiper-thinking', 5500, stories());
+        make('descisions', '.ten-swiper-descisions', 6100, stories());
+        make('deepdive', '.ten-swiper-deepdive', 6700, stories());
+        make('playbook', '.ten-swiper-playbook', 7300, stories());
+        make('room', '.ten-swiper-room', 7900, stories());
         make('ceo', '.ten-swiper-ceo', 4000, {
             0: { slidesPerView: 1.6, spaceBetween: 14 },
             576: { slidesPerView: 2.4, spaceBetween: 16 },
@@ -1829,9 +2286,11 @@
                 items.sort(function (a, b) { return slideIndex(a) - slideIndex(b); });
                 var s = swiper();
                 if (s && s.autoplay) s.autoplay.stop();
+                // each card read as the site's read setting says (headline, brief or the whole story)
                 player.play(items.map(function (el) {
                     var a = el.querySelector('.ten-title a'), img = el.querySelector('img');
-                    return { text: el.getAttribute('data-say'), title: a ? a.textContent.trim() : '', url: a ? a.href : '', img: img ? (img.currentSrc || img.src) : '' };
+                    var o = { title: a ? a.textContent : '', say: el.getAttribute('data-say'), url: a ? a.href : '', img: img ? (img.currentSrc || img.src) : '', kind: name };
+                    return player.story ? player.story(o) : { text: o.say, title: o.title.trim(), url: o.url, img: o.img };
                 }), {
                     owner: btn,
                     label: name,

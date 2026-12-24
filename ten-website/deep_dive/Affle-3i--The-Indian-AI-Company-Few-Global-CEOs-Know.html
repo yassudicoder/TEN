@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<!-- TEN: page made by make_new_articles.py; the story is backup/content/13e931c00a.html -->
+<html lang="en">
+
+
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<head>
+    <!-- prettier-ignore -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>TEN - The Executive Narrative</title>
+    <!-- Favicon icon-->
+    <link rel="icon" type="image/png" href="../assets/imgs/brand/favicon.png">
+    <link rel="apple-touch-icon" href="../assets/imgs/brand/apple-touch-icon.png">
+
+    <!-- Libs CSS -->
+    <link rel="stylesheet" href="../assets/css/vendors/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="../assets/css/vendors/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../assets/css/vendors/aos.css">
+    <link rel="stylesheet" href="../assets/css/vendors/magnific-popup.css">
+    <link rel="stylesheet" href="../assets/css/vendors/carouselTicker.css">
+    <link rel="stylesheet" href="../assets/css/vendors/odometer.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    
+    <style>
+        /* Mobile Viewport Simulation for Demonstration */
+
+        /* --- STYLED MOBILE NAVIGATION BAR --- */
+        .mobile-nav-container {
+            position: fixed;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            z-index: 1999;
+        }
+
+        .mobile-navbar {
+            border: 1px solid var(--tc-neutral-200);
+            background-color: var(--tc-system-white);
+            border-radius: 24px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 
+                        0 1px 3px rgba(255, 255, 255, 0.05); /* Floating subtle elevation */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            text-decoration: none;
+            position: relative;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px 0;
+        }
+
+        .nav-item:active {
+            transform: scale(0.92); /* Micro-interaction scale down on press */
+        }
+
+        .nav-icon-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            margin-bottom: 6px;
+        }
+
+        /* Pure CSS SVG Icon Styles */
+        .nav-icon {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: var(--tc-neutral-900); /* Inactive item label tint */
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            color: var(--tc-neutral-900); /* Inactive label color */
+            
+            transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- ACTIVE STATE EFFECTS --- */
+        .nav-item.active .nav-icon {
+            stroke: #C08000; /* Premium Gold theme color */
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active .nav-label {
+            color: #C08000; /* Premium Gold theme text color */
+        }
+
+        /* Subtle dot indicator layout element */
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #C08000;
+            opacity: 0;
+            transform: scale(0);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-item.active::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Safe area support for real device viewports */
+        @media (max-width: 576px) {
+            .phone-wrapper {
+                border: none;
+                border-radius: 0;
+                height: 100vh;
+                max-width: 100%;
+            }
+            .mobile-nav-container {
+                bottom: calc(16px + env(safe-area-inset-bottom));
+            }
+        }
+        /* --- TEN header: logo left, language switcher, brighter theme toggle --- */
+        .navbar.style-1 { padding-left: 16px; padding-right: 16px; flex-wrap: nowrap; }
+        .navbar.style-1 .navbar-brand { padding-right: 0; margin-right: 0; flex-shrink: 1; min-width: 0; }
+        .navbar.style-1 .navbar-brand::after { display: none; }
+        /* logo-dark.png has ~12% transparent padding left and ~14% right; trim it so the visible logo sits at the gutter */
+        .navbar.style-1 .navbar-brand img { display: block; width: 190px; max-width: none; height: auto; margin-left: -23px; margin-right: -26px; }
+        .navbar.style-1 .group-btn-right { gap: 14px; flex-shrink: 0; }
+        .navbar.style-1 > .d-flex.align-items-center.gap-4 { gap: 14px !important; flex-shrink: 0; }
+        @media (min-width: 992px) { .navbar.style-1 { padding-right: 30px; } }
+        [data-bs-theme=dark] .dark-light-switcher svg { filter: none; }
+        [data-bs-theme=dark] .dark-light-switcher .svg-white path { fill: #fff; }
+        .ten-lang { position: relative; display: flex; align-items: center; padding-right: 14px; margin-right: 0; border-right: 1px solid var(--tc-neutral-300); height: 40px; }
+        .ten-lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: transparent; color: var(--tc-neutral-900); font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .ten-lang-btn svg { flex-shrink: 0; stroke: currentColor; }
+        .ten-lang-btn .chev { width: 14px; height: 14px; transition: transform 0.2s; }
+        .ten-lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+        .ten-lang-menu { position: absolute; top: calc(100% + 8px); right: 8px; z-index: 300; min-width: 170px; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--tc-neutral-200); border-radius: 14px; background-color: var(--tc-system-white); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28); }
+        .ten-lang-menu[hidden] { display: none; }
+        .ten-lang-menu li button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--tc-neutral-900); font-size: 15px; text-align: left; cursor: pointer; }
+        .ten-lang-menu li button:hover, .ten-lang-menu li button:focus-visible { background: rgba(192, 128, 0, 0.14); outline: 0; }
+        .ten-lang-menu li button[aria-selected="true"] { color: #C08000; font-weight: 600; }
+        .ten-lang-menu li button small { color: var(--tc-neutral-600); font-size: 12px; letter-spacing: 0.06em; }
+        @media (max-width: 380px) { .ten-lang { padding-right: 10px; } .navbar.style-1 .group-btn-right, .navbar.style-1 > .d-flex.align-items-center.gap-4 { gap: 10px !important; } .navbar.style-1 .navbar-brand img { width: 150px; margin-left: -18px; margin-right: -21px; } }
+
+        /* --- Hide Google Translate banner & tooltip --- */
+        .goog-te-banner-frame.skiptranslate, .goog-te-banner-frame, iframe.goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+        #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+        .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+        /* --- Floating Liquid Glass Search Popup --- */
+        .popup-search-overlay {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(10, 12, 18, 0.6) !important;
+        }
+        .popup-search {
+            top: 90px !important;
+            z-index: 1050 !important;
+        }
+        .popup-search .popup-search-content {
+            background: rgba(255, 255, 255, 0.7) !important;
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            border-radius: 24px !important;
+            -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+            backdrop-filter: blur(28px) saturate(180%) !important;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            padding: 38px 44px !important;
+            color: var(--tc-neutral-900) !important;
+        }
+        [data-bs-theme=dark] .popup-search .popup-search-content {
+            background: rgba(14, 16, 23, 0.72) !important;
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+            color: #fff !important;
+        }
+        .popup-search .popup-search-content form {
+            margin-bottom: 24px;
+        }
+        .popup-search .popup-search-content form input.form-control {
+            background: rgba(255, 255, 255, 0.45) !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            border-radius: 14px !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            backdrop-filter: blur(14px) !important;
+            color: var(--tc-neutral-900) !important;
+            padding: 14px 20px !important;
+            font-size: 1rem !important;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+        }
+        [data-bs-theme=dark] .popup-search .popup-search-content form input.form-control {
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            color: #fff !important;
+        }
+        .popup-search .popup-search-content form input.form-control:focus {
+            border-color: #C08000 !important;
+            box-shadow: 0 0 0 3px rgba(192, 128, 0, 0.25) !important;
+        }
+        .popup-search .popup-search-content form button.btn {
+            border-radius: 14px !important;
+            padding: 12px 28px !important;
+            font-weight: 600 !important;
+            background: #C08000 !important;
+            border: 1px solid #C08000 !important;
+            color: #fff !important;
+            transition: all 0.25s ease !important;
+        }
+        .popup-search .popup-search-content form button.btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(192, 128, 0, 0.35);
+        }
+        /* Floating liquid glass Category tags */
+        .popup-search .block-tag {
+            margin-top: 14px !important;
+        }
+        .popup-search .block-tag .tag-item {
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            backdrop-filter: blur(14px) !important;
+            border-radius: 999px !important;
+            padding: 7px 18px !important;
+            color: var(--tc-neutral-900) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+            transition: all 0.25s ease !important;
+        }
+        [data-bs-theme=dark] .popup-search .block-tag .tag-item {
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            color: #fff !important;
+        }
+        .popup-search .block-tag .tag-item:hover {
+            background: #C08000 !important;
+            border-color: #C08000 !important;
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+        .popup-search .block-tag .tag-item .number {
+            background: rgba(0, 0, 0, 0.06) !important;
+            border-radius: 999px !important;
+            padding: 2px 7px !important;
+        }
+        [data-bs-theme=dark] .popup-search .block-tag .tag-item .number {
+            background: rgba(255, 255, 255, 0.14) !important;
+        }
+        /* Floating liquid glass Recommended cards */
+        .popup-search .block-recomment h5 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 600;
+        }
+        .popup-search .block-recomment .card-10 {
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            backdrop-filter: blur(16px) !important;
+            border-radius: 16px !important;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
+            transition: all 0.25s ease;
+        }
+        [data-bs-theme=dark] .popup-search .block-recomment .card-10 {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+        }
+        .popup-search .block-recomment .card-10:hover {
+            transform: translateY(-3px);
+            border-color: #C08000 !important;
+        }
+    </style>
+    <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts-literata.css">
+    <link rel="stylesheet" href="../assets/css/ten-brand.css">
+    <script>
+        (function (d, w) {
+            var h = d.documentElement, CYCLE = 1600, first = true, still = false, gone = false, start = Date.now();
+            try { h.setAttribute('data-bs-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'); } catch (e) {}
+            try { first = !sessionStorage.getItem('ten:seen'); sessionStorage.setItem('ten:seen', '1'); } catch (e) {}
+            try { still = w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+            h.classList.add('ten-loading', first ? 'ten-loading--first' : 'ten-loading--again');
+            function done() {
+                if (gone) return;
+                gone = true;
+                h.classList.add('ten-loaded');
+                setTimeout(function () { h.classList.remove('ten-loading', 'ten-loading--first', 'ten-loading--again', 'ten-loaded'); }, 500);
+            }
+            w.addEventListener('load', function () {
+                if (!first) return done();
+                var t = Date.now() - start;
+                if (still) return setTimeout(done, Math.max(0, 700 - t));
+                setTimeout(done, t < CYCLE ? CYCLE - t : CYCLE - (t % CYCLE));
+            });
+            w.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+            setTimeout(done, 4000);   // slow connections: never hold the page back longer than this
+        })(document, window);
+    </script>
+</head>
+
+<body>
+    <a class="ten-skip" href="#content">Skip to content</a>
+    <div class="ten-loader" aria-hidden="true">
+        <div class="ten-loader-logo">
+            <span class="ten-ld-mask ten-ld-left"><span class="ten-ld-ten"></span></span>
+            <span class="ten-ld-rule"></span>
+            <span class="ten-ld-mask ten-ld-right"><span class="ten-ld-words"></span></span>
+        </div>
+    </div>
+    <!-- prettier-ignore -->
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg style-1 ten-bar" aria-label="Main">
+            <a class="navbar-brand ten-mast" href="../index.html"><img class="ten-logo ten-logo--light" src="../assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="../assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+            <div class="ten-util">
+                <a href="#" class="navbar-toggler" role="button" aria-label="Open menu"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg>
+                    </a>
+                <div class="ten-cats" id="tenCats">
+                    <button type="button" class="ten-cats-btn" aria-expanded="false" aria-controls="tenCatsMenu">Categories<svg class="ten-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <ul class="ten-cats-menu" id="tenCatsMenu" hidden>
+                        <li><a href="../brief.html">Brief</a></li>
+                        <li><a href="../thinking.html">Thinking</a></li>
+                        <li><a href="../deep_dive.html" aria-current="page">Deep Dive</a></li>
+                        <li><a href="../playbook.html">Playbook</a></li>
+                        <li><a href="../descisions.html">Decisions</a></li>
+                        <li><a href="../room.html">Room</a></li>
+                    </ul>
+                </div>
+                <a class="ten-leaders" href="../index.html#leaders">Featured leaders</a>
+                <button type="button" class="search-btn ten-search" aria-label="Search" aria-keyshortcuts="/"><svg class="ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+                <div class="ten-lang" id="tenLang">
+                        <button type="button" class="ten-lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.500s-1.400 6.800-4.200 9.500c-2.800-2.700-4.200-5.900-4.200-9.500S9.200 5.200 12 2.500z" /></svg>
+                            <span class="ten-lang-code">EN</span>
+                            <svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                        </button>
+                        <ul class="ten-lang-menu" role="listbox" aria-label="Language" hidden>
+                            <li><button type="button" role="option" data-lang="en" data-code="EN">English <small>EN</small></button></li>
+                            <li><button type="button" role="option" data-lang="ar" data-code="AR">&#1593;&#1585;&#1576;&#1610; <small>AR</small></button></li>
+                            <li><button type="button" role="option" data-lang="hi" data-code="HI">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; <small>HI</small></button></li>
+                        </ul>
+                    </div>
+                <button type="button" class="dark-light-switcher" aria-label="Switch between light and dark mode"><svg class="svg-white ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.9M12 19.35v1.9M4.6 4.6l1.35 1.35M18.05 18.05l1.35 1.35M2.75 12h1.9M19.35 12h1.9M4.6 19.4l1.35-1.35M18.05 5.95l1.35-1.35"/></svg><svg class="svg-dark ten-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.4 8.4 0 1 0 10.7 10.7z"/></svg></button>
+            </div>
+        </nav>
+        <div id="google_translate_element" style="display:none"></div>
+        <script>
+            function googleTranslateElementInit() {
+                if (window.google && google.translate) {
+                    new google.translate.TranslateElement({
+                        pageLanguage: 'en',
+                        includedLanguages: 'en,ar,hi',
+                        autoDisplay: false
+                    }, 'google_translate_element');
+                }
+            }
+        </script>
+        <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+        <script>
+            // Language switcher with live Google Translate integration and RTL support
+            (function () {
+                var box = document.getElementById('tenLang');
+                if (!box) return;
+                var btn = box.querySelector('.ten-lang-btn'), menu = box.querySelector('.ten-lang-menu');
+                var items = menu.querySelectorAll('button');
+
+                function triggerGoogleTranslate(lang) {
+                    if (lang === 'en') {
+                        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname + ';';
+                    } else {
+                        var pair = '/en/' + lang;
+                        document.cookie = 'googtrans=' + pair + '; path=/;';
+                        document.cookie = 'googtrans=' + pair + '; path=/; domain=' + location.hostname + ';';
+                    }
+                    var combo = document.querySelector('.goog-te-combo');
+                    if (combo) {
+                        combo.value = lang;
+                        combo.dispatchEvent(new Event('change'));
+                    }
+                }
+
+                function apply(lang, trigger) {
+                    var code = 'EN';
+                    items.forEach(function (b) {
+                        var on = b.dataset.lang === lang;
+                        b.setAttribute('aria-selected', on ? 'true' : 'false');
+                        if (on) code = b.dataset.code;
+                    });
+                    box.querySelector('.ten-lang-code').textContent = code;
+                    document.documentElement.setAttribute('lang', lang);
+                    if (lang === 'ar') {
+                        document.documentElement.setAttribute('dir', 'rtl');
+                    } else {
+                        document.documentElement.removeAttribute('dir');
+                    }
+                    if (trigger) {
+                        triggerGoogleTranslate(lang);
+                    }
+                }
+
+                function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+                var saved = 'en';
+                try { saved = localStorage.getItem('ten:lang') || 'en'; } catch (e) {}
+                apply(saved, false);
+                if (saved !== 'en') {
+                    window.addEventListener('load', function() {
+                        setTimeout(function() { triggerGoogleTranslate(saved); }, 500);
+                    });
+                }
+
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var open = menu.hidden;
+                    menu.hidden = !open;
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+
+                menu.addEventListener('click', function (e) {
+                    var b = e.target.closest('button');
+                    if (!b) return;
+                    var lang = b.dataset.lang;
+                    try { localStorage.setItem('ten:lang', lang); } catch (err) {}
+                    document.cookie = 'ten_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
+                    apply(lang, true);
+                    close();
+                    btn.focus();
+                });
+
+                document.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            })();
+        </script>
+        
+        
+        
+        <!-- FLOATING BOTTOM NAVIGATION BAR -->
+        <div class="mobile-nav-container d-block d-md-none">
+            <nav class="mobile-navbar" aria-label="Sections">
+                <a href="../index.html" class="nav-item" data-target="home">
+                    <div class="nav-icon-wrapper"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></div>
+                    <span class="nav-label">Home</span>
+                </a>
+                <a href="../discover.html" class="nav-item" data-target="discover">
+                    <div class="nav-icon-wrapper"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></div>
+                    <span class="nav-label">Discover</span>
+                </a>
+                <a href="../brief.html" class="nav-item" data-target="brief">
+                    <div class="nav-icon-wrapper"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+                    <span class="nav-label">Brief</span>
+                </a>
+                <a href="../saved.html" class="nav-item" data-target="saved">
+                    <div class="nav-icon-wrapper"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></div>
+                    <span class="nav-label">Saved</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <div class="popup-search" role="dialog" aria-label="Search">
+        <div class="container">
+            <div class="row">
+                <div class="col-10 mx-auto">
+                    <div class="popup-search-content position-relative">
+                        <a href="#" class="close-popup position-absolute top-0 end-0 m-3" role="button" aria-label="Close search">
+                            <svg class="dark-mode-invert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M17.25 6.75L6.75 17.25" stroke="#0E0E0F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M6.75 6.75L17.25 17.25" stroke="#0E0E0F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                        <form action="../discover.html" method="get" class="d-flex flex-wrap flex-lg-nowrap gap-2" onsubmit="var inp=this.querySelector('input'); if(inp){inp.name='q';}">
+                            <input class="form-control" type="text" placeholder="Search stories and topics" aria-label="Search stories and topics">
+                            <button class="btn btn-dark button-effect-1" type="submit">Search</button>
+                        </form>
+                        <div class="block-tag mt-4">
+                            <ul class="list-unstyled d-flex flex-wrap gap-1 ps-0">
+                                <!-- prettier-ignore -->
+                                                                <li class="carouselTicker__item mx-0">
+                                    <a href="../thinking.html" class="tag-item link-effect-2">
+                                        <span class="text">
+                                            <span class="text1">Thinking</span>
+                                            <span class="text2">Thinking</span>
+                                        </span>
+
+                                        <span class="number">
+                                            <span class="odometer text-nowrap" data-count="27"></span>
+                                        </span>
+                                    </a>
+                                </li>
+                                                                <li class="carouselTicker__item mx-0">
+                                    <a href="https://theexecutivenarrative.com/room" class="tag-item link-effect-2">
+                                        <span class="text">
+                                            <span class="text1">Room</span>
+                                            <span class="text2">Room</span>
+                                        </span>
+
+                                        <span class="number">
+                                            <span class="odometer text-nowrap" data-count="3"></span>
+                                        </span>
+                                    </a>
+                                </li>
+                                                                <li class="carouselTicker__item mx-0">
+                                    <a href="../brief.html" class="tag-item link-effect-2">
+                                        <span class="text">
+                                            <span class="text1">Brief</span>
+                                            <span class="text2">Brief</span>
+                                        </span>
+
+                                        <span class="number">
+                                            <span class="odometer text-nowrap" data-count="57"></span>
+                                        </span>
+                                    </a>
+                                </li>
+                                                                <li class="carouselTicker__item mx-0">
+                                    <a href="https://theexecutivenarrative.com/playbook" class="tag-item link-effect-2">
+                                        <span class="text">
+                                            <span class="text1">Playbook</span>
+                                            <span class="text2">Playbook</span>
+                                        </span>
+
+                                        <span class="number">
+                                            <span class="odometer text-nowrap" data-count="21"></span>
+                                        </span>
+                                    </a>
+                                </li>
+                                                                <li class="carouselTicker__item mx-0">
+                                    <a href="../descisions.html" class="tag-item link-effect-2">
+                                        <span class="text">
+                                            <span class="text1">Decisions</span>
+                                            <span class="text2">Decisions</span>
+                                        </span>
+
+                                        <span class="number">
+                                            <span class="odometer text-nowrap" data-count="30"></span>
+                                        </span>
+                                    </a>
+                                </li>
+                                                                <li class="carouselTicker__item mx-0">
+                                    <a href="https://theexecutivenarrative.com/deep_dive" class="tag-item link-effect-2">
+                                        <span class="text">
+                                            <span class="text1">Deep Dive</span>
+                                            <span class="text2">Deep Dive</span>
+                                        </span>
+
+                                        <span class="number">
+                                            <span class="odometer text-nowrap" data-count="30"></span>
+                                        </span>
+                                    </a>
+                                </li>
+                                                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="popup-search-overlay"></div>
+    <div class="sidebar-left">
+        <div class="header-sidebar d-flex align-items-center justify-content-between py-3">
+            <a href="../index.html" class="sidebar-brand"><img class="ten-logo ten-logo--light" src="../assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="../assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+            <a href="#" class="close-sidebar" role="button" aria-label="Close menu">
+                <svg class="dark-mode-invert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M17.25 6.75L6.75 17.25" stroke="#0E0E0F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M6.75 6.75L17.25 17.25" stroke="#0E0E0F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+        <nav class="ten-side" aria-label="Menu">
+            <ul class="ten-side-main">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../brief.html">Brief</a></li>
+                <li><a href="../thinking.html">Thinking</a></li>
+                <li><a href="../deep_dive.html" aria-current="page">Deep Dive</a></li>
+                <li><a href="../playbook.html">Playbook</a></li>
+                <li><a href="../descisions.html">Decisions</a></li>
+                <li><a href="../room.html">Room</a></li>
+            </ul>
+            <ul class="ten-side-sub"><li><a href="../index.html#leaders">Featured leaders</a></li><li><a href="../discover.html">Discover</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul>
+        </nav>
+            <div class="ten-side-tools" role="group" aria-label="Settings">
+                <div class="ten-side-tool"><span class="ten-side-tool-label">Language</span><span class="ten-slot" data-slot="lang"></span></div>
+                <div class="ten-side-tool"><span class="ten-side-tool-label">Appearance</span><span class="ten-slot" data-slot="theme"></span></div>
+            </div>
+        <p class="ten-side-foot">&copy; 2026 The Executive Narrative</p>
+    </div>
+    <div class="sidebar-overlay"></div>
+
+<style>
+    @import url("../assets/css/fonts-playfair-4906a94a.css");
+
+    :root {
+        --ten-gold: #C08000;
+        --ten-gold-soft: rgba(192, 128, 0, 0.12);
+        --ten-gold-line: rgba(192, 128, 0, 0.45);
+        --ten-glow: #C08000;
+        --ten-btn-gold: #C08000;
+        --ten-btn-text: #001026;
+        --ten-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+        --ten-serif-text: Georgia, "Times New Roman", serif;
+        --ten-card-border: var(--tc-neutral-200, rgba(0, 0, 0, 0.08));
+        --ten-card-bg: var(--tc-system-white, #ffffff);
+        --ten-sub-text: var(--tc-neutral-600, #626568);
+        --ten-title-text: var(--tc-neutral-900, #0e0e0f);
+        --ten-body-text: #2d3138;
+        --ten-dropcap: #C08000;
+        --ten-sidebar-card: #ffffff;
+        --ten-tag-bg: #f4f5f7;
+    }
+
+    [data-bs-theme=dark] {
+        --ten-gold: #ECA410;
+        --ten-gold-soft: rgba(236, 164, 16, 0.14);
+        --ten-gold-line: rgba(236, 164, 16, 0.55);
+        --ten-glow: #ECA410;
+        --ten-btn-gold: #C08000;
+        --ten-btn-text: #001026;
+        --ten-card-border: var(--tc-neutral-300, rgba(255, 255, 255, 0.12));
+        --ten-card-bg: #111318;
+        --ten-sub-text: #9ba1a8;
+        --ten-title-text: #ffffff;
+        --ten-body-text: #d8dde6;
+        --ten-dropcap: #ECA410;
+        --ten-sidebar-card: #161820;
+        --ten-tag-bg: #181b23;
+    }
+
+    .blog-article-page {
+        padding-top: 24px;
+        padding-bottom: 110px;
+    }
+
+    /* --- BREADCRUMB --- */
+    .blog-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.88rem;
+        color: var(--ten-sub-text);
+        margin-bottom: 18px;
+    }
+
+    .blog-breadcrumb a {
+        color: var(--ten-sub-text);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .blog-breadcrumb a:hover {
+        color: var(--ten-gold);
+    }
+
+    .blog-breadcrumb .sep {
+        opacity: 0.6;
+    }
+
+    .blog-breadcrumb .cur {
+        color: var(--ten-title-text);
+        font-weight: 500;
+    }
+
+    /* --- CATEGORY PILL & TOP PLAY ROW --- */
+    .blog-meta-top {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .blog-cat-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 14px;
+        border: 1px solid var(--ten-gold);
+        border-radius: 20px;
+        background: transparent;
+        color: var(--ten-gold);
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .blog-cat-pill:hover {
+        background: var(--ten-gold-soft);
+        color: var(--ten-gold);
+    }
+
+    .blog-read-time {
+        font-size: 0.85rem;
+        color: var(--ten-sub-text);
+    }
+
+    /* Top Quick Play Button */
+    .blog-top-play-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 13px;
+        border-radius: 18px;
+        background: var(--ten-btn-gold);
+        color: var(--ten-btn-text) !important;
+        border: none;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 2px 8px rgba(245, 194, 73, 0.25);
+    }
+
+    .blog-top-play-pill:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+    }
+
+    .blog-top-play-pill svg {
+        width: 13px;
+        height: 13px;
+        fill: currentColor;
+    }
+
+    /* --- HEADLINE & SUB-LEDE --- */
+    .blog-headline {
+        font-family: var(--ten-serif);
+        font-weight: 600;
+        font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+        line-height: 1.14;
+        letter-spacing: -0.015em;
+        color: var(--ten-title-text);
+        margin: 0 0 16px;
+    }
+
+    .blog-sub-lede {
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        line-height: 1.5;
+        color: var(--ten-sub-text);
+        margin: 0 0 24px;
+    }
+
+    /* --- AUTHOR & ENGAGEMENT ROW --- */
+    .blog-engagement-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid var(--ten-card-border);
+        border-bottom: 1px solid var(--ten-card-border);
+        margin-bottom: 24px;
+    }
+
+    .blog-author-block {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .blog-author-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid var(--ten-gold-line);
+        background-color: #1a1d24;
+    }
+
+    .blog-author-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .blog-author-name {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ten-title-text);
+        margin: 0;
+    }
+
+    .blog-publish-date {
+        font-size: 0.82rem;
+        color: var(--ten-sub-text);
+        margin: 0;
+    }
+
+    .blog-actions-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .blog-stat-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        color: var(--ten-sub-text);
+    }
+
+    .blog-stat-item svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+    }
+
+    .blog-circle-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--ten-card-border);
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--ten-title-text);
+        transition: all 0.2s ease;
+    }
+
+    .blog-circle-btn:hover {
+        border-color: var(--ten-gold);
+        color: var(--ten-gold);
+        background: var(--ten-gold-soft);
+    }
+
+    .blog-circle-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+    }
+
+    .blog-circle-btn.saved {
+        border-color: var(--ten-gold);
+        color: var(--ten-gold);
+        background: var(--ten-gold-soft);
+    }
+
+    .blog-circle-btn.saved svg {
+        fill: var(--ten-gold);
+    }
+
+    /* --- AUDIO NARRATION BANNER (Main Play Section) --- */
+    .blog-narration-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(192, 128, 0, 0.12), rgba(245, 194, 73, 0.05));
+        border: 1px solid var(--ten-gold-line);
+        margin-bottom: 28px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .blog-narration-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .blog-narration-play-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--ten-btn-gold);
+        color: var(--ten-btn-text);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 4px 14px rgba(245, 194, 73, 0.35);
+    }
+
+    .blog-narration-play-btn:hover {
+        transform: scale(1.06);
+        filter: brightness(1.08);
+    }
+
+    .blog-narration-play-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+    }
+
+    .blog-narration-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--ten-title-text);
+        margin: 0 0 2px;
+    }
+
+    .blog-narration-sub {
+        font-size: 0.8rem;
+        color: var(--ten-sub-text);
+        margin: 0;
+    }
+
+    .blog-soundwave {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 18px;
+    }
+
+    .blog-soundwave span {
+        width: 3px;
+        background-color: var(--ten-gold);
+        border-radius: 2px;
+        animation: soundWave 1.2s infinite ease-in-out;
+    }
+
+    @keyframes soundWave {
+        0%, 100% { height: 4px; }
+        50% { height: 18px; }
+    }
+
+    .blog-soundwave span:nth-child(1) { animation-delay: 0.1s; }
+    .blog-soundwave span:nth-child(2) { animation-delay: 0.3s; }
+    .blog-soundwave span:nth-child(3) { animation-delay: 0.2s; }
+    .blog-soundwave span:nth-child(4) { animation-delay: 0.4s; }
+    .blog-soundwave span:nth-child(5) { animation-delay: 0.15s; }
+
+    /* --- FEATURED GRAPHIC --- */
+    .blog-featured-wrap {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--ten-card-border);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+        margin-bottom: 36px;
+        background-color: #101217;
+    }
+
+    .blog-featured-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    /* --- ARTICLE CONTENT BODY --- */
+    .blog-body {
+        font-family: var(--ten-serif-text);
+        font-size: 1.15rem;
+        line-height: 1.76;
+        color: var(--ten-body-text);
+        margin-bottom: 40px;
+    }
+
+    .blog-body p {
+        margin-bottom: 24px;
+    }
+
+    /* Decorative Drop Cap Initial */
+    .blog-drop-cap::first-letter {
+        float: left;
+        font-family: var(--ten-serif);
+        font-size: 4.4rem;
+        line-height: 0.82;
+        padding-top: 6px;
+        padding-right: 12px;
+        padding-bottom: 2px;
+        color: var(--ten-dropcap);
+        font-weight: 600;
+    }
+
+    .blog-subhead {
+        font-family: var(--ten-serif);
+        font-weight: 600;
+        font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+        color: var(--ten-title-text);
+        margin: 38px 0 18px;
+        position: relative;
+        padding-bottom: 12px;
+    }
+
+    .blog-subhead::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 44px;
+        height: 2px;
+        background-color: var(--ten-gold);
+    }
+
+    /* --- ARTICLE TOPIC TAGS --- */
+    .blog-tags-section {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 24px;
+        border-top: 1px solid var(--ten-card-border);
+        margin-bottom: 36px;
+    }
+
+    .blog-tags-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ten-title-text);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .blog-tag-pill {
+        padding: 5px 14px;
+        border-radius: 16px;
+        border: 1px solid var(--ten-card-border);
+        color: var(--ten-sub-text);
+        font-size: 0.84rem;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .blog-tag-pill:hover {
+        border-color: var(--ten-gold);
+        color: var(--ten-gold);
+        background: var(--ten-gold-soft);
+    }
+
+    /* =========================================================
+       SIDEBAR WIDGETS (Weekly trending, Popular tags, Comments)
+       ========================================================= */
+    .blog-sidebar {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+    }
+
+    .sidebar-widget {
+        background: transparent;
+    }
+
+    .sidebar-widget-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .sidebar-star-icon {
+        width: 20px;
+        height: 20px;
+        color: var(--ten-gold);
+        fill: currentColor;
+        flex-shrink: 0;
+    }
+
+    .sidebar-widget-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--ten-title-text);
+        margin: 0;
+        letter-spacing: -0.01em;
+    }
+
+    /* 1. Weekly Trending Cards */
+    .trending-cards-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .trending-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background-color: var(--ten-sidebar-card);
+        border: 1px solid var(--ten-card-border);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .trending-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--ten-gold);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        color: inherit;
+    }
+
+    .trending-card-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .trending-card-title {
+        font-size: 0.94rem;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--ten-title-text);
+        margin: 0 0 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .trending-card:hover .trending-card-title {
+        color: var(--ten-gold);
+    }
+
+    .trending-card-meta {
+        font-size: 0.8rem;
+        color: var(--ten-sub-text);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .trending-card-meta .bullet {
+        font-size: 0.6rem;
+        opacity: 0.7;
+    }
+
+    .trending-card-thumb {
+        width: 92px;
+        height: 66px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background-color: #12141a;
+    }
+
+    .trending-card-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .trending-card:hover .trending-card-thumb img {
+        transform: scale(1.06);
+    }
+
+    /* 2. Popular Tags Grid */
+    .popular-tags-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .popular-tag-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background-color: var(--ten-sidebar-card);
+        border: 1px solid var(--ten-card-border);
+        color: var(--ten-title-text);
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .popular-tag-btn:hover {
+        border-color: var(--ten-gold);
+        color: var(--ten-gold);
+        background: var(--ten-gold-soft);
+        transform: translateY(-2px);
+    }
+
+    .popular-tag-count {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ten-sub-text);
+        background: rgba(0, 0, 0, 0.05);
+        padding: 2px 8px;
+        border-radius: 6px;
+    }
+
+    [data-bs-theme=dark] .popular-tag-count {
+        background: rgba(255, 255, 255, 0.06);
+        color: #9ba1a8;
+    }
+
+    /* 3. Sidebar Comments */
+    .sidebar-comments-card {
+        background-color: var(--ten-sidebar-card);
+        border: 1px solid var(--ten-card-border);
+        border-radius: 18px;
+        padding: 22px 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .comment-count-badge {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 10px;
+        background: var(--ten-gold-soft);
+        color: var(--ten-gold);
+        margin-left: 6px;
+    }
+
+    .side-comment-form {
+        margin-bottom: 20px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--ten-card-border);
+    }
+
+    .side-comment-input,
+    .side-comment-textarea {
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.03);
+        border: 1px solid var(--ten-card-border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 0.88rem;
+        color: var(--ten-title-text);
+        transition: border-color 0.2s ease;
+        margin-bottom: 10px;
+    }
+
+    [data-bs-theme=dark] .side-comment-input,
+    [data-bs-theme=dark] .side-comment-textarea {
+        background-color: #111318;
+    }
+
+    .side-comment-input:focus,
+    .side-comment-textarea:focus {
+        outline: none;
+        border-color: var(--ten-gold);
+        box-shadow: 0 0 0 3px var(--ten-gold-soft);
+    }
+
+    .side-comment-submit-btn {
+        width: 100%;
+        padding: 10px 18px;
+        background-color: var(--ten-btn-gold);
+        color: var(--ten-btn-text);
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .side-comment-submit-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.06);
+    }
+
+    .sidebar-comments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-height: 420px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .sidebar-comments-list::-webkit-scrollbar {
+        width: 4px;
+    }
+    .sidebar-comments-list::-webkit-scrollbar-thumb {
+        background: var(--ten-gold-line);
+        border-radius: 4px;
+    }
+
+    .sidebar-comment-item {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.02);
+        border: 1px solid var(--ten-card-border);
+        animation: fadeInComment 0.3s ease;
+    }
+
+    [data-bs-theme=dark] .sidebar-comment-item {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    @keyframes fadeInComment {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sidebar-comment-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+
+    .sidebar-comment-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--ten-gold-soft);
+        border: 1px solid var(--ten-gold-line);
+        color: var(--ten-gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.74rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .sidebar-comment-author {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--ten-title-text);
+        margin: 0;
+    }
+
+    .sidebar-comment-time {
+        font-size: 0.72rem;
+        color: var(--ten-sub-text);
+        margin: 0;
+    }
+
+    .sidebar-comment-body {
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: var(--ten-sub-text);
+        margin: 0;
+    }
+
+    /* Toast */
+    .blog-toast {
+        position: fixed;
+        bottom: 84px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background-color: #1a1d24;
+        color: #ffffff;
+        border: 1px solid var(--ten-gold-line);
+        padding: 10px 22px;
+        border-radius: 24px;
+        font-size: 0.88rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        pointer-events: none;
+        opacity: 0;
+        z-index: 2000;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .blog-toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    /* --- RESPONSIVE MEDIA QUERIES --- */
+    @media (max-width: 991px) {
+        .blog-sidebar {
+            margin-top: 48px;
+            position: static;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .blog-engagement-bar {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .blog-actions-right {
+            width: 100%;
+            justify-content: space-between;
+        }
+        .popular-tags-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .trending-card {
+            padding: 12px;
+        }
+        .trending-card-thumb {
+            width: 78px;
+            height: 58px;
+        }
+        .trending-card-title {
+            font-size: 0.88rem;
+        }
+    }
+</style>
+
+<main id="content" tabindex="-1" class="blog-article-page">
+    <div class="container">
+        <div class="row g-4 g-xl-5">
+
+            <!-- ==============================================
+                 LEFT COLUMN: MAIN ARTICLE (Matches Index width)
+                 ============================================== -->
+            <div class="col-12">
+
+
+                <!-- Headline & Subtitle -->
+                <h1 class="blog-headline" id="articleHeadline">Affle 3i: The Indian AI Company Few Global CEOs Know</h1>
+                <p class="blog-dek">Affle 3i gets paid only when someone installs an app, signs up or buys. The model, honed in emerging markets, supports a profitable ad-tech group now pushing harder into the United States.</p>
+                <!--<p class="blog-sub-lede" id="articleSubLede">Growth is not limited by ambition. It&rsquo;s limited by design.</p>-->
+
+
+
+                <!-- Featured Visual -->
+                <div class="blog-featured-wrap">
+                    <img class="blog-banner-fill" src="../assets/imgs/covers/51.jpg" alt="" aria-hidden="true">
+                    <img class="blog-banner-img" src="../assets/imgs/covers/51.jpg" alt="Affle 3i: The Indian AI Company Few Global CEOs Know" fetchpriority="high">
+                    <div class="blog-banner-actions">
+                        <button type="button" class="blog-circle-btn" id="blogSaveBtn" aria-label="Save article for later" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="blog-circle-btn" id="blogShareBtn" aria-label="Share article">
+                            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="blog-banner-tools">
+                        <button type="button" class="ten-pick ten-read" data-names="Headline|Brief|Full article" title="Change what is read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name"><span class="ten-sr">Read: </span><span class="ten-pick-mode">Brief</span></span><span class="ten-pick-steps" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </button>
+                        <button type="button" class="ten-voice" title="Voice" aria-label="Voice" aria-haspopup="menu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"/><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"/><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"/></svg></button>
+                    </div>
+                    <button type="button" class="blog-play-btn" id="blogPlayBtn" aria-label="Listen to this article" hidden>
+                        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.8l9.7-6.4c.6-.4.6-1.2 0-1.6L9.6 4.8C8.9 4.3 8 4.8 8 5.6Z"/></svg>
+                        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>
+                    </button>
+                </div>
+
+                <!-- Article Content Body with Drop Cap -->
+                <article class="blog-body ten-news" id="articleBody">
+                    <p>Most digital advertising is sold by the impression or the click, which leaves the advertiser carrying the risk that an ad reached the wrong people, or no people at all. Affle 3i sells a narrower product: the converted user. Its clients pay when someone who saw an ad installs an app, registers or completes a purchase. In the year to March 2026 the company billed for 456 million such conversions.</p>
+                    <p>Affle describes itself as a technology company enabling AI-led advertising. It is based in Singapore, listed in India, founded in 2005 and assembled largely through acquisitions. Revenue rose 19.5% to ₹27.1 billion in the year to March 2026, with EBITDA up 26.3% to ₹6.1 billion and net profit of ₹4.5 billion. Growth has continued since: revenue in the quarter to September 2026 rose 21.2% to ₹7.84 billion, the company’s fifteenth consecutive quarter of sequential growth.</p>
+                    <h2>Paying only for results</h2>
+                    <p>The model, cost per converted user or CPCU, accounts for almost all of Affle’s income: 99.8% of revenue from customer contracts in the quarter to June 2026. The company sells three kinds of outcome. It finds new users who install an app and register or transact, brings existing users back to buy again, and drives shoppers into physical stores. The average price per conversion was ₹60.2 in that quarter, up from ₹58.0 a year earlier.</p>
+                    <p>The arrangement moves risk from the advertiser to Affle. Because it is paid only on results, Affle absorbs the cost of ads that fail to convert. Its margins therefore depend on predicting which users will act and on screening out fake traffic. Brands that buy reach for its own sake are a weaker fit for the model.</p>
+                    <p>That is why prediction and fraud control sit at the center of its technology. An in-house data platform feeds machine-learning models that decide whom to target, and a real-time fraud system separates human users from bots. As of June 2026 Affle held 39 patents, 18 of them granted, and said it reached more than 4 billion connected devices.</p>
+                    <blockquote class="ten-pull"><p>Because it is paid only on results, Affle absorbs the cost of ads that fail to convert.</p></blockquote>
+                    <h2>Built in a cheap market</h2>
+                    <p>India shaped the business. Affle describes it as a low-price market for conversions compared with other countries, with varied shopping habits and low online commerce penetration that make users hard to convert. The company says it has stayed profitable there, and it has carried the same approach to Southeast Asia, Latin America and the Middle East. India and other emerging markets supplied 72.9% of revenue in the year to March 2026.</p>
+                    <p>The rest comes from developed markets. Affle has grown largely by acquisition, assembling eight specialist products since 2012, including the user-acquisition firm Jampp, the marketing platform Vizury, the gaming-focused YouAppi and the demand-side platform Mediasmart, bought in 2020. In June 2026 it bought the AdColony brand and software kits from DT, taking the technology without the team.</p>
+                    <h2>The American test</h2>
+                    <p>The latest push is into the United States, a market where it has been underrepresented and which its North American chief sees as home to the biggest budgets. In October 2026 it launched MediasmartTV, a self-serve connected-television platform that applies pay-for-conversion pricing to TV ads, linking households through IP addresses and consented signals because there are no cookies or device IDs to rely on. It has no direct publisher integrations yet, and winning work from the large agency holding companies will be harder than signing app marketers.</p>
+                    <p>Other risks are structural. The model depends on user signals that privacy rules and platform policies can restrict, and on ad space bought from exchanges, device makers and walled gardens that sell to the same advertisers. Acquisitions bring integration work, and a business paid on results feels any slowdown in consumer spending quickly.</p>
+                    <h2>TEN Perspective</h2>
+                    <p>Affle is a case of pricing as strategy. By agreeing to be paid only for outcomes, it forced itself to build the prediction and fraud tools that make those outcomes profitable, and it did so first in a market where conversions sell cheaply. The result is a business that has grown steadily with a widening margin, selling a service clients can measure against their own sales.</p>
+                    <p>For global executives, the company matters less as an Indian success story than as a template. Outcome-based pricing shifts risk to the supplier, which is uncomfortable, but it aligns supplier and client and makes value easy to prove. Whether the model holds in American television, where measurement is harder, will show how far it can travel.</p>
+                    <p class="ten-source">Sources: Affle (<a href="https://affle.com/affle_news/affle-reports-robust-performance-for-q4-12m-fy2026" aria-label="Affle, source 1">1</a>, <a href="https://affle.com/affle_news/affle-reports-robust-performance-for-q2-h1-fy2027" aria-label="Affle, source 2">2</a>, <a href="https://affle.com/hubfs/affle-investor-relation/Affle-Corporate-Presentation-June-2026.pdf" aria-label="Affle, source 3">3</a>), <a href="https://adexchanger.com/tv/mobile-ad-tech-holding-company-affle-wants-to-sell-ctv-ads-like-app-installs">AdExchanger</a></p>
+                </article>
+
+                <!-- Tags Section -->
+                <div class="blog-tags-section">
+                    <span class="blog-tags-label">Topics:</span>
+                                        <a href="https://theexecutivenarrative.com/discover" class="blog-tag-pill">Leadership</a>
+                                        <a href="https://theexecutivenarrative.com/discover" class="blog-tag-pill">Industrial Automation</a>
+                                        <a href="https://theexecutivenarrative.com/discover" class="blog-tag-pill">Supply Chain</a>
+                                        <a href="https://theexecutivenarrative.com/discover" class="blog-tag-pill">Strategy</a>
+                                        <a href="https://theexecutivenarrative.com/discover" class="blog-tag-pill">Robotics</a>
+                                    </div>
+
+            </div>
+
+
+        </div>
+    </div>
+</main>
+
+<div class="blog-toast" id="blogToast" role="status" aria-live="polite"></div>
+
+<script>
+    (function () {
+        var toastEl = document.getElementById('blogToast');
+        var toastTimer = null;
+        function toast(msg) {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toastEl.classList.remove('show');
+            }, 2600);
+        }
+
+        // Share
+        var shareBtn = document.getElementById('blogShareBtn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', function () {
+                var url = location.href;
+                var title = document.title;
+                if (navigator.share) {
+                    navigator.share({ title: title, url: url }).catch(function () {});
+                } else if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(function () {
+                        toast('Link copied to clipboard');
+                    }, function () {
+                        toast(url);
+                    });
+                } else {
+                    toast(url);
+                }
+            });
+        }
+
+
+
+
+    })();
+</script>
+
+<!-- Footer -->
+<style>
+    .ten-footer {
+        --tf-bg: #f7f5f0;
+        --tf-text: var(--tc-neutral-900, #0e0e0f);
+        --tf-muted: var(--tc-neutral-600, #626568);
+        --tf-line: rgba(14, 14, 15, 0.14);
+        --tf-icon-border: rgba(14, 14, 15, 0.28);
+        --tf-gold: #C08000;
+        --tf-glow: #C08000;
+        --tf-dots: #8a6a3a;
+        --tf-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+        position: relative;
+        overflow: hidden;
+        padding: 56px 0 128px;
+        background: var(--tf-bg);
+        color: var(--tf-text);
+    }
+    [data-bs-theme=dark] .ten-footer {
+        --tf-bg: #0a0b0e;
+        --tf-line: rgba(255, 255, 255, 0.13);
+        --tf-icon-border: rgba(255, 255, 255, 0.35);
+        --tf-gold: #ECA410;
+        --tf-glow: #ECA410;
+        --tf-dots: #c9d0dc;
+    }
+    .ten-footer .tf-map {
+        position: absolute;
+        top: -40px;
+        right: -150px;
+        width: 380px;
+        height: 380px;
+        pointer-events: none;
+        -webkit-mask-image: radial-gradient(circle at 45% 42%, #000 30%, transparent 68%);
+                mask-image: radial-gradient(circle at 45% 42%, #000 30%, transparent 68%);
+    }
+    .ten-footer .tf-map svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .ten-footer .tf-map .d0, .ten-footer .tf-map .d1, .ten-footer .tf-map .d2 { fill: none; stroke: var(--tf-dots); stroke-linecap: round; }
+    .ten-footer .tf-map .d0 { stroke-width: 1.2; opacity: 0.2; }
+    .ten-footer .tf-map .d1 { stroke-width: 1.5; opacity: 0.38; }
+    .ten-footer .tf-map .d2 { stroke-width: 1.8; opacity: 0.6; }
+    .ten-footer .tf-map .arc { fill: none; stroke: var(--tf-glow); stroke-width: 0.9; opacity: 0.6; }
+    .ten-footer .tf-map .glow { fill: var(--tf-glow); opacity: 0.22; }
+    .ten-footer .tf-map .node { fill: var(--tf-glow); }
+    .ten-footer .container { position: relative; z-index: 1; }
+    .ten-footer .tf-logo { display: inline-block; }
+    .ten-footer .tf-logo img { display: block; width: 250px; max-width: 70vw; height: auto; }
+    .ten-footer .tf-tagline {
+        margin: 34px 0 10px;
+        font-family: var(--tf-serif);
+        font-weight: 500;
+        font-size: 1.45rem;
+        line-height: 1.25;
+        color: var(--tf-text);
+    }
+    .ten-footer .tf-lede { max-width: 30rem; margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--tf-muted); }
+    .ten-footer .tf-places { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 40px 0 36px; }
+    .ten-footer .tf-place { display: flex; align-items: flex-start; gap: 14px; }
+    .ten-footer .tf-place svg { flex-shrink: 0; width: 24px; height: 24px; margin-top: 2px; }
+    .ten-footer .tf-place svg path, .ten-footer .tf-place svg circle { stroke: var(--tf-text); }
+    .ten-footer .tf-place strong { display: block; font-weight: 400; font-size: 1.05rem; line-height: 1.3; }
+    .ten-footer .tf-place span { display: block; margin-top: 6px; font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--tf-muted); }
+    .ten-footer .tf-rule { height: 1px; border: 0; margin: 0; background: var(--tf-line); opacity: 1; }
+    .ten-footer .tf-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 0; padding: 34px 0; }
+    .ten-footer .tf-col { padding: 0 16px; }
+    .ten-footer .tf-col:nth-child(odd) { padding-left: 0; }
+    .ten-footer .tf-col:nth-child(even) { padding-right: 0; border-left: 1px solid var(--tf-line); }
+    .ten-footer .tf-col h6 { margin: 0 0 18px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tf-muted); }
+    .ten-footer .tf-col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 15px; }
+    .ten-footer .tf-col a { font-size: 1.02rem; color: var(--tf-text); transition: color 0.2s; }
+    .ten-footer .tf-col a:hover { color: var(--tf-gold); }
+    .ten-footer .tf-social a { display: flex; align-items: center; gap: 16px; }
+    .ten-footer .tf-social .ico {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--tf-icon-border);
+        border-radius: 10px;
+    }
+    .ten-footer .tf-social .ico svg { width: 18px; height: 18px; fill: currentColor; }
+    .ten-footer .tf-bottom { display: flex; flex-direction: column; gap: 14px; padding-top: 26px; font-size: 0.9rem; color: var(--tf-muted); }
+    .ten-footer .tf-bottom p { margin: 0; }
+    @media (min-width: 480px) {
+        .ten-footer .tf-places { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0; }
+        .ten-footer .tf-place { padding: 0 14px; border-left: 1px solid var(--tf-line); }
+        .ten-footer .tf-place:first-child { padding-left: 0; border-left: 0; }
+        .ten-footer .tf-place:last-child { padding-right: 0; }
+        .ten-footer .tf-bottom { flex-direction: row; align-items: center; justify-content: space-between; }
+        .ten-footer .tf-bottom p + p { padding-left: 20px; border-left: 1px solid var(--tf-line); text-align: left; }
+    }
+    @media (min-width: 768px) {
+        .ten-footer { padding-bottom: 56px; }
+        .ten-footer .tf-map { top: -60px; right: -40px; width: 560px; height: 560px; }
+        .ten-footer .tf-cols { grid-template-columns: repeat(4, 1fr); gap: 0; }
+        .ten-footer .tf-col:nth-child(odd) { padding-left: 16px; }
+        .ten-footer .tf-col:first-child { padding-left: 0; }
+        .ten-footer .tf-col:nth-child(even) { padding-right: 16px; }
+        .ten-footer .tf-col:last-child { padding-right: 0; }
+        .ten-footer .tf-col + .tf-col { border-left: 1px solid var(--tf-line); }
+    }
+</style>
+<footer class="ten-footer">
+    <div class="tf-map" aria-hidden="true">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <path class="d0" d="M386.0 272.6h0M388.6 265.5h0M389.3 264.4h0M390.9 258.2h0M391.5 257.2h0M392.8 250.9h0M393.5 249.9h0M394.6 243.5h0M395.2 242.5h0M396.0 236.1h0M396.7 235.0h0M397.1 228.6h0M397.8 227.5h0M397.9 221.0h0M398.6 220.0h0M399.1 218.9h0M397.5 214.5h0M398.5 213.5h0M399.2 212.4h0M399.6 211.3h0M397.7 206.9h0M398.7 205.9h0M399.4 204.8h0M399.9 203.7h0M396.4 200.4h0M397.7 199.3h0M398.7 198.3h0M399.4 197.2h0M399.8 196.1h0M396.1 192.8h0M397.4 191.7h0M398.4 190.7h0M399.1 189.6h0M399.5 188.5h0M387.4 189.3h0M389.9 188.3h0M392.0 187.2h0M393.9 186.2h0M395.5 185.2h0M396.7 184.1h0M397.7 183.1h0M398.4 182.0h0M398.9 181.0h0M386.6 181.7h0M389.0 180.7h0M391.1 179.7h0M393.0 178.6h0M394.5 177.6h0M395.8 176.6h0M396.8 175.5h0M397.5 174.5h0M397.9 173.4h0M387.8 173.1h0M390.0 172.1h0M391.8 171.1h0M393.4 170.1h0M394.6 169.0h0M395.6 168.0h0M396.3 166.9h0M396.7 165.9h0M396.8 164.8h0M386.4 165.6h0M388.5 164.6h0M390.3 163.6h0M391.9 162.6h0M393.1 161.5h0M394.1 160.5h0M394.8 159.5h0M395.2 158.4h0M395.3 157.4h0M384.7 158.1h0M386.8 157.1h0M388.6 156.1h0M390.1 155.1h0M391.4 154.1h0M392.3 153.1h0M393.0 152.0h0M393.4 151.0h0M393.5 150.0h0M382.7 150.7h0M384.8 149.7h0M386.6 148.8h0M388.1 147.7h0M389.3 146.7h0M390.3 145.7h0M390.9 144.7h0M391.3 143.7h0M391.5 142.7h0M380.5 143.4h0M382.5 142.4h0M384.3 141.4h0M385.8 140.5h0M387.0 139.5h0M387.9 138.5h0M388.6 137.4h0M389.0 136.4h0M389.1 135.4h0M377.9 136.1h0M379.9 135.2h0M381.7 134.2h0M383.2 133.2h0M384.4 132.3h0M385.3 131.3h0M386.0 130.3h0M386.4 129.3h0M386.5 128.3h0M375.2 129.0h0M377.1 128.0h0M378.8 127.1h0M380.3 126.1h0M381.5 125.2h0M382.4 124.2h0M383.1 123.2h0M383.4 122.2h0M383.5 121.3h0M372.1 121.9h0M374.1 121.0h0M375.7 120.1h0M377.2 119.1h0M378.3 118.2h0M379.2 117.2h0M379.9 116.3h0M380.3 115.3h0M380.4 114.3h0M380.2 113.4h0M368.8 115.0h0M370.7 114.1h0M372.4 113.2h0M373.8 112.2h0M374.9 111.3h0M375.8 110.4h0M376.4 109.4h0M376.8 108.5h0M376.9 107.5h0M376.8 106.6h0M365.3 108.2h0M367.1 107.3h0M368.8 106.4h0M370.1 105.5h0M371.3 104.6h0M372.1 103.7h0M372.7 102.7h0M373.1 101.8h0M373.2 100.9h0M373.1 100.0h0M361.5 101.5h0M363.3 100.6h0M364.9 99.8h0M366.2 98.9h0M367.3 98.0h0M368.2 97.1h0M357.5 95.0h0M359.2 94.1h0M360.8 93.3h0M362.1 92.4h0M354.9 87.8h0M356.4 86.9h0M357.7 86.1h0M353.1 80.0h0M354.1 79.1h0M354.9 78.3h0M355.9 75.8h0M355.7 75.0h0M342.2 77.1h0M345.7 75.6h0M347.1 74.8h0M348.3 74.0h0M349.2 73.2h0M350.0 72.4h0M350.8 70.8h0M350.9 70.0h0M350.8 69.2h0M350.5 68.4h0M337.3 71.2h0M339.1 70.5h0M340.7 69.7h0M342.1 69.0h0M343.2 68.2h0M344.2 67.5h0M344.9 66.7h0M345.4 65.9h0M345.7 65.1h0M345.8 64.4h0M345.7 63.6h0M345.3 62.8h0M332.3 65.5h0M334.0 64.8h0M335.5 64.1h0M336.8 63.4h0M337.9 62.6h0M338.9 61.9h0M339.6 61.2h0M340.1 60.4h0M340.3 59.7h0M340.4 58.9h0M340.3 58.2h0M340.0 57.4h0M327.0 60.0h0M328.7 59.4h0M330.1 58.7h0M331.4 58.0h0M332.5 57.3h0M333.3 56.6h0M334.0 55.8h0M334.5 55.1h0M334.8 54.4h0M334.9 53.7h0M334.7 53.0h0M334.4 52.2h0M333.9 51.5h0M321.6 54.8h0M323.2 54.1h0M324.6 53.4h0M325.8 52.8h0M326.8 52.1h0M327.6 51.4h0M328.3 50.7h0M328.7 50.0h0M329.0 49.4h0M329.1 48.7h0M329.0 48.0h0M328.7 47.3h0M328.2 46.6h0M318.8 48.4h0M320.0 47.8h0M321.0 47.1h0M321.7 46.5h0M322.4 45.8h0M322.8 45.2h0M323.1 44.5h0M323.1 43.9h0M323.0 43.2h0M322.7 42.6h0M322.3 41.9h0M314.9 42.4h0M315.7 41.8h0M316.3 41.2h0M316.7 40.6h0M316.9 39.9h0M317.0 39.3h0M316.9 38.7h0M316.6 38.1h0M316.2 37.4h0M315.6 36.8h0M308.7 37.9h0M309.4 37.3h0M310.0 36.8h0M310.4 36.2h0M310.6 35.6h0M310.7 35.0h0M310.6 34.4h0M310.3 33.8h0M309.9 33.2h0M309.3 32.6h0M95.9 31.5h0M96.1 32.0h0M104.8 36.8h0M106.5 37.4h0M302.4 33.7h0M303.0 33.1h0M303.6 32.6h0M303.9 32.0h0M304.1 31.5h0M304.2 30.9h0M304.1 30.3h0M303.9 29.8h0M303.5 29.2h0M302.9 28.7h0M102.4 27.1h0M102.5 27.6h0M102.7 28.1h0M103.0 28.6h0M103.5 29.1h0M104.2 29.7h0M104.9 30.2h0M105.8 30.7h0M106.9 31.2h0M108.1 31.7h0M109.4 32.2h0M110.9 32.6h0M112.5 33.1h0M295.1 30.2h0M295.8 29.7h0M296.5 29.1h0M297.0 28.6h0M297.3 28.1h0M297.5 27.6h0M297.6 27.1h0M297.5 26.5h0M297.3 26.0h0M296.9 25.5h0M296.4 25.0h0M295.7 24.5h0M109.3 23.0h0M109.2 23.5h0M109.3 24.0h0M109.4 24.5h0M109.8 24.9h0M110.2 25.4h0M110.8 25.9h0M111.5 26.4h0M112.4 26.8h0M113.4 27.3h0M114.5 27.8h0M115.7 28.2h0M117.1 28.7h0M118.5 29.1h0M120.1 29.5h0M288.5 26.4h0M289.2 25.9h0M289.8 25.4h0M290.2 24.9h0M290.6 24.5h0M290.7 24.0h0M290.8 23.5h0M290.7 23.0h0M290.5 22.5h0M290.2 22.0h0M289.7 21.6h0M289.1 21.1h0M116.7 18.8h0M116.4 19.3h0M116.2 19.7h0M116.1 20.2h0M116.2 20.6h0M116.3 21.1h0M116.6 21.5h0M117.1 22.0h0M117.6 22.4h0M118.3 22.8h0M119.0 23.3h0M119.9 23.7h0M121.0 24.1h0M122.1 24.5h0M123.4 25.0h0M124.7 25.4h0M126.2 25.8h0M127.8 26.2h0M282.9 22.0h0M283.4 21.5h0M283.7 21.1h0M283.8 20.6h0M283.9 20.2h0M283.8 19.7h0M283.6 19.3h0M283.3 18.8h0M282.9 18.4h0M282.3 17.9h0M281.6 17.5h0M123.4 16.3h0M123.2 16.7h0M123.1 17.1h0M123.2 17.5h0M123.3 17.9h0M123.6 18.3h0M124.0 18.8h0M124.5 19.2h0M125.1 19.6h0M125.8 20.0h0M126.7 20.4h0M127.6 20.7h0M128.6 21.1h0M129.8 21.5h0M131.0 21.9h0M132.4 22.2h0M133.8 22.6h0M135.4 22.9h0M137.0 23.3h0M276.4 18.3h0M276.7 17.9h0M276.8 17.5h0M276.9 17.1h0M276.8 16.7h0M276.6 16.3h0M276.3 15.9h0M275.9 15.5h0M275.4 15.1h0M274.8 14.7h0M274.0 14.3h0M130.3 14.0h0M130.3 14.3h0M130.3 14.7h0M130.5 15.1h0M130.7 15.4h0M131.1 15.8h0M131.5 16.2h0M132.1 16.6h0M132.7 16.9h0M133.5 17.3h0M134.3 17.6h0M135.3 18.0h0M136.3 18.3h0M137.4 18.7h0M138.7 19.0h0M140.0 19.3h0M141.4 19.6h0M142.9 19.9h0M144.5 20.2h0M146.1 20.5h0M269.7 14.3h0M269.7 14.0h0M269.5 13.6h0M269.2 13.2h0M268.9 12.9h0M268.4 12.5h0M245.1 17.9h0M246.7 17.6h0M235.1 15.5h0M236.7 15.3h0M238.3 15.1h0M239.8 14.9h0M241.2 14.7h0M221.2 13.6h0M222.8 13.5h0M224.4 13.4h0M226.0 13.2h0M227.5 13.1h0M229.0 12.9h0M230.4 12.8h0M231.8 12.6h0M233.1 12.4h0M234.4 12.3h0M235.7 12.1h0M200.0 11.6h0M201.5 11.6h0M203.1 11.6h0M204.6 11.6h0M206.2 11.5h0M207.7 11.5h0M209.2 11.4h0M210.7 11.4h0M212.2 11.3h0M213.6 11.3h0M215.1 11.2h0M216.5 11.1h0M217.9 11.0h0M219.3 10.9h0M220.6 10.8h0M221.9 10.7h0M223.2 10.6h0M224.4 10.4h0M225.6 10.3h0M226.8 10.2h0M227.9 10.0h0" />
+            <path class="d1" d="M195.2 372.1h0M200.0 372.1h0M195.0 368.1h0M200.0 368.1h0M205.0 368.1h0M194.8 363.8h0M200.0 363.8h0M205.2 363.8h0M194.6 359.3h0M200.0 359.3h0M205.4 359.3h0M194.3 354.5h0M200.0 354.5h0M205.7 354.5h0M211.3 354.5h0M194.2 349.5h0M200.0 349.6h0M205.8 349.5h0M211.7 349.5h0M217.5 349.4h0M194.0 344.3h0M200.0 344.4h0M206.0 344.3h0M212.1 344.3h0M218.1 344.2h0M224.0 344.1h0M230.0 344.0h0M236.9 338.3h0M378.5 192.2h0M381.8 191.2h0M384.7 190.3h0M370.5 186.5h0M374.2 185.5h0M377.7 184.6h0M380.9 183.6h0M383.9 182.7h0M365.5 179.8h0M369.4 178.9h0M373.1 178.0h0M376.6 177.0h0M379.8 176.1h0M382.8 175.1h0M385.4 174.1h0M360.0 173.1h0M364.2 172.2h0M368.1 171.3h0M371.8 170.4h0M375.3 169.5h0M378.4 168.5h0M381.4 167.6h0M384.0 166.6h0M358.5 165.5h0M362.7 164.7h0M366.6 163.8h0M370.2 162.9h0M373.7 162.0h0M376.8 161.0h0M379.7 160.1h0M382.3 159.1h0M356.8 158.0h0M360.9 157.2h0M364.8 156.3h0M368.4 155.4h0M371.8 154.5h0M374.9 153.6h0M377.8 152.7h0M380.4 151.7h0M354.9 150.6h0M359.0 149.8h0M362.8 148.9h0M366.3 148.0h0M369.7 147.1h0M372.8 146.2h0M375.6 145.3h0M378.1 144.3h0M352.7 143.3h0M356.7 142.4h0M360.5 141.6h0M364.0 140.7h0M367.3 139.8h0M370.3 138.9h0M373.1 138.0h0M375.7 137.1h0M350.4 136.0h0M354.3 135.2h0M358.0 134.3h0M361.5 133.5h0M364.7 132.6h0M367.7 131.7h0M370.4 130.8h0M372.9 129.9h0M351.6 128.0h0M355.2 127.2h0M358.7 126.4h0M361.8 125.5h0M364.8 124.6h0M367.5 123.7h0M369.9 122.8h0M348.7 121.0h0M352.3 120.2h0M355.6 119.3h0M358.7 118.5h0M361.6 117.6h0M364.3 116.8h0M366.7 115.9h0M349.1 113.2h0M352.4 112.4h0M355.4 111.6h0M358.2 110.8h0M360.8 109.9h0M363.2 109.1h0M82.4 111.4h0M87.2 112.0h0M348.9 105.7h0M351.9 104.9h0M354.6 104.0h0M357.1 103.2h0M359.4 102.4h0M80.9 104.0h0M85.4 104.6h0M90.0 105.2h0M348.1 98.2h0M350.8 97.4h0M353.2 96.6h0M355.5 95.8h0M79.9 96.8h0M84.1 97.4h0M88.5 98.0h0M93.0 98.6h0M97.7 99.1h0M341.2 92.5h0M344.1 91.8h0M79.6 89.7h0M83.4 90.3h0M87.5 90.9h0M91.7 91.5h0M96.1 92.1h0M100.6 92.6h0M337.1 86.2h0M339.9 85.5h0M342.4 84.7h0M344.7 84.0h0M79.8 82.8h0M83.4 83.4h0M87.1 84.0h0M91.1 84.6h0M95.1 85.2h0M99.4 85.7h0M103.8 86.3h0M108.3 86.8h0M332.8 80.1h0M335.4 79.3h0M337.9 78.6h0M340.1 77.9h0M83.9 76.7h0M87.3 77.3h0M91.0 77.9h0M94.8 78.5h0M98.7 79.0h0M102.8 79.5h0M107.1 80.1h0M111.4 80.5h0M116.0 81.0h0M328.2 74.1h0M330.8 73.4h0M333.2 72.7h0M335.4 72.0h0M88.1 70.8h0M91.5 71.4h0M95.0 72.0h0M98.6 72.5h0M102.4 73.0h0M106.4 73.6h0M110.5 74.0h0M114.7 74.5h0M119.1 75.0h0M123.5 75.4h0M128.1 75.8h0M330.4 66.2h0M92.6 65.1h0M95.8 65.7h0M99.2 66.2h0M102.7 66.7h0M106.3 67.2h0M110.1 67.7h0M114.0 68.2h0M118.1 68.7h0M122.3 69.1h0M126.5 69.5h0M130.9 69.9h0M135.4 70.2h0M325.2 60.7h0M94.3 59.0h0M97.2 59.6h0M100.2 60.1h0M103.5 60.7h0M106.8 61.2h0M110.3 61.7h0M114.0 62.1h0M117.7 62.6h0M121.6 63.0h0M125.6 63.4h0M129.7 63.8h0M133.9 64.2h0M138.2 64.5h0M142.6 64.8h0M147.1 65.1h0M151.6 65.4h0M96.5 53.2h0M99.1 53.8h0M101.9 54.3h0M104.9 54.8h0M107.9 55.3h0M111.1 55.8h0M114.5 56.3h0M117.9 56.7h0M121.5 57.1h0M125.2 57.5h0M129.0 57.9h0M132.9 58.3h0M137.0 58.7h0M141.1 59.0h0M145.3 59.3h0M149.5 59.6h0M153.9 59.8h0M158.3 60.1h0M162.8 60.3h0M167.3 60.5h0M101.7 48.2h0M104.2 48.7h0M106.8 49.2h0M109.6 49.7h0M112.5 50.2h0M115.6 50.6h0M118.7 51.1h0M122.0 51.5h0M125.4 51.9h0M128.9 52.3h0M132.6 52.7h0M136.3 53.0h0M140.1 53.4h0M144.0 53.7h0M148.0 53.9h0M152.0 54.2h0M156.2 54.5h0M160.4 54.7h0M164.6 54.9h0M168.9 55.1h0M173.3 55.2h0M177.7 55.3h0M182.1 55.5h0M186.6 55.5h0M191.0 55.6h0M195.5 55.6h0M200.0 55.6h0M204.5 55.6h0M209.0 55.6h0M213.4 55.5h0M217.9 55.5h0M222.3 55.3h0M102.6 42.4h0M104.7 42.9h0M107.0 43.4h0M109.3 43.9h0M111.8 44.3h0M114.5 44.8h0M117.2 45.3h0M120.1 45.7h0M123.1 46.1h0M126.2 46.5h0M129.5 46.9h0M132.8 47.3h0M136.2 47.6h0M139.7 48.0h0M143.3 48.3h0M147.0 48.6h0M150.8 48.8h0M154.6 49.1h0M158.5 49.3h0M162.5 49.5h0M166.5 49.7h0M170.6 49.9h0M174.7 50.0h0M178.9 50.2h0M183.1 50.3h0M187.3 50.3h0M191.5 50.4h0M195.8 50.4h0M200.0 50.4h0M204.2 50.4h0M208.5 50.4h0M212.7 50.3h0M216.9 50.3h0M221.1 50.2h0M108.3 37.8h0M110.3 38.3h0M112.4 38.8h0M114.6 39.3h0M117.0 39.7h0M119.5 40.2h0M122.1 40.6h0M124.8 41.0h0M127.6 41.4h0M130.5 41.8h0M133.6 42.1h0M136.7 42.5h0M139.9 42.8h0M143.2 43.1h0M146.6 43.4h0M150.1 43.7h0M153.7 43.9h0M157.3 44.2h0M161.0 44.4h0M164.7 44.6h0M168.5 44.8h0M172.3 44.9h0M176.2 45.1h0M180.1 45.2h0M184.1 45.3h0M188.0 45.4h0M192.0 45.4h0M196.0 45.4h0M200.0 45.5h0M204.0 45.4h0M208.0 45.4h0M212.0 45.4h0M215.9 45.3h0M114.2 33.6h0M116.0 34.0h0M118.0 34.5h0M120.1 34.9h0M122.3 35.3h0M124.6 35.7h0M127.0 36.1h0M129.6 36.5h0M132.2 36.9h0M135.0 37.2h0M137.8 37.6h0M140.7 37.9h0M143.8 38.2h0M146.9 38.5h0M150.0 38.8h0M153.3 39.0h0M156.6 39.3h0M160.0 39.5h0M163.4 39.7h0M166.9 39.9h0M170.5 40.1h0M174.1 40.2h0M177.7 40.3h0M181.4 40.4h0M185.1 40.5h0M188.8 40.6h0M192.5 40.7h0M196.3 40.7h0M200.0 40.7h0M203.7 40.7h0M207.5 40.7h0M246.7 39.0h0M121.8 30.0h0M123.7 30.4h0M125.6 30.8h0M127.7 31.2h0M129.8 31.6h0M132.1 31.9h0M134.5 32.3h0M136.9 32.6h0M139.5 33.0h0M142.1 33.3h0M144.9 33.6h0M147.7 33.9h0M150.5 34.1h0M153.5 34.4h0M156.5 34.6h0M159.6 34.9h0M162.8 35.1h0M166.0 35.2h0M169.2 35.4h0M172.5 35.6h0M175.9 35.7h0M179.3 35.8h0M182.7 35.9h0M186.1 36.0h0M189.6 36.1h0M193.0 36.1h0M196.5 36.2h0M200.0 36.2h0M237.2 35.1h0M240.4 34.9h0M243.5 34.6h0M246.5 34.4h0M249.5 34.1h0M252.3 33.9h0M129.5 26.5h0M131.3 26.9h0M133.2 27.3h0M135.2 27.6h0M137.3 28.0h0M139.5 28.3h0M141.7 28.6h0M144.1 28.9h0M146.5 29.2h0M149.0 29.5h0M151.6 29.8h0M154.3 30.0h0M157.0 30.2h0M159.8 30.5h0M162.7 30.7h0M165.6 30.9h0M168.6 31.0h0M171.6 31.2h0M174.6 31.3h0M177.7 31.5h0M180.8 31.6h0M184.0 31.7h0M187.2 31.7h0M190.4 31.8h0M228.4 31.2h0M231.4 31.0h0M234.4 30.9h0M237.3 30.7h0M240.2 30.5h0M243.0 30.2h0M245.7 30.0h0M248.4 29.8h0M251.0 29.5h0M253.5 29.2h0M138.8 23.6h0M140.6 23.9h0M142.5 24.3h0M144.5 24.6h0M146.6 24.8h0M148.8 25.1h0M151.0 25.4h0M153.3 25.7h0M155.7 25.9h0M158.1 26.1h0M160.6 26.3h0M163.2 26.5h0M165.8 26.7h0M168.5 26.9h0M171.2 27.1h0M174.0 27.2h0M176.8 27.4h0M179.6 27.5h0M182.4 27.6h0M185.3 27.7h0M223.2 27.4h0M226.0 27.2h0M228.8 27.1h0M231.5 26.9h0M234.2 26.7h0M236.8 26.5h0M239.4 26.3h0M241.9 26.1h0M244.3 25.9h0M246.7 25.7h0M249.0 25.4h0M251.2 25.1h0M253.4 24.8h0M255.5 24.6h0M147.9 20.8h0M149.7 21.1h0M151.6 21.3h0M153.5 21.6h0M155.6 21.8h0M157.7 22.1h0M159.8 22.3h0M162.0 22.5h0M164.3 22.7h0M166.6 22.9h0M169.0 23.1h0M171.4 23.2h0M173.9 23.4h0M176.4 23.5h0M178.9 23.6h0M218.5 23.7h0M221.1 23.6h0M223.6 23.5h0M226.1 23.4h0M228.6 23.2h0M231.0 23.1h0M233.4 22.9h0M235.7 22.7h0M238.0 22.5h0M240.2 22.3h0M242.3 22.1h0M244.4 21.8h0M246.5 21.6h0M248.4 21.3h0M250.3 21.1h0M252.1 20.8h0M172.2 19.6h0M216.6 20.2h0M218.9 20.1h0M221.2 20.0h0M223.4 19.9h0M225.6 19.8h0M227.8 19.6h0M229.9 19.5h0M232.0 19.3h0M234.0 19.1h0M236.0 19.0h0M237.9 18.8h0M239.8 18.6h0M241.6 18.3h0M243.4 18.1h0M212.6 17.1h0M214.6 17.0h0M216.7 16.9h0M218.7 16.8h0M220.7 16.7h0M222.6 16.6h0M224.5 16.5h0M226.4 16.4h0M228.2 16.2h0M230.0 16.1h0M231.8 15.9h0M233.5 15.7h0M205.5 14.3h0M207.3 14.2h0M209.1 14.2h0M210.9 14.1h0M212.7 14.1h0M214.4 14.0h0M216.2 13.9h0M217.9 13.8h0M219.6 13.7h0" />
+            <path class="d2" d="M200.0 338.9h0M206.2 338.9h0M212.4 338.9h0M218.6 338.8h0M224.8 338.7h0M230.9 338.5h0M200.0 333.3h0M206.4 333.3h0M212.8 333.2h0M219.1 333.2h0M225.4 333.0h0M231.7 332.9h0M238.0 332.7h0M244.1 332.5h0M200.0 327.5h0M206.5 327.5h0M213.1 327.4h0M219.6 327.3h0M226.1 327.2h0M232.5 327.0h0M238.9 326.9h0M245.2 326.6h0M251.5 326.4h0M200.0 321.5h0M206.7 321.5h0M213.4 321.4h0M220.0 321.3h0M226.7 321.2h0M233.2 321.0h0M239.8 320.8h0M246.3 320.6h0M252.7 320.3h0M259.0 320.0h0M200.0 315.3h0M206.8 315.3h0M213.6 315.2h0M220.4 315.1h0M227.2 315.0h0M233.9 314.8h0M240.6 314.6h0M247.2 314.4h0M253.8 314.1h0M260.3 313.8h0M200.0 308.9h0M207.0 308.9h0M213.9 308.9h0M220.8 308.8h0M227.7 308.6h0M234.6 308.5h0M241.4 308.3h0M248.1 308.0h0M254.8 307.7h0M261.4 307.4h0M267.9 307.1h0M200.0 302.4h0M207.1 302.4h0M214.1 302.3h0M221.2 302.2h0M228.2 302.1h0M235.2 301.9h0M242.1 301.7h0M249.0 301.5h0M255.7 301.2h0M262.5 300.9h0M269.1 300.5h0M275.6 300.2h0M282.0 299.7h0M200.0 295.7h0M207.2 295.7h0M214.4 295.7h0M221.5 295.6h0M228.6 295.4h0M235.7 295.3h0M242.8 295.0h0M249.7 294.8h0M256.6 294.5h0M263.4 294.2h0M270.1 293.8h0M276.7 293.4h0M283.2 293.0h0M289.6 292.6h0M200.0 288.9h0M207.3 288.9h0M214.6 288.8h0M221.8 288.8h0M229.0 288.6h0M236.2 288.4h0M243.3 288.2h0M250.4 288.0h0M257.4 287.7h0M264.3 287.4h0M271.1 287.0h0M277.8 286.6h0M284.4 286.2h0M290.8 285.7h0M192.6 282.0h0M200.0 282.0h0M207.4 282.0h0M214.7 281.9h0M222.1 281.8h0M229.4 281.7h0M236.6 281.5h0M243.9 281.3h0M251.0 281.0h0M258.1 280.7h0M265.1 280.4h0M271.9 280.0h0M278.7 279.6h0M285.4 279.2h0M291.9 278.7h0M185.1 274.8h0M192.6 274.9h0M200.0 274.9h0M207.4 274.9h0M214.9 274.8h0M222.3 274.7h0M229.7 274.6h0M237.0 274.4h0M244.3 274.2h0M251.5 274.0h0M258.7 273.7h0M265.7 273.3h0M272.7 273.0h0M279.5 272.5h0M286.3 272.1h0M292.9 271.6h0M299.4 271.1h0M177.5 267.6h0M185.0 267.7h0M192.5 267.7h0M200.0 267.7h0M207.5 267.7h0M215.0 267.7h0M222.5 267.6h0M230.0 267.4h0M237.4 267.2h0M244.7 267.0h0M252.0 266.8h0M259.2 266.5h0M266.3 266.1h0M273.3 265.8h0M280.3 265.4h0M287.0 264.9h0M293.7 264.4h0M300.2 263.9h0M306.6 263.4h0M177.3 260.3h0M184.9 260.4h0M192.4 260.5h0M200.0 260.5h0M207.6 260.5h0M215.1 260.4h0M222.7 260.3h0M230.2 260.2h0M237.6 260.0h0M245.0 259.7h0M252.4 259.5h0M259.6 259.2h0M266.8 258.9h0M273.9 258.5h0M280.8 258.1h0M287.7 257.6h0M294.4 257.1h0M301.0 256.6h0M307.4 256.0h0M169.7 252.8h0M177.2 252.9h0M184.8 253.0h0M192.4 253.1h0M200.0 253.1h0M207.6 253.1h0M215.2 253.0h0M222.8 252.9h0M230.3 252.8h0M237.8 252.6h0M245.3 252.4h0M252.7 252.1h0M260.0 251.8h0M267.2 251.5h0M274.3 251.1h0M281.3 250.7h0M288.2 250.2h0M294.9 249.7h0M301.6 249.2h0M308.0 248.7h0M169.5 245.3h0M177.1 245.5h0M184.7 245.6h0M192.4 245.6h0M200.0 245.7h0M207.6 245.6h0M215.3 245.6h0M222.9 245.5h0M230.5 245.3h0M238.0 245.2h0M245.5 244.9h0M252.9 244.7h0M260.2 244.4h0M267.5 244.0h0M274.6 243.7h0M281.6 243.2h0M288.6 242.8h0M295.3 242.3h0M302.0 241.8h0M308.5 241.2h0M169.4 237.8h0M177.0 238.0h0M184.7 238.1h0M192.3 238.1h0M200.0 238.2h0M207.7 238.1h0M215.3 238.1h0M223.0 238.0h0M230.6 237.8h0M238.1 237.7h0M245.6 237.4h0M253.0 237.2h0M260.4 236.9h0M267.7 236.5h0M274.8 236.1h0M281.9 235.7h0M288.8 235.3h0M295.6 234.8h0M169.4 230.3h0M177.0 230.4h0M184.7 230.5h0M192.3 230.6h0M200.0 230.6h0M207.7 230.6h0M215.3 230.5h0M223.0 230.4h0M230.6 230.3h0M238.2 230.1h0M245.7 229.9h0M253.1 229.6h0M260.5 229.3h0M267.7 229.0h0M274.9 228.6h0M169.4 222.7h0M177.0 222.8h0M184.7 222.9h0M192.3 223.0h0M200.0 223.0h0M207.7 223.0h0M215.3 222.9h0M223.0 222.8h0M230.6 222.7h0M238.2 222.5h0M245.7 222.3h0M253.1 222.0h0M260.5 221.7h0M177.1 215.2h0M184.7 215.3h0M192.3 215.3h0M200.0 215.3h0M207.7 215.3h0M215.3 215.3h0M222.9 215.2h0M230.5 215.0h0M238.1 214.8h0M245.6 214.6h0M253.0 214.3h0M260.4 214.0h0M177.1 207.5h0M184.7 207.6h0M192.4 207.7h0M200.0 207.7h0M207.6 207.7h0M215.3 207.6h0M222.9 207.5h0M230.4 207.4h0M238.0 207.2h0M245.4 206.9h0M252.8 206.7h0M162.2 199.5h0M169.7 199.7h0M177.2 199.8h0M184.8 199.9h0M192.4 200.0h0M200.0 200.0h0M207.6 200.0h0M215.2 199.9h0M222.8 199.8h0M230.3 199.7h0M237.8 199.5h0M155.1 191.6h0M184.9 192.2h0M192.4 192.3h0M200.0 192.3h0M207.6 192.3h0M215.1 192.2h0M222.6 192.1h0M140.9 183.4h0M148.1 183.7h0M134.4 175.4h0M141.5 175.8h0M114.9 166.6h0M121.5 167.1h0M128.3 167.5h0M135.1 167.8h0M103.2 158.1h0M109.5 158.6h0M115.9 159.1h0M142.8 160.6h0M92.5 149.6h0M98.4 150.1h0M104.5 150.7h0M110.7 151.2h0M88.5 141.6h0M94.2 142.2h0M100.0 142.8h0M106.0 143.3h0M112.1 143.8h0M85.0 133.8h0M90.4 134.4h0M96.0 134.9h0M101.8 135.5h0M107.6 136.0h0M113.7 136.5h0M82.1 126.0h0M87.2 126.6h0M92.5 127.2h0M98.0 127.8h0M103.6 128.3h0M109.4 128.8h0M115.3 129.2h0M121.3 129.7h0M127.5 130.1h0M166.2 131.8h0M84.6 118.9h0M89.6 119.5h0M94.8 120.1h0M100.2 120.7h0M105.7 121.2h0M111.3 121.7h0M117.1 122.1h0M123.0 122.6h0M129.0 123.0h0M135.1 123.3h0M141.3 123.7h0M147.6 124.0h0M154.0 124.2h0M160.4 124.4h0M167.0 124.6h0M92.1 112.6h0M97.2 113.2h0M102.4 113.7h0M107.8 114.2h0M113.3 114.7h0M119.0 115.1h0M124.8 115.6h0M130.6 115.9h0M136.6 116.3h0M142.7 116.6h0M148.8 116.9h0M155.1 117.2h0M161.4 117.4h0M167.7 117.6h0M174.1 117.7h0M94.8 105.8h0M99.8 106.4h0M104.9 106.9h0M110.1 107.4h0M115.5 107.8h0M121.0 108.3h0M126.6 108.7h0M132.4 109.1h0M138.2 109.4h0M144.1 109.7h0M150.1 110.0h0M156.2 110.2h0M162.3 110.5h0M168.5 110.7h0M174.8 110.8h0M181.0 110.9h0M102.5 99.7h0M107.4 100.2h0M112.6 100.7h0M117.8 101.1h0M123.1 101.5h0M128.6 101.9h0M134.2 102.3h0M139.9 102.6h0M145.6 102.9h0M151.5 103.2h0M157.4 103.5h0M163.3 103.7h0M169.4 103.9h0M175.4 104.0h0M181.5 104.1h0M105.3 93.1h0M110.2 93.6h0M115.1 94.1h0M120.2 94.5h0M125.4 94.9h0M130.7 95.3h0M136.1 95.7h0M141.6 96.0h0M147.2 96.3h0M152.9 96.6h0M158.6 96.8h0M164.4 97.0h0M170.3 97.2h0M176.2 97.3h0M182.1 97.4h0M188.0 97.5h0M113.0 87.2h0M117.8 87.7h0M122.7 88.1h0M127.7 88.5h0M132.9 88.9h0M138.1 89.2h0M143.5 89.5h0M148.9 89.8h0M154.4 90.1h0M159.9 90.3h0M165.5 90.5h0M171.2 90.7h0M176.9 90.8h0M182.7 90.9h0M188.4 91.0h0M194.2 91.1h0M120.6 81.4h0M125.3 81.9h0M130.2 82.2h0M135.2 82.6h0M140.2 82.9h0M145.4 83.2h0M150.6 83.5h0M155.9 83.8h0M161.3 84.0h0M166.7 84.2h0M172.2 84.3h0M177.7 84.5h0M183.2 84.6h0M188.8 84.7h0M194.4 84.7h0M200.0 84.7h0M132.8 76.1h0M137.6 76.5h0M142.4 76.8h0M147.4 77.1h0M152.4 77.4h0M157.5 77.6h0M162.7 77.8h0M167.9 78.0h0M173.2 78.2h0M178.5 78.3h0M183.9 78.4h0M189.2 78.5h0M194.6 78.5h0M200.0 78.5h0M205.4 78.5h0M210.8 78.5h0M140.0 70.6h0M144.7 70.9h0M149.5 71.1h0M154.3 71.4h0M159.2 71.6h0M164.2 71.8h0M169.2 72.0h0M174.3 72.2h0M179.4 72.3h0M184.5 72.4h0M189.7 72.5h0M194.8 72.5h0M200.0 72.5h0M205.2 72.5h0M210.3 72.5h0M215.5 72.4h0M156.3 65.6h0M161.0 65.9h0M165.7 66.0h0M170.5 66.2h0M175.4 66.4h0M180.3 66.5h0M185.2 66.6h0M190.1 66.6h0M195.0 66.7h0M200.0 66.7h0M205.0 66.7h0M209.9 66.6h0M214.8 66.6h0M219.7 66.5h0M224.6 66.4h0M171.9 60.6h0M176.5 60.8h0M181.2 60.9h0M185.8 61.0h0M190.6 61.0h0M195.3 61.1h0M200.0 61.1h0M204.7 61.1h0M209.4 61.0h0M214.2 61.0h0M218.8 60.9h0M223.5 60.8h0M228.1 60.6h0" />
+            <path class="arc" d="M189.4 91.9Q139.7 110.8 108.5 157.2" />
+            <path class="arc" d="M189.4 91.9Q261.4 51.6 316.9 51.0" />
+            <path class="arc" d="M108.5 157.2Q132.8 180.0 186.1 211.4" />
+            <path class="arc" d="M186.1 211.4Q238.7 274.8 272.8 302.4" />
+            <circle class="glow" cx="189.4" cy="91.9" r="6" /><circle class="node" cx="189.4" cy="91.9" r="2.2" />
+            <circle class="glow" cx="108.5" cy="157.2" r="6" /><circle class="node" cx="108.5" cy="157.2" r="2.2" />
+            <circle class="glow" cx="272.8" cy="302.4" r="6" /><circle class="node" cx="272.8" cy="302.4" r="2.2" />
+            <circle class="glow" cx="186.1" cy="211.4" r="6" /><circle class="node" cx="186.1" cy="211.4" r="2.2" />
+            <circle class="glow" cx="234.2" cy="334.9" r="6" /><circle class="node" cx="234.2" cy="334.9" r="2.2" />
+            <circle class="glow" cx="76.8" cy="104.7" r="6" /><circle class="node" cx="76.8" cy="104.7" r="2.2" />
+            <circle class="glow" cx="316.9" cy="51.0" r="6" /><circle class="node" cx="316.9" cy="51.0" r="2.2" />
+        </svg>
+    </div>
+    <div class="container">
+        <a class="tf-logo" href="../index.html"><img class="ten-logo ten-logo--light" src="../assets/imgs/brand/ten-logo.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"><img class="ten-logo ten-logo--dark" src="../assets/imgs/brand/ten-logo-white.png" width="856" height="160" alt="TEN &ndash; The Executive Narrative"></a>
+        <p class="tf-tagline">Executive intelligence for decision makers.</p>
+        <p class="tf-lede">Curated analysis, sharp perspectives and practical insights for leaders who build what&rsquo;s next.</p>
+        <div class="tf-places">
+                        <div class="tf-place">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.800 12 21 12 21z" stroke-width="1.5" stroke-linejoin="round" /><circle cx="12" cy="9.500" r="2.500" stroke-width="1.5" /></svg>
+                <div><strong>New Jersey, US</strong><span>Headquarters</span></div>
+            </div>
+                        <div class="tf-place">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.800 12 21 12 21z" stroke-width="1.5" stroke-linejoin="round" /><circle cx="12" cy="9.500" r="2.500" stroke-width="1.5" /></svg>
+                <div><strong>Riyadh, Saudi Arabia</strong><span>Regional office</span></div>
+            </div>
+                        <div class="tf-place">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.800 12 21 12 21z" stroke-width="1.5" stroke-linejoin="round" /><circle cx="12" cy="9.500" r="2.500" stroke-width="1.5" /></svg>
+                <div><strong>Mumbai, India</strong><span>Delivery center</span></div>
+            </div>
+                    </div>
+        <hr class="tf-rule">
+        <div class="tf-cols">
+            <div class="tf-col">
+                <h6>Content</h6>
+                <ul>
+                    <li><a href="../brief.html">Brief</a></li>
+                    <li><a href="https://theexecutivenarrative.com/room">Room</a></li>
+                    <li><a href="https://theexecutivenarrative.com/discover">Discover</a></li>
+                </ul>
+            </div>
+            <div class="tf-col">
+                <h6>Company</h6>
+                <ul>
+                    <li><a href="https://theexecutivenarrative.com/about">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="https://theexecutivenarrative.com/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="tf-col">
+                <h6>Legal</h6>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="../terms.html">Terms of Use</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Editorial Policy</a></li>
+                </ul>
+            </div>
+            <div class="tf-col tf-social">
+                <h6>Connect</h6>
+                <ul>
+                    <li><a href="#"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h3.500v11H4zM5.750 3.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.300v1.600c.5-.9 1.700-1.900 3.500-1.900 3.600 0 4.200 2.400 4.200 5.400V20h-3.500v-5.200c0-1.300 0-2.900-1.800-2.900s-2.100 1.400-2.100 2.800V20H10z" /></svg></span>LinkedIn</a></li>
+                    <li><a href="#"><span class="ico"><svg viewBox="0 0 24 24"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z" /></svg></span>X</a></li>
+                    <li><a href="#"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z" transform="translate(1.500 0) scale(.92)" /></svg></span>Facebook</a></li>
+                    <li><a href="#"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 8.200c-.2-.9-.9-1.600-1.800-1.800C18.600 6 12 6 12 6s-6.600 0-8.200.4C2.900 6.600 2.200 7.300 2 8.200 1.600 9.800 1.600 12 1.600 12s0 2.200.4 3.800c.2.9.9 1.600 1.800 1.800C5.400 18 12 18 12 18s6.600 0 8.200-.4c.9-.2 1.600-.9 1.800-1.800.4-1.600.4-3.800.4-3.800s0-2.200-.4-3.800zM10 15V9l5.200 3z" /></svg></span>YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="tf-rule">
+        <div class="tf-bottom">
+            <p>&copy; 2026 The Executive Narrative. All rights reserved.</p>
+            <p>A global perspective<br>for a more informed tomorrow.</p>
+        </div>
+    </div>
+</footer>
+    <!-- Scroll top -->
+    <div class="btn-scroll-top">
+        <svg class="progress-square svg-content" width="100%" height="100%" viewBox="0 0 40 40">
+            <path d="M20 1a19 19 0 1 1 0 38 19 19 0 0 1 0-38" />
+        </svg>
+    </div>
+
+    <!-- Libs JS -->
+    <script src="../assets/js/vendors/jquery-3.7.1.min.js"></script>
+    <script src="../assets/js/vendors/swiper-bundle.min.js"></script>
+    <script src="../assets/js/vendors/aos.js"></script>
+    <script src="../assets/js/vendors/wow.min.js"></script>
+    <script src="../assets/js/vendors/headhesive.min.js"></script>
+    <script src="../assets/js/ten-header.js"></script>
+    <script src="../assets/js/vendors/jquery.magnific-popup.min.js"></script>
+    <script src="../assets/js/vendors/gsap.min.js"></script>
+    <script src="../assets/js/vendors/ScrollToPlugin.min.js"></script>
+    <script src="../assets/js/vendors/ScrollTrigger.min.js"></script>
+    <script src="../assets/js/vendors/Splitetext.js"></script>
+    <script src="../assets/js/vendors/howler.min.js"></script>
+    <script src="../assets/js/vendors/jquery.carouselTicker.min.js"></script>
+    <script src="../assets/js/vendors/jquery.odometer.min.js"></script>
+    <script src="../assets/js/vendors/jquery.appear.js"></script>
+    <script src="../assets/js/vendors/color-modes.js"></script>
+
+    <!-- Template JS -->
+    <script src="../assets/js/gsap-custom.js"></script>
+    <script src="../assets/js/vendors/image-hover-effects.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/ten-saved.js"></script>
+    <script src="../assets/js/ten-player.js"></script>
+</body>
+
+
+</html>

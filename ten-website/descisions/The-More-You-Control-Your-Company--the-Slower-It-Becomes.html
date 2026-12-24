@@ -1463,10 +1463,10 @@
                         </button>
                     </div>
                     <div class="blog-banner-tools">
-                        <label class="ten-pick ten-read" hidden>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name">Brief</span><svg class="ten-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
-                            <select class="ten-pick-select" aria-label="What to read"><option value="headline">Headline</option><option value="brief">Brief</option><option value="full">Full article</option></select>
-                        </label>
+                        <button type="button" class="ten-pick ten-read" data-names="Headline|Brief|Full article" title="Change what is read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name"><span class="ten-sr">Read: </span><span class="ten-pick-mode">Brief</span></span><span class="ten-pick-steps" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </button>
+                        <button type="button" class="ten-voice" title="Voice" aria-label="Voice" aria-haspopup="menu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"/><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"/><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"/></svg></button>
                     </div>
                     <button type="button" class="blog-play-btn" id="blogPlayBtn" aria-label="Listen to this article" hidden>
                         <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.8l9.7-6.4c.6-.4.6-1.2 0-1.6L9.6 4.8C8.9 4.3 8 4.8 8 5.6Z"/></svg>
@@ -1713,7 +1713,7 @@
                 <h6>Legal</h6>
                 <ul>
                     <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="../terms.html">Terms of Use</a></li>
                     <li><a href="#">Cookie Policy</a></li>
                     <li><a href="#">Editorial Policy</a></li>
                 </ul>

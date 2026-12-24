@@ -4,8 +4,9 @@
    the photo. On phones it sits just above the tab bar.
    One queue plays at a time. A page hands it a queue with window.tenPlayer.play(items, options) and hears back
    which item is playing (onIndex), how far through it is (onProgress), play/pause (onState) and the end (onStop).
-   Banners (section photo, article cover) carry the play button and a picker for what to read (.ten-read: just the
-   headline, the brief, or the full story, fetched from its page). Section pages read
+   Banners (section photo, article cover) carry the play button, a button that steps through what to read
+   (.ten-read: just the headline, the brief, or the full story, fetched from its page) and the voice menu (.ten-voice).
+   The bar has the same read button in place of a close button; it goes when the queue ends or is pulled down. Section pages read
    every story on the page; articles read themselves. The bar's save button keeps what is playing in Saved.
    Nothing shows where the browser cannot speak. */
 (function () {
@@ -22,19 +23,51 @@
     }
 
     var voices = synth.getVoices();
-    if (synth.addEventListener) synth.addEventListener('voiceschanged', function () { voices = synth.getVoices(); });
-    // Stories alternate a female and a male voice where the browser has them
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', function () { voices = synth.getVoices(); paintVoices(); });
+
+    /* ---- the narrator's voice: "Automatic" (stories alternate a female and a male voice where the browser has
+       them), or one voice the reader picks from the banner's face button, kept on this device for every page ---- */
+    var VKEY = 'ten:voice';
+    var chosen = '';
+    try { chosen = localStorage.getItem(VKEY) || ''; } catch (e) {}
+    var NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/i;
+    var REGION = { GB: 'UK', US: 'US', IN: 'India', AU: 'Australia', IE: 'Ireland', ZA: 'South Africa', CA: 'Canada', NZ: 'New Zealand', SG: 'Singapore' };
+    function picked() {
+        if (!chosen) return null;
+        for (var k = 0; k < voices.length; k++) { if (voices[k].name === chosen) return voices[k]; }
+        return null;
+    }
     function voiceFor(i) {
+        var mine = picked();
+        if (mine) return mine;
         var want = i % 2 === 0 ? 'Google UK English Female' : 'Google UK English Male';
         for (var k = 0; k < voices.length; k++) { if (voices[k].name === want) return voices[k]; }
         return null;
+    }
+    // A voice's name as people read it: "Zira (US)", "UK English Female", "Daniel (UK)"
+    function voiceName(v, n) {
+        var s = v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*\((Natural|Enhanced|Premium)\)/ig, '')
+            .replace(/\s+Online\b/i, '').replace(/\s*[-\u2013]\s*English\b.*$/i, '').trim();
+        if (!s || /^(english|en[-_])|x-|_/i.test(s)) s = 'Voice ' + n;
+        var r = REGION[(v.lang.split(/[-_]/)[1] || '').toUpperCase()];
+        return r && s.indexOf(r) === -1 ? s + ' (' + r + ')' : s;
+    }
+    function english() {
+        var seen = {}, out = [];
+        voices.forEach(function (v) {
+            if (!/^en([-_]|$)/i.test(v.lang) || NOVELTY.test(v.name)) return;
+            var name = voiceName(v, out.length + 1);
+            if (seen[name]) return;
+            seen[name] = 1;
+            out.push({ v: v, name: name });
+        });
+        return out;
     }
 
     var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">';
     var ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.8l9.7-6.4c.6-.4.6-1.2 0-1.6L9.6 4.8C8.9 4.3 8 4.8 8 5.6Z"/></svg>';
     var ICON_PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>';
     var ICON_NEXT = SVG + '<path d="M6 6.2v11.6c0 .8.9 1.2 1.5.8l8.2-5.8c.5-.4.5-1.2 0-1.6L7.5 5.4C6.9 5 6 5.4 6 6.2Z"/><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/></svg>';
-    var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
     var ICON_SAVE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 6.5c0-1.1.9-2 2-2h6.5c1.1 0 2 .9 2 2v13L12 15l-5.25 4.5v-13Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
     /* ---- the bar ---- */
@@ -49,7 +82,7 @@
         '<button type="button" class="ten-player-btn ten-player-toggle" aria-label="Pause">' + ICON_PLAY + ICON_PAUSE + '</button>' +
         '<button type="button" class="ten-player-btn ten-player-next" aria-label="Next story">' + ICON_NEXT + '</button>' +
         '<button type="button" class="ten-player-btn ten-player-save" aria-label="Save story" aria-pressed="false" hidden>' + ICON_SAVE + '</button>' +
-        '<button type="button" class="ten-player-btn ten-player-close" aria-label="Stop and close">' + ICON_CLOSE + '</button>' +
+        '<button type="button" class="ten-player-read" title="Change what is read"><span class="ten-player-read-name"></span><span class="ten-pick-steps" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
         '<span class="ten-player-track" aria-hidden="true"><span class="ten-player-fill"></span></span>' +
         '<span class="ten-sr" aria-live="polite"></span>';
     document.body.appendChild(bar);
@@ -275,35 +308,216 @@
 
     toggleBtn.addEventListener('click', api.toggle);
     bar.querySelector('.ten-player-next').addEventListener('click', api.next);
-    bar.querySelector('.ten-player-close').addEventListener('click', api.stop);
+    bar.querySelector('.ten-player-read').addEventListener('click', function () { cycleRead(); });
+    // No close button: the bar goes when the last story ends, or when it is pulled down (or Escape is pressed in it)
+    var pull = null;
+    bar.addEventListener('pointerdown', function (e) {
+        if (e.button > 0 || e.target.closest('button')) return;
+        pull = { y: e.clientY, id: e.pointerId };
+        bar.classList.add('is-pulling');
+        try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    bar.addEventListener('pointermove', function (e) {
+        if (!pull || e.pointerId !== pull.id) return;
+        bar.style.transform = 'translate(-50%, ' + Math.max(0, e.clientY - pull.y) + 'px)';
+    });
+    function letGo(e) {
+        if (!pull || e.pointerId !== pull.id) return;
+        var dy = e.clientY - pull.y;
+        pull = null;
+        bar.classList.remove('is-pulling');
+        bar.style.transform = '';
+        // a drag that began on the headline does not also open the story
+        if (Math.abs(dy) > 8) {
+            bar.addEventListener('click', swallow, true);
+            setTimeout(function () { bar.removeEventListener('click', swallow, true); }, 0);
+        }
+        if (e.type === 'pointerup' && dy > 36) api.stop();
+    }
+    function swallow(e) { e.preventDefault(); e.stopPropagation(); }
+    bar.addEventListener('pointerup', letGo);
+    bar.addEventListener('pointercancel', letGo);
+    bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') api.stop(); });
     window.addEventListener('pagehide', function () { synth.cancel(); });
 
     /* ---- what the play button reads: just the headline, the brief (headline and standfirst) or the full story.
        The reader picks it on the banner (.ten-read); the choice is kept on this device for every page. ---- */
-    var RKEY = 'ten:read';
+    var RKEY = 'ten:read', MODES = ['headline', 'brief', 'full'], kept = '', readFallback = 'brief';
+    var NAMES = { headline: 'Headline', brief: 'Brief', full: 'Full' };
     function readMode(fallback) {
-        var m = '';
-        try { m = localStorage.getItem(RKEY) || ''; } catch (e) {}
-        return /^(headline|brief|full)$/.test(m) ? m : fallback;
+        var m = kept;
+        try { m = localStorage.getItem(RKEY) || m; } catch (e) {}
+        return MODES.indexOf(m) > -1 ? m : (fallback || readFallback);
     }
-    function wireRead(fallback, onChange) {
-        Array.prototype.forEach.call(document.querySelectorAll('.ten-read'), function (box) {
-            var sel = box.querySelector('select'), shown = box.querySelector('.ten-pick-name');
-            if (!sel) return;
-            var paint = function () {
-                sel.value = readMode(fallback);
-                var o = sel.options[sel.selectedIndex];
-                if (shown && o) shown.textContent = o.textContent;
-            };
-            paint();
-            sel.addEventListener('change', function () {
-                try { localStorage.setItem(RKEY, sel.value); } catch (e) {}
-                paint();
-                onChange(sel.value);
-            });
-            box.hidden = false;
+    // Every read button shows the setting: its name and three dots, the one that is on long and gold
+    function paintRead(fresh) {
+        var m = readMode();
+        Array.prototype.forEach.call(document.querySelectorAll('.ten-read, .ten-player-read'), function (btn) {
+            var names = btn.classList.contains('ten-player-read') ? [NAMES.headline, NAMES.brief, NAMES.full]
+                : (btn.getAttribute('data-names') || 'Headlines|Brief|Full stories').split('|');
+            var shown = btn.querySelector('.ten-pick-mode, .ten-player-read-name');
+            var name = names[MODES.indexOf(m)] || '';
+            btn.setAttribute('data-mode', m);
+            if (btn.classList.contains('ten-player-read')) btn.setAttribute('aria-label', 'Read: ' + name + '. Change what is read');
+            if (shown) {
+                shown.textContent = name;
+                if (fresh) { shown.classList.remove('is-new'); void shown.offsetWidth; shown.classList.add('is-new'); }
+            }
         });
     }
+    // A new setting is heard at once: what is playing starts its story again, read the new way
+    function setRead(m) {
+        kept = m;
+        try { localStorage.setItem(RKEY, m); } catch (e) {}
+        paintRead(true);
+        announce('Read: ' + NAMES[m]);
+        if (state === 'idle') return;
+        if (opts.onMode) { opts.onMode(m); return; }
+        var stories = queue.filter(function (it) { return it.story; });
+        if (stories.length) { stories.forEach(function (it) { storyText(it, m); }); speak(Math.max(0, at)); }
+    }
+    function cycleRead() { setRead(MODES[(MODES.indexOf(readMode()) + 1) % MODES.length]); }
+    function wireRead(fallback) {
+        readFallback = fallback;
+        Array.prototype.forEach.call(document.querySelectorAll('.ten-read'), function (btn) {
+            btn.addEventListener('click', cycleRead);
+            btn.hidden = false;
+        });
+        paintRead(false);
+    }
+    // A story in a queue (a card on the home page or a section page): its headline, its brief (headline and
+    // standfirst, the card's data-say) or the whole story, fetched from its page when its turn comes
+    function storyText(item, mode) {
+        item.text = null;
+        item.load = null;
+        if (mode === 'headline') item.text = sentence(item.title);
+        else if (mode === 'brief') item.text = item.say || sentence(item.title);
+        else {
+            var asked = null;
+            item.load = function () {
+                asked = asked || fetch(item.url, { credentials: 'same-origin' }).then(function (r) {
+                    if (!r.ok) throw new Error(String(r.status));
+                    return r.text();
+                }).then(function (html) {
+                    var parts = storyParts(new DOMParser().parseFromString(html, 'text/html')).parts;
+                    return parts.map(function (p) { return p.text; }).join(' ');
+                });
+                return asked;
+            };
+        }
+        return item;
+    }
+    api.story = function (o) {
+        var item = { story: true, title: clean(o.title), say: o.say || '', url: o.url || '', img: o.img || '', kind: o.kind || '' };
+        return storyText(item, readMode());
+    };
+    api.readMode = function () { return readMode(); };
+
+    // Said once by a screen reader when the reading changes
+    var said = document.createElement('div');
+    said.className = 'ten-sr';
+    said.setAttribute('aria-live', 'polite');
+    document.body.appendChild(said);
+    function announce(s) { said.textContent = ''; setTimeout(function () { said.textContent = s; }, 60); }
+    paintRead(false);
+
+    /* ---- the voice menu: the face button on a banner opens a short themed list, Automatic and the device's
+       English voices; it closes on a choice, Escape, a tap elsewhere or a scroll ---- */
+    var faces = Array.prototype.slice.call(document.querySelectorAll('.ten-voice'));
+    var ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var menu = null, menuFor = null;
+    function paintVoices() {
+        if (!faces) return;
+        var list = english(), mine = picked(), label = 'Voice: Automatic';
+        list.forEach(function (x) { if (mine && x.v.name === mine.name) label = 'Voice: ' + x.name; });
+        faces.forEach(function (b) {
+            b.hidden = list.length < 2;
+            b.setAttribute('aria-label', label);
+            b.title = label;
+        });
+    }
+    function closeMenu(back) {
+        if (!menu) return;
+        var btn = menuFor;
+        menu.parentNode.removeChild(menu);
+        menu = menuFor = null;
+        btn.setAttribute('aria-expanded', 'false');
+        document.removeEventListener('pointerdown', outside, true);
+        window.removeEventListener('scroll', drop, true);
+        window.removeEventListener('resize', drop);
+        if (back) btn.focus();
+    }
+    function outside(e) { if (menu && !menu.contains(e.target) && !menuFor.contains(e.target)) closeMenu(false); }
+    function drop() { closeMenu(false); }
+    function choose(name) {
+        chosen = name;
+        try { if (chosen) localStorage.setItem(VKEY, chosen); else localStorage.removeItem(VKEY); } catch (e) {}
+        paintVoices();
+        closeMenu(true);
+        // heard at once: what is playing starts again in the new voice
+        if (state === 'playing') speak(at);
+    }
+    function openMenu(btn) {
+        var list = english(), mine = picked();
+        menu = document.createElement('div');
+        menu.className = 'ten-voice-menu';
+        menu.setAttribute('role', 'menu');
+        menu.setAttribute('aria-label', 'Voice');
+        var head = document.createElement('p');
+        head.className = 'ten-voice-head';
+        head.setAttribute('aria-hidden', 'true');
+        head.textContent = 'Voice';
+        menu.appendChild(head);
+        [{ v: null, name: 'Automatic' }].concat(list).forEach(function (x) {
+            var on = x.v ? !!(mine && mine.name === x.v.name) : !mine;
+            var opt = document.createElement('button');
+            opt.type = 'button';
+            opt.className = 'ten-voice-opt';
+            opt.setAttribute('role', 'menuitemradio');
+            opt.setAttribute('aria-checked', on ? 'true' : 'false');
+            opt.tabIndex = -1;
+            opt.innerHTML = '<span></span>' + ICON_CHECK;
+            opt.firstChild.textContent = x.name;
+            opt.addEventListener('click', function () { choose(x.v ? x.v.name : ''); });
+            menu.appendChild(opt);
+        });
+        document.body.appendChild(menu);
+        menuFor = btn;
+        btn.setAttribute('aria-expanded', 'true');
+        // below the button, or above it when there is more room there; kept inside the screen
+        var r = btn.getBoundingClientRect(), w = menu.offsetWidth, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+        var below = vh - r.bottom - 12, above = r.top - 12, up = below < 220 && above > below;
+        menu.style.maxHeight = Math.max(160, Math.min(440, up ? above : below) - 8) + 'px';
+        menu.style.left = Math.max(12, Math.min(r.left, vw - w - 12)) + 'px';
+        if (up) { menu.style.bottom = (vh - r.top + 8) + 'px'; menu.classList.add('is-up'); } else menu.style.top = (r.bottom + 8) + 'px';
+        var opts = Array.prototype.slice.call(menu.querySelectorAll('.ten-voice-opt'));
+        var start = opts.filter(function (o) { return o.getAttribute('aria-checked') === 'true'; })[0] || opts[0];
+        start.focus();
+        if (start.scrollIntoView) start.scrollIntoView({ block: 'nearest' });
+        menu.addEventListener('keydown', function (e) {
+            var k = opts.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') { e.preventDefault(); opts[(k + 1) % opts.length].focus(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); opts[(k - 1 + opts.length) % opts.length].focus(); }
+            else if (e.key === 'Home') { e.preventDefault(); opts[0].focus(); }
+            else if (e.key === 'End') { e.preventDefault(); opts[opts.length - 1].focus(); }
+            else if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+            else if (e.key === 'Tab') closeMenu(false);
+        });
+        setTimeout(function () {
+            if (!menu) return;
+            document.addEventListener('pointerdown', outside, true);
+            window.addEventListener('scroll', drop, true);
+            window.addEventListener('resize', drop);
+        }, 0);
+    }
+    faces.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var mine = menuFor === btn;
+            closeMenu(false);
+            if (!mine) openMenu(btn);
+        });
+    });
+    paintVoices();
 
     var clean = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
     var sentence = function (s) { s = clean(s); return s && !/[.!?:"'\u201d\u2019)]$/.test(s) ? s + '.' : s; };
@@ -342,31 +556,14 @@
         var paintBtn = paintPlay(playBtn, playBtn.getAttribute('aria-label') || 'Play');
         var cards = Array.prototype.slice.call(document.querySelectorAll('.ten-tgrid .ten-tcard'));
         if (!cards.length) playBtn.hidden = true;
-        var sectionItems = function (mode) {
+        var sectionItems = function () {
             return cards.map(function (card) {
                 var a = card.querySelector('.ten-title a'), img = card.querySelector('img');
-                var t = a ? clean(a.textContent) : '';
-                var item = { title: t, url: a ? a.href : '', img: img ? (img.currentSrc || img.src) : '', kind: name };
-                if (mode === 'headline') item.text = sentence(t);
-                else if (mode === 'brief') item.text = card.getAttribute('data-say') || sentence(t);
-                else {
-                    var asked = null;
-                    item.load = function () {
-                        asked = asked || fetch(item.url, { credentials: 'same-origin' }).then(function (r) {
-                            if (!r.ok) throw new Error(String(r.status));
-                            return r.text();
-                        }).then(function (html) {
-                            var parts = storyParts(new DOMParser().parseFromString(html, 'text/html')).parts;
-                            return parts.map(function (p) { return p.text; }).join(' ');
-                        });
-                        return asked;
-                    };
-                }
-                return item;
+                return api.story({ title: a ? a.textContent : '', say: card.getAttribute('data-say'), url: a ? a.href : '', img: img ? (img.currentSrc || img.src) : '', kind: name });
             });
         };
         var playSection = function (from) {
-            api.play(sectionItems(readMode('brief')), {
+            api.play(sectionItems(), {
                 owner: playBtn,
                 label: name,
                 start: from || 0,
@@ -379,8 +576,7 @@
             if (api.owner() === playBtn) { api.toggle(); return; }
             playSection(0);
         });
-        // a new choice while it plays: the same story starts again, read the new way
-        wireRead('brief', function () { if (api.owner() === playBtn) playSection(Math.max(0, at)); });
+        wireRead('brief');
         paintBtn('idle');
     }
 
@@ -401,13 +597,13 @@
             });
         };
         var playArticle = function () {
-            api.play(articleItems(readMode('full')), { owner: listenBtn, onState: paintListen, onStop: function () { paintListen('idle'); } });
+            api.play(articleItems(readMode('full')), { owner: listenBtn, onState: paintListen, onStop: function () { paintListen('idle'); }, onMode: function () { playArticle(); } });
         };
         listenBtn.addEventListener('click', function () {
             if (api.owner() === listenBtn) { api.toggle(); return; }
             playArticle();
         });
-        wireRead('full', function () { if (api.owner() === listenBtn) playArticle(); });
+        wireRead('full');
         paintListen('idle');
         listenBtn.hidden = false;
     }

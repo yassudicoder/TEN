@@ -56,14 +56,22 @@ a.ten-pill:hover { color: var(--ten-ink); background: var(--ten-line); }
 .ten-save:hover { border-color: var(--ten-muted); color: var(--ten-ink); }
 .ten-save[aria-pressed="true"] { border-color: var(--ten-gold); background: var(--ten-gold); color: var(--ten-on-gold); }
 .ten-save[aria-pressed="true"] path { fill: currentColor; }
-/* Bookmark sitting on a card's photo (every story card): clear glass with a white mark, gold once saved */
+/* Bookmark sitting on a card's photo (every story card): frosted glass like the card's arrow (a light sheen, a white
+   hairline, the photo blurred through it; black glass in dark mode), gold once saved */
 .ten-save--img {
     position: absolute; top: 12px; right: 12px; z-index: 3; width: 34px; height: 34px; margin: 0; border-radius: 50%;
-    border-color: rgba(255, 255, 255, 0.28); background: var(--ten-tint); color: #fff;
-    -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+    border-color: rgba(255, 255, 255, 0.6); background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.46) 100%);
+    color: var(--ten-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 16, 38, 0.18);
+    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
 }
-.ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.5); background: var(--ten-tint-hover); color: #fff; }
-.ten-save--img[aria-pressed="true"] { border-color: transparent; }
+.ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.92); color: var(--ten-ink); }
+[data-bs-theme=dark] .ten-save--img {
+    border-color: rgba(255, 255, 255, 0.16); background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%), rgba(17, 17, 17, 0.62);
+    color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+[data-bs-theme=dark] .ten-save--img:not([aria-pressed="true"]):hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(17, 17, 17, 0.8); color: #fff; }
+.ten-save--img[aria-pressed="true"],
+[data-bs-theme=dark] .ten-save--img[aria-pressed="true"] { border-color: transparent; background: var(--ten-gold); color: var(--ten-on-gold); }
 .ten-save--img:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 .ten-hero a:focus-visible, .ten-sec a:focus-visible, .ten-sec button:focus-visible, .ten-hero button:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 
@@ -118,6 +126,17 @@ a.ten-pill:hover { color: var(--ten-ink); background: var(--ten-line); }
 }
 a.ten-pill--img { transition: background-color 0.2s, border-color 0.2s; }
 a.ten-pill--img:hover { border-color: rgba(255, 255, 255, 0.5); background: var(--ten-tint-hover); color: #fff; }
+/* The arrow in the notch: frosted glass (the hero panel's blur and hairline, a light sheen from the top left and a
+   highlight along its top edge) instead of a solid white disc. Same place, size and gold hover as before. */
+.ten-tcard .ten-arrow {
+    border: 1px solid var(--ten-line); background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.5) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 16, 38, 0.06), 0 8px 20px rgba(0, 16, 38, 0.1);
+}
+[data-bs-theme=dark] .ten-tcard .ten-arrow { border-color: rgba(255, 255, 255, 0.12); background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%), rgba(17, 17, 17, 0.72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.35); }
+.ten-tcard:hover .ten-arrow,
+.ten-tcard.is-speaking .ten-arrow,
+.ten-tcard .ten-arrow:focus-visible { border-color: transparent; background: var(--ten-gold); color: var(--ten-on-gold); }
 /* A card headline: 16px on phones, 17px on wider screens, the same as the Brief's headlines */
 .ten-tcard-title { margin-top: 14px; font-size: 1rem; line-height: 1.32; -webkit-line-clamp: 3; }
 @media (min-width: 992px) { .ten-tcard-title { font-size: 1.0625rem; } }

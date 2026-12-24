@@ -1092,10 +1092,10 @@
                 <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
                 <div class="cat-hero-bar">
                     <div class="cat-hero-picks">
-                        <label class="ten-pick ten-read" hidden>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name">Brief</span><svg class="ten-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
-                            <select class="ten-pick-select" aria-label="What to read"><option value="headline">Headlines</option><option value="brief">Brief</option><option value="full">Full stories</option></select>
-                        </label>
+                        <button type="button" class="ten-pick ten-read" data-names="Headlines|Brief|Full stories" title="Change what is read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name"><span class="ten-sr">Read: </span><span class="ten-pick-mode">Brief</span></span><span class="ten-pick-steps" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </button>
+                        <button type="button" class="ten-voice" title="Voice" aria-label="Voice" aria-haspopup="menu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"/><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"/><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"/></svg></button>
                     </div>
                     <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Listen to Brief">
                         <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
@@ -1254,14 +1254,68 @@
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="brief/South-Korea-Weighs--22.3B-Texas-Gas-Plant-to-Power-AI-Demand.html">South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure.">
+            <article class="ten-card ten-tcard" data-say="TCS Unit and Partners Commit Up to $7.4B to Build India’s AI Infrastructure. HyperVault, the data center venture of Tata Consultancy Services, has secured land in Hyderabad for an AI campus of up to one gigawatt, with up to ₹70,000 crore of planned investment.">
                 <div class="ten-tcard-media">
-                    <a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_181__h_220_w_320.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">5 min read</span>
-                    <button type="button" class="ten-save ten-save--img" data-url="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" data-title="TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure" data-kind="Brief" aria-pressed="false" aria-label="Save: TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                    <div class="ten-notch"><a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" class="ten-arrow" aria-label="Read: TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                    <a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_181__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" data-title="TCS Unit and Partners Commit Up to $7.4B to Build India’s AI Infrastructure" data-kind="Brief" aria-pressed="false" aria-label="Save: TCS Unit and Partners Commit Up to $7.4B to Build India’s AI Infrastructure"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html" class="ten-arrow" aria-label="Read: TCS Unit and Partners Commit Up to $7.4B to Build India’s AI Infrastructure"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
-                <h2 class="ten-title ten-tcard-title"><a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html">TCS Unit Commits Up to $7.4B to Build India’s AI Infrastructure</a></h2>
+                <h2 class="ten-title ten-tcard-title"><a href="brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html">TCS Unit and Partners Commit Up to $7.4B to Build India’s AI Infrastructure</a></h2>
+            </article>
+            <article class="ten-card ten-tcard" data-say="GCC Captures Larger Share of Global Investment as Qatar FDI Surges. Qatar’s inflows rose 559% to $3 billion in 2025 as the Gulf region’s share of global foreign direct investment reached 6%, up from 1% in 2015.">
+                <div class="ten-tcard-media">
+                    <a href="brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_174__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html" data-title="GCC Captures Larger Share of Global Investment as Qatar FDI Surges" data-kind="Brief" aria-pressed="false" aria-label="Save: GCC Captures Larger Share of Global Investment as Qatar FDI Surges"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html" class="ten-arrow" aria-label="Read: GCC Captures Larger Share of Global Investment as Qatar FDI Surges"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                </div>
+                <h2 class="ten-title ten-tcard-title"><a href="brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html">GCC Captures Larger Share of Global Investment as Qatar FDI Surges</a></h2>
+            </article>
+            <article class="ten-card ten-tcard" data-say="Global Scramble for Gas Assets Drives Dealmaking to a Decade High. Energy companies and traders are competing for long-term control of gas supply, and U.S. LNG projects have become a prime destination for their capital.">
+                <div class="ten-tcard-media">
+                    <a href="brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_173__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html" data-title="Global Scramble for Gas Assets Drives Dealmaking to a Decade High" data-kind="Brief" aria-pressed="false" aria-label="Save: Global Scramble for Gas Assets Drives Dealmaking to a Decade High"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html" class="ten-arrow" aria-label="Read: Global Scramble for Gas Assets Drives Dealmaking to a Decade High"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                </div>
+                <h2 class="ten-title ten-tcard-title"><a href="brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html">Global Scramble for Gas Assets Drives Dealmaking to a Decade High</a></h2>
+            </article>
+            <article class="ten-card ten-tcard" data-say="Saudi Capital Expands Into European Leisure With €6 Billion Paris Project. Qiddiya will finance three theme parks near Cergy-Pontoise, carrying the kingdom’s push to diversify beyond oil into international leisure.">
+                <div class="ten-tcard-media">
+                    <a href="brief/Saudi-Capital-Expands-Into-European-Leisure-With--6-Billion-Paris-Project.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_169__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Saudi-Capital-Expands-Into-European-Leisure-With--6-Billion-Paris-Project.html" data-title="Saudi Capital Expands Into European Leisure With €6 Billion Paris Project" data-kind="Brief" aria-pressed="false" aria-label="Save: Saudi Capital Expands Into European Leisure With €6 Billion Paris Project"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="brief/Saudi-Capital-Expands-Into-European-Leisure-With--6-Billion-Paris-Project.html" class="ten-arrow" aria-label="Read: Saudi Capital Expands Into European Leisure With €6 Billion Paris Project"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                </div>
+                <h2 class="ten-title ten-tcard-title"><a href="brief/Saudi-Capital-Expands-Into-European-Leisure-With--6-Billion-Paris-Project.html">Saudi Capital Expands Into European Leisure With €6 Billion Paris Project</a></h2>
+            </article>
+            <article class="ten-card ten-tcard" data-say="Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate. Contract awards have topped SR111.3 billion since January, and July’s projects are due for completion between 2028 and 2030.">
+                <div class="ten-tcard-media">
+                    <a href="brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_171__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html" data-title="Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate" data-kind="Brief" aria-pressed="false" aria-label="Save: Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html" class="ten-arrow" aria-label="Read: Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                </div>
+                <h2 class="ten-title ten-tcard-title"><a href="brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html">Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate</a></h2>
+            </article>
+            <article class="ten-card ten-tcard" data-say="UAE and Lebanon Revive Business Council as Economic Ties Accelerate. The chambers of commerce of the two countries have relaunched a council first set up in 2008, building on non-oil trade that reached $4.2 billion in 2025.">
+                <div class="ten-tcard-media">
+                    <a href="brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_172__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html" data-title="UAE and Lebanon Revive Business Council as Economic Ties Accelerate" data-kind="Brief" aria-pressed="false" aria-label="Save: UAE and Lebanon Revive Business Council as Economic Ties Accelerate"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html" class="ten-arrow" aria-label="Read: UAE and Lebanon Revive Business Council as Economic Ties Accelerate"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                </div>
+                <h2 class="ten-title ten-tcard-title"><a href="brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html">UAE and Lebanon Revive Business Council as Economic Ties Accelerate</a></h2>
+            </article>
+            <article class="ten-card ten-tcard" data-say="Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets. The operator is moving its towers and passive infrastructure into a dedicated subsidiary to support network growth and raise the value of those assets.">
+                <div class="ten-tcard-media">
+                    <a href="brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/uploads/PROD_IMG_175__h_600_w_900.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html" data-title="Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets" data-kind="Brief" aria-pressed="false" aria-label="Save: Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html" class="ten-arrow" aria-label="Read: Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                </div>
+                <h2 class="ten-title ten-tcard-title"><a href="brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html">Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets</a></h2>
             </article>
         </section>
 
@@ -1524,7 +1578,7 @@
                 <h6>Legal</h6>
                 <ul>
                     <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
                     <li><a href="#">Cookie Policy</a></li>
                     <li><a href="#">Editorial Policy</a></li>
                 </ul>

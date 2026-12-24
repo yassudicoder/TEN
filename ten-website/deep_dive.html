@@ -1092,10 +1092,10 @@
                 <p class="cat-subtitle">Ideas, frameworks and perspectives for what’s next.</p>
                 <div class="cat-hero-bar">
                     <div class="cat-hero-picks">
-                        <label class="ten-pick ten-read" hidden>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name">Brief</span><svg class="ten-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
-                            <select class="ten-pick-select" aria-label="What to read"><option value="headline">Headlines</option><option value="brief">Brief</option><option value="full">Full stories</option></select>
-                        </label>
+                        <button type="button" class="ten-pick ten-read" data-names="Headlines|Brief|Full stories" title="Change what is read" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 11h16M4 15.5h10M4 20h6"/></svg><span class="ten-pick-name"><span class="ten-sr">Read: </span><span class="ten-pick-mode">Brief</span></span><span class="ten-pick-steps" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </button>
+                        <button type="button" class="ten-voice" title="Voice" aria-label="Voice" aria-haspopup="menu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20"/><path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"/><path d="M17 15a3.5 3.5 0 0 0-.025-4.975"/></svg></button>
                     </div>
                     <button type="button" class="cat-banner-play-btn" id="catHeroPlayBtn" aria-label="Listen to Deep Dive">
                         <svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true">
@@ -1110,109 +1110,109 @@
 
         <!-- Stories, as the home page's Thinking cards -->
         <section class="ten-tgrid" aria-label="Stories">
-            <article class="ten-card ten-tcard" data-say="Zoho: The Bootstrapped SaaS Engine Powering Millions.">
+            <article class="ten-card ten-tcard" data-say="Zoho: The Bootstrapped SaaS Engine Powering Millions. Zoho has built a business-software group with more than a million paying customers without outside capital, by making its own products and infrastructure and paying for growth from its profits.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/65-sm.jpg" alt="" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/65.jpg" alt="" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html" data-title="Zoho: The Bootstrapped SaaS Engine Powering Millions" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Zoho: The Bootstrapped SaaS Engine Powering Millions"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html" class="ten-arrow" aria-label="Read: Zoho: The Bootstrapped SaaS Engine Powering Millions"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Zoho--The-Bootstrapped-SaaS-Engine-Powering-Millions.html">Zoho: The Bootstrapped SaaS Engine Powering Millions</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Kitopi: Reengineering the Cloud Kitchen OS.">
+            <article class="ten-card ten-tcard" data-say="Kitopi: Reengineering the Cloud Kitchen OS. Kitopi began by cooking for other restaurant brands on its own kitchen software. It now owns and franchises brands, a shift that brought the Dubai company to a profitability milestone in early 2026.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/64-sm.jpg" alt="" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/64.jpg" alt="" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html" data-title="Kitopi: Reengineering the Cloud Kitchen OS" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Kitopi: Reengineering the Cloud Kitchen OS"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html" class="ten-arrow" aria-label="Read: Kitopi: Reengineering the Cloud Kitchen OS"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Kitopi--Reengineering-the-Cloud-Kitchen-OS.html">Kitopi: Reengineering the Cloud Kitchen OS</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Ather Energy: Why Ather Chose Quality Over Speed.">
+            <article class="ten-card ten-tcard" data-say="Ather Energy: Why Ather Chose Quality Over Speed. Ather Energy spent years designing its own scooter hardware and software while several rivals faded. In the quarter to September 2026 the approach delivered its first net profit.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/62-sm.jpg" alt="" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/62.jpg" alt="" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html" data-title="Ather Energy: Why Ather Chose Quality Over Speed" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Ather Energy: Why Ather Chose Quality Over Speed"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html" class="ten-arrow" aria-label="Read: Ather Energy: Why Ather Chose Quality Over Speed"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Ather-Energy--Why-Ather-Chose-Quality-Over-Speed.html">Ather Energy: Why Ather Chose Quality Over Speed</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Moniepoint: The Fintech Quietly Transforming African Commerce.">
+            <article class="ten-card ten-tcard" data-say="Moniepoint: The Fintech Quietly Transforming African Commerce. Moniepoint built Nigeria’s largest merchant-payments network by putting card terminals and bank accounts into small shops. Its next test is turning that reach into lending and growth beyond Nigeria.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/60-sm.jpg" alt="" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/60.jpg" alt="" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">4 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html" data-title="Moniepoint: The Fintech Quietly Transforming African Commerce" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Moniepoint: The Fintech Quietly Transforming African Commerce"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html" class="ten-arrow" aria-label="Read: Moniepoint: The Fintech Quietly Transforming African Commerce"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Moniepoint--The-Fintech-Quietly-Transforming-African-Commerce.html">Moniepoint: The Fintech Quietly Transforming African Commerce</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Nubank: How Nubank Built the World&#x27;s Largest Digital Bank.">
+            <article class="ten-card ten-tcard" data-say="Nubank: How Nubank Built One of the World’s Largest Digital Banks. Nubank turned a no-fee credit card into one of the world’s largest digital banks by running at a fraction of an incumbent’s cost and lending to people the big banks had passed over.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/59-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
-                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" data-title="Nubank: How Nubank Built the World&#039;s Largest Digital Bank" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Nubank: How Nubank Built the World&#039;s Largest Digital Bank"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                    <div class="ten-notch"><a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" class="ten-arrow" aria-label="Read: Nubank: How Nubank Built the World&#039;s Largest Digital Bank"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                    <a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/59.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" data-title="Nubank: How Nubank Built One of the World’s Largest Digital Banks" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Nubank: How Nubank Built One of the World’s Largest Digital Banks"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html" class="ten-arrow" aria-label="Read: Nubank: How Nubank Built One of the World’s Largest Digital Banks"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
-                <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html">Nubank: How Nubank Built the World&#039;s Largest Digital Bank</a></h2>
+                <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Nubank--How-Nubank-Built-the-World-s-Largest-Digital-Bank.html">Nubank: How Nubank Built One of the World’s Largest Digital Banks</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="DEWA: How Dubai Built One of the World&#x27;s Most Efficient Utilities.">
+            <article class="ten-card ten-tcard" data-say="DEWA: How Dubai Built One of the World&#x27;s Most Efficient Utilities. Dubai’s utility loses less power in its wires and less time to outages than almost any other, because it runs the whole system from plant to meter and keeps investing in an automated grid.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/58-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/58.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html" data-title="DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html" class="ten-arrow" aria-label="Read: DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/DEWA--How-Dubai-Built-One-of-the-World-s-Most-Efficient-Utilities.html">DEWA: How Dubai Built One of the World&#039;s Most Efficient Utilities</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="E Ink: The Company Behind Millions of Screens You&#x27;ve Never Heard Of.">
+            <article class="ten-card ten-tcard" data-say="E Ink: The Company Behind Millions of Screens You&#x27;ve Never Heard Of. E Ink supplies the electronic ink inside e-readers and digital shelf labels. By owning that technology instead of fighting in the crowded panel business, it has built a small, highly profitable franchise.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/56-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/56.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html" data-title="E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html" class="ten-arrow" aria-label="Read: E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/E-Ink--The-Company-Behind-Millions-of-Screens-You-ve-Never-Heard-Of.html">E Ink: The Company Behind Millions of Screens You&#039;ve Never Heard Of</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility.">
+            <article class="ten-card ten-tcard" data-say="ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility. ADNOC Distribution still earns most of its money from fuel. It is using record profits to turn its stations into hubs for food, services and charging, ahead of a slow shift to electric cars.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/55-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/55.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" data-title="ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" class="ten-arrow" aria-label="Read: ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html">ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Wise: Changing the Rules of Cross-Border Banking.">
+            <article class="ten-card ten-tcard" data-say="Wise: Changing the Rules of Cross-Border Banking. Wise built a $2.5 billion revenue business by showing customers the mid-market exchange rate and a visible fee, then cutting that fee as it grew. Its harder test now is compliance.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Wise--Changing-the-Rules-of-Cross-Border-Banking.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/52-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Wise--Changing-the-Rules-of-Cross-Border-Banking.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/52.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Wise--Changing-the-Rules-of-Cross-Border-Banking.html" data-title="Wise: Changing the Rules of Cross-Border Banking" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Wise: Changing the Rules of Cross-Border Banking"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Wise--Changing-the-Rules-of-Cross-Border-Banking.html" class="ten-arrow" aria-label="Read: Wise: Changing the Rules of Cross-Border Banking"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Wise--Changing-the-Rules-of-Cross-Border-Banking.html">Wise: Changing the Rules of Cross-Border Banking</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Affle 3i: The Indian AI Company Few Global CEOs Know.">
+            <article class="ten-card ten-tcard" data-say="Affle 3i: The Indian AI Company Few Global CEOs Know. Affle 3i gets paid only when someone installs an app, signs up or buys. The model, honed in emerging markets, supports a profitable ad-tech group now pushing harder into the United States.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Affle-3i--The-Indian-AI-Company-Few-Global-CEOs-Know.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/51-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Affle-3i--The-Indian-AI-Company-Few-Global-CEOs-Know.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/51.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Affle-3i--The-Indian-AI-Company-Few-Global-CEOs-Know.html" data-title="Affle 3i: The Indian AI Company Few Global CEOs Know" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Affle 3i: The Indian AI Company Few Global CEOs Know"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Affle-3i--The-Indian-AI-Company-Few-Global-CEOs-Know.html" class="ten-arrow" aria-label="Read: Affle 3i: The Indian AI Company Few Global CEOs Know"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Affle-3i--The-Indian-AI-Company-Few-Global-CEOs-Know.html">Affle 3i: The Indian AI Company Few Global CEOs Know</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Careem: Building More Than Uber for the Middle East.">
+            <article class="ten-card ten-tcard" data-say="Careem: Building More Than Uber for the Middle East. Careem won Middle Eastern riders by fitting ride-hailing to local habits, sold to Uber for $3.1 billion, then set out to build an everything app. That second act is proving costly.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Careem--Building-More-Than-Uber-for-the-Middle-East.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/50-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Careem--Building-More-Than-Uber-for-the-Middle-East.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/50.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">4 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Careem--Building-More-Than-Uber-for-the-Middle-East.html" data-title="Careem: Building More Than Uber for the Middle East" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Careem: Building More Than Uber for the Middle East"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Careem--Building-More-Than-Uber-for-the-Middle-East.html" class="ten-arrow" aria-label="Read: Careem: Building More Than Uber for the Middle East"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Careem--Building-More-Than-Uber-for-the-Middle-East.html">Careem: Building More Than Uber for the Middle East</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Bayut / Dubizzle Group: Digitizing an Entire Marketplace.">
+            <article class="ten-card ten-tcard" data-say="Bayut / Dubizzle Group: Digitizing an Entire Marketplace. Dubizzle Group brought property and general classifieds under one owner and turned agents and dealers into annual subscribers. The model is highly profitable, and heavily tied to the UAE.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Bayut---Dubizzle-Group--Digitizing-an-Entire-Marketplace.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/57-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Bayut---Dubizzle-Group--Digitizing-an-Entire-Marketplace.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/57.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">4 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Bayut---Dubizzle-Group--Digitizing-an-Entire-Marketplace.html" data-title="Bayut / Dubizzle Group: Digitizing an Entire Marketplace" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Bayut / Dubizzle Group: Digitizing an Entire Marketplace"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Bayut---Dubizzle-Group--Digitizing-an-Entire-Marketplace.html" class="ten-arrow" aria-label="Read: Bayut / Dubizzle Group: Digitizing an Entire Marketplace"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
@@ -1227,41 +1227,50 @@
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Zerodha--India-s-Largest-Broker-Broke-Every-Startup-Rule.html">Zerodha: India&#039;s Largest Broker Broke Every Startup Rule</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="ServiceNow: The Quiet Giant Running Global Enterprises.">
+            <article class="ten-card ten-tcard" data-say="ServiceNow: The Quiet Giant Running Global Enterprises. ServiceNow built a business with $13.3 billion of revenue in 2025 by routing work between systems that big organizations already own. AI agents now test how durable that position is.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/ServiceNow--The-Quiet-Giant-Running-Global-Enterprises.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/47-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/ServiceNow--The-Quiet-Giant-Running-Global-Enterprises.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/47.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/ServiceNow--The-Quiet-Giant-Running-Global-Enterprises.html" data-title="ServiceNow: The Quiet Giant Running Global Enterprises" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: ServiceNow: The Quiet Giant Running Global Enterprises"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/ServiceNow--The-Quiet-Giant-Running-Global-Enterprises.html" class="ten-arrow" aria-label="Read: ServiceNow: The Quiet Giant Running Global Enterprises"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/ServiceNow--The-Quiet-Giant-Running-Global-Enterprises.html">ServiceNow: The Quiet Giant Running Global Enterprises</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Datadog: Building a Moat on CTO Pain.">
+            <article class="ten-card ten-tcard" data-say="Datadog: Building a Moat on CTO Pain. Datadog turned the sprawl of cloud computing into a single, metered view of a company’s systems. Its growth now depends on selling more products to engineers who already rely on it.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Datadog--Building-a-Moat-on-CTO-Pain.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/39-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Datadog--Building-a-Moat-on-CTO-Pain.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/39.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Datadog--Building-a-Moat-on-CTO-Pain.html" data-title="Datadog: Building a Moat on CTO Pain" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Datadog: Building a Moat on CTO Pain"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Datadog--Building-a-Moat-on-CTO-Pain.html" class="ten-arrow" aria-label="Read: Datadog: Building a Moat on CTO Pain"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Datadog--Building-a-Moat-on-CTO-Pain.html">Datadog: Building a Moat on CTO Pain</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Building the Middle East&#x27;s Logistics Backbone.">
+            <article class="ten-card ten-tcard" data-say="Building the Middle East&#x27;s Logistics Backbone. Talabat has built a delivery network of about 189,000 riders across eight Middle Eastern markets. Its next test is whether that network can carry groceries profitably while well-funded rivals arrive.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Building-the-Middle-East-s-Logistics-Backbone.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/38-sm.jpg" alt="" loading="lazy" decoding="async"></a>
-                    <span class="ten-pill ten-pill--img">3 min read</span>
+                    <a href="deep_dive/Building-the-Middle-East-s-Logistics-Backbone.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/38.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Building-the-Middle-East-s-Logistics-Backbone.html" data-title="Building the Middle East&#039;s Logistics Backbone" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Building the Middle East&#039;s Logistics Backbone"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Building-the-Middle-East-s-Logistics-Backbone.html" class="ten-arrow" aria-label="Read: Building the Middle East&#039;s Logistics Backbone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Building-the-Middle-East-s-Logistics-Backbone.html">Building the Middle East&#039;s Logistics Backbone</a></h2>
             </article>
-            <article class="ten-card ten-tcard" data-say="Revolut Didn&#x27;t Build a Banking App. It Built a Financial Platform.">
+            <article class="ten-card ten-tcard" data-say="Revolut Didn&#x27;t Build a Banking App. It Built a Financial Platform. Revolut grew by running payments, currency exchange, investing and subscriptions on one set of infrastructure. Its results show a fee-driven platform, now taking on the obligations of a full bank.">
                 <div class="ten-tcard-media">
-                    <a href="deep_dive/Revolut-Didn-t-Build-a-Banking-App.-It-Built-a-Financial-Platform.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/37-sm.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <a href="deep_dive/Revolut-Didn-t-Build-a-Banking-App.-It-Built-a-Financial-Platform.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/37.jpg" alt="" loading="lazy" decoding="async"></a>
                     <span class="ten-pill ten-pill--img">5 min read</span>
                     <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Revolut-Didn-t-Build-a-Banking-App.-It-Built-a-Financial-Platform.html" data-title="Revolut Didn&#039;t Build a Banking App. It Built a Financial Platform" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Revolut Didn&#039;t Build a Banking App. It Built a Financial Platform"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="ten-notch"><a href="deep_dive/Revolut-Didn-t-Build-a-Banking-App.-It-Built-a-Financial-Platform.html" class="ten-arrow" aria-label="Read: Revolut Didn&#039;t Build a Banking App. It Built a Financial Platform"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
                 </div>
                 <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Revolut-Didn-t-Build-a-Banking-App.-It-Built-a-Financial-Platform.html">Revolut Didn&#039;t Build a Banking App. It Built a Financial Platform</a></h2>
+            </article>
+            <article class="ten-card ten-tcard" data-say="Nvidia: Building An Infrastructure Monopoly. Nvidia kept the margins hardware makers usually lose by binding its chips to its own software and networking.">
+                <div class="ten-tcard-media">
+                    <a href="deep_dive/Nvidia--Building-An-Infrastructure-Monopoly.html" class="ten-tcard-img ten-media ten-cut" tabindex="-1" aria-hidden="true"><img src="assets/imgs/covers/10.jpg" alt="" loading="lazy" decoding="async"></a>
+                    <span class="ten-pill ten-pill--img">2 min read</span>
+                    <button type="button" class="ten-save ten-save--img" data-url="deep_dive/Nvidia--Building-An-Infrastructure-Monopoly.html" data-title="Nvidia: Building An Infrastructure Monopoly" data-kind="Deep Dive" aria-pressed="false" aria-label="Save: Nvidia: Building An Infrastructure Monopoly"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.625 5.625c0-.92.746-1.667 1.667-1.667h5.416c.92 0 1.667.746 1.667 1.667v10.417L10 12.292l-4.375 3.75V5.625Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ten-notch"><a href="deep_dive/Nvidia--Building-An-Infrastructure-Monopoly.html" class="ten-arrow" aria-label="Read: Nvidia: Building An Infrastructure Monopoly"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+                </div>
+                <h2 class="ten-title ten-tcard-title"><a href="deep_dive/Nvidia--Building-An-Infrastructure-Monopoly.html">Nvidia: Building An Infrastructure Monopoly</a></h2>
             </article>
         </section>
 
@@ -1524,7 +1533,7 @@
                 <h6>Legal</h6>
                 <ul>
                     <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
                     <li><a href="#">Cookie Policy</a></li>
                     <li><a href="#">Editorial Policy</a></li>
                 </ul>

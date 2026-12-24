@@ -112,12 +112,11 @@ html .navbar .ten-util .ten-leaders { display: none; }
 @media (min-width: 576px) { .ten-util { gap: 4px; } }
 
 /* The logo: the whole lockup (TEN | THE EXECUTIVE NARRATIVE) on the left on phones and tablets, centred as the
-   masthead from 992px. Light and dark artwork swap with the theme. */
+   masthead from 992px. Light and dark artwork swap with the theme. It is the footer logo's size, 250px wide, and
+   gives way on the narrowest phones so the search and menu buttons keep their room. */
 html .navbar.style-1 .ten-mast { position: absolute; top: 0; left: 12px; z-index: 1; display: flex; align-items: center; height: 64px; margin: 0; padding: 0; transform: none; }
 html .navbar.style-1 .ten-mast::after { display: none; }
-.navbar.style-1 .ten-mast img.ten-logo { display: block; width: auto; max-width: none; height: 28px; margin: 0; }
-@media (min-width: 576px) { .navbar.style-1 .ten-mast img.ten-logo { height: 30px; } }
-@media (min-width: 768px) { .navbar.style-1 .ten-mast img.ten-logo { height: 32px; } }
+.navbar.style-1 .ten-mast img.ten-logo { display: block; width: min(250px, calc(100vw - 124px)); max-width: none; height: auto; margin: 0; }
 .ten-logo--dark { display: none !important; }
 [data-bs-theme=dark] .ten-logo--light { display: none !important; }
 [data-bs-theme=dark] .ten-logo--dark { display: block !important; }
@@ -136,13 +135,13 @@ html .navbar.style-1 .ten-mast::after { display: none; }
     html .ten-util .ten-lang { order: 4; margin-left: 0; }
     .ten-util .dark-light-switcher { order: 5; margin-right: -10px; }
     html .navbar.style-1 .ten-mast { top: 44px; left: 50%; height: 68px; transform: translateX(-50%); transition: top 0.45s var(--ten-ease), height 0.45s var(--ten-ease); }
-    .navbar.style-1 .ten-mast img.ten-logo { height: 44px; transition: height 0.45s var(--ten-ease); }
+    .navbar.style-1 .ten-mast img.ten-logo { width: 250px; transition: width 0.45s var(--ten-ease); }
     /* Folded: one row, the logo small in the middle */
     html .navbar.style-1.is-scrolled { height: 60px; }
     .navbar.style-1.is-scrolled .ten-util { height: 60px; }
     .navbar.style-1.is-scrolled .ten-util::after { opacity: 0; }
     html .navbar.style-1.is-scrolled .ten-mast { top: 0; height: 60px; }
-    .navbar.style-1.is-scrolled .ten-mast img.ten-logo { height: 28px; }
+    .navbar.style-1.is-scrolled .ten-mast img.ten-logo { width: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
     html .navbar.style-1,
@@ -323,7 +322,7 @@ html .mobile-navbar .nav-item.active .nav-label { color: currentColor; font-weig
 
 /* ---------- Now playing (assets/js/ten-player.js) ----------
    A glass bar like a music app's mini player: tinted from the photo of the story being read, white type,
-   play/pause, next and close, and a thin gold progress line along its foot. On phones it sits just above
+   play/pause, next, save and what is read, and a thin gold progress line along its foot. On phones it sits just above
    the tab bar (the script measures it); on wider screens it floats at the bottom centre. */
 /* Text for screen readers only (the player's "Now playing" announcement); here too for pages without ten-cards.css */
 .ten-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -358,8 +357,27 @@ html .ten-player-title:hover { color: #fff; text-decoration: underline; text-und
 .ten-player-btn:active { transform: scale(0.92); }
 .ten-player-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .ten-player-toggle svg { width: 26px; height: 26px; }
-.ten-player-close svg { width: 20px; height: 20px; fill: none; opacity: 0.8; }
-/* Save, beside close (like Spotify's add button): an outline bookmark that fills gold once the story is saved */
+/* What is read (headline, brief or full), at the end of the bar where a close button would be: the banner's
+   read button in small, its name and three dots; on phones only the dots, so the headline keeps its room */
+.ten-player-read {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; margin: 0 4px 0 2px; padding: 0 10px 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #fff;
+    font: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.ten-player-read:hover { border-color: rgba(255, 255, 255, 0.42); background: rgba(255, 255, 255, 0.14); }
+.ten-player-read:active { transform: scale(0.95); }
+.ten-player-read:focus-visible { outline: 2px solid #ECA410; outline-offset: 2px; }
+.ten-player-read-name { display: inline-block; min-width: 3.4em; text-align: left; }
+.ten-player-read-name.is-new { animation: ten-pick-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (max-width: 767.98px) {
+    .ten-player-read { width: 40px; height: 32px; margin: 0 2px; padding: 0; }
+    .ten-player-read-name { display: none; }
+    .ten-player-read .ten-pick-steps { margin: 0; }
+}
+/* Pulled down, it follows the finger; let go far enough and it closes */
+.ten-player { touch-action: none; }
+.ten-player.is-pulling { transition: none; cursor: grabbing; }
+/* Save (like Spotify's add button): an outline bookmark that fills gold once the story is saved */
 .ten-player-save[hidden] { display: none; }
 .ten-player-save svg { width: 22px; height: 22px; fill: none; }
 .ten-player-save[aria-pressed="true"] { color: #ECA410; }
@@ -425,6 +443,7 @@ footer.ten-footer a:focus-visible { outline: 2px solid var(--tf-gold); outline-o
 html .cat-page,
 html .about-page,
 html .contact-page,
+html .terms-page,
 html .discover-page,
 html main.blog-article-page { padding-top: 24px; padding-bottom: var(--ten-end); }
 
@@ -485,30 +504,80 @@ html .cat-hero-bar .cat-banner-play-btn {
 html .cat-hero-bar .cat-banner-play-btn svg { width: 24px; height: 24px; fill: var(--ten-navy); }
 html[data-bs-theme=dark] .cat-hero-bar .cat-banner-play-btn svg { fill: #000; }
 html .cat-hero-bar .cat-banner-play-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-/* What to read, on a photo (section banner, article cover): a clear glass pill like the save and share buttons,
-   white type, the icon in gold. A real <select> lies over it, so a keyboard, a screen reader and the phone's own
-   picker all work. */
-html .ten-pick {
-    position: relative; display: inline-flex; flex: 0 1 auto; align-items: center; gap: 7px; min-width: 0; height: 40px; padding: 0 10px 0 12px;
+/* What to read and the voice, on a photo (section banner, article cover): clear glass like the save and share
+   buttons, white type, the icons in gold. The read button steps through headline, brief and full at each press
+   (three dots, the one that is on long and gold); the face opens the voice menu. */
+html .ten-pick,
+html .ten-voice {
+    position: relative; display: inline-flex; flex: 0 1 auto; align-items: center; gap: 8px; min-width: 0; height: 40px; margin: 0; padding: 0 12px;
     border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background-color: rgba(0, 16, 38, 0.36); color: #fff;
     -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
-    font-size: 0.875rem; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 0.2s, border-color 0.2s;
+    font: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1; cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.16s ease-out;
 }
-html[data-bs-theme=dark] .ten-pick { background-color: rgba(0, 0, 0, 0.42); }
-html .ten-pick[hidden] { display: none; }
+html .ten-voice { flex: none; justify-content: center; width: 40px; padding: 0; }
+html[data-bs-theme=dark] .ten-pick,
+html[data-bs-theme=dark] .ten-voice { background-color: rgba(0, 0, 0, 0.42); }
+html .ten-pick[hidden],
+html .ten-voice[hidden] { display: none; }
 html .ten-pick > svg { flex: none; width: 18px; height: 18px; color: #ECA410; }
-html .ten-pick > .ten-pick-chev { width: 15px; height: 15px; color: rgba(255, 255, 255, 0.75); }
+html .ten-voice > svg { display: block; width: 20px; height: 20px; color: #ECA410; }
 html .ten-pick-name { min-width: 0; max-width: 8em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-html .ten-pick:hover { border-color: rgba(255, 255, 255, 0.5); background-color: rgba(0, 16, 38, 0.52); }
-html[data-bs-theme=dark] .ten-pick:hover { background-color: rgba(0, 0, 0, 0.6); }
-html .ten-pick:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
-html .ten-pick-select {
-    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 999px;
-    opacity: 0; cursor: pointer; font-size: 16px; -webkit-appearance: none; appearance: none;
-}
+html .ten-pick-mode { display: inline-block; }
+html .ten-pick-mode.is-new { animation: ten-pick-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes ten-pick-in { from { opacity: 0; transform: translateY(4px); } }
+html .ten-pick-steps { display: inline-flex; flex: none; align-items: center; gap: 3px; margin-left: 2px; }
+html .ten-pick-steps i { display: block; width: 5px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.4); transition: width 0.22s ease, background-color 0.22s ease; }
+html [data-mode="headline"] > .ten-pick-steps > i:nth-child(1),
+html [data-mode="brief"] > .ten-pick-steps > i:nth-child(2),
+html [data-mode="full"] > .ten-pick-steps > i:nth-child(3) { width: 12px; background: #ECA410; }
+html .ten-pick:hover,
+html .ten-voice:hover,
+html .ten-voice[aria-expanded="true"] { border-color: rgba(255, 255, 255, 0.5); background-color: rgba(0, 16, 38, 0.52); }
+html[data-bs-theme=dark] .ten-pick:hover,
+html[data-bs-theme=dark] .ten-voice:hover,
+html[data-bs-theme=dark] .ten-voice[aria-expanded="true"] { background-color: rgba(0, 0, 0, 0.6); }
+html .ten-pick:active,
+html .ten-voice:active { transform: scale(0.97); }
+html .ten-pick:focus-visible,
+html .ten-voice:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 374.98px) {
-    html .ten-pick { gap: 5px; padding: 0 8px 0 10px; }
-    html .ten-pick-name { max-width: 4.6em; }
+    html .ten-pick { gap: 6px; padding: 0 10px; }
+    html .ten-pick-name { max-width: 5.6em; }
+}
+/* The voice menu: a small card in the site's colours (white and navy; black and white in dark mode), the
+   chosen voice in bold with a gold tick. It opens under the face button, or over it near the foot of the screen. */
+html .ten-voice-menu {
+    position: fixed; z-index: 1090; width: max-content; min-width: 210px; max-width: min(300px, calc(100vw - 24px)); overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: rgba(0, 16, 38, 0.22) transparent;
+    padding: 6px; border: 1px solid rgba(0, 16, 38, 0.1); border-radius: 16px; background: #fff; color: var(--ten-navy, #001026);
+    box-shadow: 0 20px 44px -16px rgba(0, 16, 38, 0.4), 0 2px 8px rgba(0, 16, 38, 0.08);
+    font-family: var(--tc-body-font-family, "Geist", system-ui, sans-serif); font-size: 0.875rem; line-height: 1.3;
+    transform-origin: 20px 0; animation: ten-menu-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html .ten-voice-menu.is-up { transform-origin: 20px 100%; }
+@keyframes ten-menu-in { from { opacity: 0; transform: scale(0.96); } }
+html[data-bs-theme=dark] .ten-voice-menu { scrollbar-color: rgba(255, 255, 255, 0.24) transparent; border-color: rgba(255, 255, 255, 0.1); background: #111; color: #fff; box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.5); }
+html .ten-voice-head { margin: 0; padding: 8px 10px 6px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(0, 16, 38, 0.55); }
+html[data-bs-theme=dark] .ten-voice-head { color: rgba(255, 255, 255, 0.55); }
+html .ten-voice-opt {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 40px; margin: 0; padding: 8px 10px;
+    border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 0.15s;
+}
+html .ten-voice-opt svg { flex: none; width: 16px; height: 16px; color: #C08000; opacity: 0; }
+html[data-bs-theme=dark] .ten-voice-opt svg { color: #ECA410; }
+html .ten-voice-opt[aria-checked="true"] { font-weight: 600; }
+html .ten-voice-opt[aria-checked="true"] svg { opacity: 1; }
+html .ten-voice-opt:hover,
+html .ten-voice-opt:focus-visible { outline: none; background: rgba(0, 16, 38, 0.06); }
+html[data-bs-theme=dark] .ten-voice-opt:hover,
+html[data-bs-theme=dark] .ten-voice-opt:focus-visible { background: rgba(255, 255, 255, 0.08); }
+html .ten-voice-opt:focus-visible { box-shadow: inset 0 0 0 2px #C08000; }
+html[data-bs-theme=dark] .ten-voice-opt:focus-visible { box-shadow: inset 0 0 0 2px #ECA410; }
+@media (prefers-reduced-motion: reduce) {
+    html .ten-voice-menu,
+    html .ten-pick-mode.is-new { animation: none; }
+    html .ten-pick-steps i { transition: none; }
 }
 @media (min-width: 768px) {
     html .cat-hero { margin-bottom: 12px; }
@@ -528,6 +597,8 @@ html .ten-pick-select {
 html .ten-tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
 html .ten-tgrid a:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; }
 @media (min-width: 576px) { html .ten-tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } }
+/* Tablets in portrait take three cards a row, not the phone's two */
+@media (min-width: 768px) { html .ten-tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } }
 @media (min-width: 992px) { html .ten-tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; } }
 @media (min-width: 1200px) { html .ten-tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -782,7 +853,10 @@ html .ta-ways-head p { max-width: 28em; margin: 0; font-size: 1rem; line-height:
     html .ta-ways-head p { text-align: right; }
 }
 html .ta-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { html .ta-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 20px; } }
 @media (min-width: 992px) { html .ta-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; } }
+/* Discover: three cards a row on tablets, portrait and landscape (its own rule fits only two below 1200px) */
+@media (min-width: 768px) and (max-width: 1199.98px) { html .discover-stream { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 html .ta-way { display: block; color: inherit; text-decoration: none; }
 html .ta-way-img { display: block; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 16px; background: var(--tc-neutral-100); }
 html .ta-way-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ten-ease); }
@@ -940,3 +1014,87 @@ html.ten-loading .ten-ld-rule { animation: ten-ld-rule 1.6s cubic-bezier(0.65, 0
     html.ten-loading .ten-ld-words,
     html.ten-loading .ten-ld-rule { animation: none; }
 }
+
+/* ---------- Terms of Use: a legal page written to be read ----------
+   The About page's type (serif title, Literata text, gold rule) at a quieter size. Numbered sections; the contents
+   run down a sticky column on laptops and fold into one line on phones and tablets. Section 8, AI features, is set
+   apart in a panel edged in gold, its points as a list of plain statements. */
+html .ten-terms { --tt-ink: var(--tc-neutral-900); --tt-read: rgba(0, 16, 38, 0.86); --tt-muted: var(--tc-neutral-600); --tt-line: rgba(0, 16, 38, 0.1); }
+html[data-bs-theme=dark] .ten-terms { --tt-read: rgba(255, 255, 255, 0.84); --tt-line: rgba(255, 255, 255, 0.12); }
+html .tt-head { padding: 24px 0 32px; }
+html .tt-head::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 24px; background: var(--ten-gold); }
+html .tt-title { margin: 0; font-family: var(--ten-serif); font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; color: var(--tt-ink); }
+html .tt-dek { max-width: 36em; margin: 18px 0 0; font-family: "Literata", Georgia, "Times New Roman", serif; font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem); line-height: 1.6; color: var(--tt-muted); text-wrap: pretty; }
+html .tt-date { margin: 16px 0 0; font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--tt-muted); }
+/* Contents */
+html .tt-toc ol { margin: 0; padding: 0; list-style: none; }
+html .tt-toc a { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; color: var(--tt-muted); font-size: 0.875rem; line-height: 1.35; text-decoration: none; transition: color 0.2s; }
+html .tt-toc a:hover { color: var(--tt-ink); }
+html .tt-toc a:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; border-radius: 4px; }
+html .tt-toc-num { flex: none; width: 1.6em; font-size: 0.75rem; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: var(--ten-gold-ink); }
+html .tt-toc-m { margin-bottom: 8px; border: 1px solid var(--tt-line); border-radius: 16px; }
+html .tt-toc-m summary {
+    display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; list-style: none; cursor: pointer;
+    font-size: 0.9375rem; font-weight: 600; color: var(--tt-ink);
+}
+html .tt-toc-m summary::-webkit-details-marker { display: none; }
+html .tt-toc-m summary::after {
+    content: ""; width: 8px; height: 8px; margin: -4px 2px 0 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg); transition: transform 0.2s ease;
+}
+html .tt-toc-m[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+html .tt-toc-m summary:focus-visible { outline: 2px solid var(--ten-gold); outline-offset: 2px; border-radius: 16px; }
+html .tt-toc-count { margin-right: auto; font-weight: 400; font-size: 0.8125rem; color: var(--tt-muted); }
+html .tt-toc-m ol { padding: 0 18px 12px; border-top: 1px solid var(--tt-line); }
+html .tt-toc-d { display: none; }
+/* Sections */
+html .tt-sec { padding: 32px 0; border-top: 1px solid var(--tt-line); scroll-margin-top: calc(var(--ten-hh-min, 64px) + 16px); }
+html .tt-sec:first-child { border-top: 0; }
+html .tt-h2 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin: 0 0 16px; font-family: var(--ten-serif); font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--tt-ink); }
+html .tt-num { flex-basis: 100%; margin-bottom: 8px; font-family: var(--tc-body-font-family, "Geist", system-ui, sans-serif); font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.14em; color: var(--ten-gold-ink); }
+html .tt-body { max-width: 44em; font-family: "Literata", Georgia, "Times New Roman", serif; font-size: 1.0625rem; line-height: 1.75; color: var(--tt-read); }
+html .tt-body p { margin: 0 0 1em; font: inherit; color: inherit; }
+html .tt-body p:last-child { margin-bottom: 0; }
+html .tt-body ul { margin: 0; padding: 0; list-style: none; }
+html .tt-body li { position: relative; margin: 0 0 0.6em; padding-left: 1.4em; }
+html .tt-body li::before { content: ""; position: absolute; left: 0; top: calc(0.875em - 1px); width: 0.7em; height: 2px; background: var(--ten-gold); }
+html .tt-body a { color: var(--ten-gold-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+html .tt-body a:hover { color: var(--tt-ink); }
+html .tt-defs { margin: 0; }
+html .tt-defs > div { padding: 12px 0; border-top: 1px solid var(--tt-line); }
+html .tt-defs > div:first-child { padding-top: 0; border-top: 0; }
+html .tt-defs dt { font-family: var(--tc-body-font-family, "Geist", system-ui, sans-serif); font-size: 0.9375rem; font-weight: 600; color: var(--tt-ink); }
+html .tt-defs dd { margin: 4px 0 0; }
+/* Section 8, AI features */
+html .tt-ai {
+    margin: 8px 0; padding: 24px 16px; border: 1px solid rgba(192, 128, 0, 0.32); border-radius: 20px;
+    background: linear-gradient(180deg, rgba(192, 128, 0, 0.07) 0%, rgba(192, 128, 0, 0) 55%);
+}
+html[data-bs-theme=dark] .tt-ai { border-color: rgba(236, 164, 16, 0.3); background: linear-gradient(180deg, rgba(236, 164, 16, 0.08) 0%, rgba(236, 164, 16, 0) 55%); }
+html .tt-ai + .tt-sec { border-top: 0; }
+html .tt-ai-tag {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--ten-gold); color: var(--ten-on-gold, #001026);
+    font-family: var(--tc-body-font-family, "Geist", system-ui, sans-serif); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
+}
+html[data-bs-theme=dark] .tt-ai-tag { color: #000; }
+html .tt-ai-lead { font-size: 1.0625rem; color: var(--tt-ink); }
+html .tt-ai-list { margin: 20px 0 0; }
+html .tt-ai-list > div { padding: 14px 0; border-top: 1px solid var(--tt-line); }
+html .tt-ai-list dt { font-family: var(--tc-body-font-family, "Geist", system-ui, sans-serif); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--tt-ink); }
+html .tt-ai-list dd { margin: 4px 0 0; }
+@media (min-width: 768px) {
+    html .tt-head { padding: 40px 0 40px; }
+    html .tt-sec { padding: 40px 0; }
+    html .tt-ai { margin: 8px -28px; padding: 36px 28px; border-radius: 24px; }
+    html .tt-ai-list > div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); column-gap: 28px; }
+    html .tt-ai-list dd { margin: 0; }
+}
+@media (min-width: 992px) {
+    html .tt-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); column-gap: 56px; align-items: start; }
+    html .tt-toc { position: sticky; top: calc(var(--ten-hh-min, 64px) + 24px); max-height: calc(100vh - var(--ten-hh-min, 64px) - 48px); overflow-y: auto; scrollbar-width: thin; }
+    html .tt-toc-m { display: none; }
+    html .tt-toc-d { display: block; padding-top: 4px; }
+    html .tt-toc-title { margin: 0 0 8px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tt-muted); }
+    html .tt-sec:first-child { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html .tt-toc-m summary::after { transition: none; } }

@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "en-in-anchor",
+    "locale": "en-IN",
+    "lang_code": "en",
+    "accent": "Indian English",
+    "description": "Indian English, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-in-editor",
+    "locale": "en-IN",
+    "lang_code": "en",
+    "accent": "Indian English",
+    "description": "Indian English, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-in-analyst",
+    "locale": "en-IN",
+    "lang_code": "en",
+    "accent": "Indian English",
+    "description": "Indian English, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-in-host",
+    "locale": "en-IN",
+    "lang_code": "en",
+    "accent": "Indian English",
+    "description": "Indian English, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-in-advisor",
+    "locale": "en-IN",
+    "lang_code": "en",
+    "accent": "Indian English",
+    "description": "Indian English, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-in-storyteller",
+    "locale": "en-IN",
+    "lang_code": "en",
+    "accent": "Indian English",
+    "description": "Indian English, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-us-anchor",
+    "locale": "en-US",
+    "lang_code": "en",
+    "accent": "American English",
+    "description": "American English, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-us-editor",
+    "locale": "en-US",
+    "lang_code": "en",
+    "accent": "American English",
+    "description": "American English, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-us-analyst",
+    "locale": "en-US",
+    "lang_code": "en",
+    "accent": "American English",
+    "description": "American English, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-us-host",
+    "locale": "en-US",
+    "lang_code": "en",
+    "accent": "American English",
+    "description": "American English, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-us-advisor",
+    "locale": "en-US",
+    "lang_code": "en",
+    "accent": "American English",
+    "description": "American English, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-us-storyteller",
+    "locale": "en-US",
+    "lang_code": "en",
+    "accent": "American English",
+    "description": "American English, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-gb-anchor",
+    "locale": "en-GB",
+    "lang_code": "en",
+    "accent": "British English",
+    "description": "British English, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-gb-editor",
+    "locale": "en-GB",
+    "lang_code": "en",
+    "accent": "British English",
+    "description": "British English, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-gb-analyst",
+    "locale": "en-GB",
+    "lang_code": "en",
+    "accent": "British English",
+    "description": "British English, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-gb-host",
+    "locale": "en-GB",
+    "lang_code": "en",
+    "accent": "British English",
+    "description": "British English, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-gb-advisor",
+    "locale": "en-GB",
+    "lang_code": "en",
+    "accent": "British English",
+    "description": "British English, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-gb-storyteller",
+    "locale": "en-GB",
+    "lang_code": "en",
+    "accent": "British English",
+    "description": "British English, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-au-anchor",
+    "locale": "en-AU",
+    "lang_code": "en",
+    "accent": "Australian English",
+    "description": "Australian English, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-au-editor",
+    "locale": "en-AU",
+    "lang_code": "en",
+    "accent": "Australian English",
+    "description": "Australian English, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-au-analyst",
+    "locale": "en-AU",
+    "lang_code": "en",
+    "accent": "Australian English",
+    "description": "Australian English, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-au-host",
+    "locale": "en-AU",
+    "lang_code": "en",
+    "accent": "Australian English",
+    "description": "Australian English, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-au-advisor",
+    "locale": "en-AU",
+    "lang_code": "en",
+    "accent": "Australian English",
+    "description": "Australian English, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "en-au-storyteller",
+    "locale": "en-AU",
+    "lang_code": "en",
+    "accent": "Australian English",
+    "description": "Australian English, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "The Executive Narrative explores the choices shaping business, leadership, and the world ahead.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "hi-in-anchor",
+    "locale": "hi-IN",
+    "lang_code": "hi",
+    "accent": "standard natural Hindi",
+    "description": "standard natural Hindi, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "आज हम व्यापार, नेतृत्व और भविष्य को आकार देने वाले निर्णयों पर चर्चा करेंगे।",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "hi-in-editor",
+    "locale": "hi-IN",
+    "lang_code": "hi",
+    "accent": "standard natural Hindi",
+    "description": "standard natural Hindi, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "आज हम व्यापार, नेतृत्व और भविष्य को आकार देने वाले निर्णयों पर चर्चा करेंगे।",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "hi-in-analyst",
+    "locale": "hi-IN",
+    "lang_code": "hi",
+    "accent": "standard natural Hindi",
+    "description": "standard natural Hindi, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "आज हम व्यापार, नेतृत्व और भविष्य को आकार देने वाले निर्णयों पर चर्चा करेंगे।",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "hi-in-host",
+    "locale": "hi-IN",
+    "lang_code": "hi",
+    "accent": "standard natural Hindi",
+    "description": "standard natural Hindi, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "आज हम व्यापार, नेतृत्व और भविष्य को आकार देने वाले निर्णयों पर चर्चा करेंगे।",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "hi-in-advisor",
+    "locale": "hi-IN",
+    "lang_code": "hi",
+    "accent": "standard natural Hindi",
+    "description": "standard natural Hindi, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "आज हम व्यापार, नेतृत्व और भविष्य को आकार देने वाले निर्णयों पर चर्चा करेंगे।",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "hi-in-storyteller",
+    "locale": "hi-IN",
+    "lang_code": "hi",
+    "accent": "standard natural Hindi",
+    "description": "standard natural Hindi, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "आज हम व्यापार, नेतृत्व और भविष्य को आकार देने वाले निर्णयों पर चर्चा करेंगे।",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "ar-anchor",
+    "locale": "ar",
+    "lang_code": "ar",
+    "accent": "Modern Standard Arabic",
+    "description": "Modern Standard Arabic, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "نناقش اليوم القرارات التي ترسم مستقبل الأعمال والقيادة والعالم.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "ar-editor",
+    "locale": "ar",
+    "lang_code": "ar",
+    "accent": "Modern Standard Arabic",
+    "description": "Modern Standard Arabic, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "نناقش اليوم القرارات التي ترسم مستقبل الأعمال والقيادة والعالم.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "ar-analyst",
+    "locale": "ar",
+    "lang_code": "ar",
+    "accent": "Modern Standard Arabic",
+    "description": "Modern Standard Arabic, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "نناقش اليوم القرارات التي ترسم مستقبل الأعمال والقيادة والعالم.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "ar-host",
+    "locale": "ar",
+    "lang_code": "ar",
+    "accent": "Modern Standard Arabic",
+    "description": "Modern Standard Arabic, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "نناقش اليوم القرارات التي ترسم مستقبل الأعمال والقيادة والعالم.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "ar-advisor",
+    "locale": "ar",
+    "lang_code": "ar",
+    "accent": "Modern Standard Arabic",
+    "description": "Modern Standard Arabic, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "نناقش اليوم القرارات التي ترسم مستقبل الأعمال والقيادة والعالم.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "ar-storyteller",
+    "locale": "ar",
+    "lang_code": "ar",
+    "accent": "Modern Standard Arabic",
+    "description": "Modern Standard Arabic, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "نناقش اليوم القرارات التي ترسم مستقبل الأعمال والقيادة والعالم.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "fr-fr-anchor",
+    "locale": "fr-FR",
+    "lang_code": "fr",
+    "accent": "standard French",
+    "description": "standard French, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "Aujourd’hui, nous explorons les décisions qui façonnent les entreprises, le leadership et notre avenir.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "fr-fr-editor",
+    "locale": "fr-FR",
+    "lang_code": "fr",
+    "accent": "standard French",
+    "description": "standard French, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "Aujourd’hui, nous explorons les décisions qui façonnent les entreprises, le leadership et notre avenir.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "fr-fr-analyst",
+    "locale": "fr-FR",
+    "lang_code": "fr",
+    "accent": "standard French",
+    "description": "standard French, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "Aujourd’hui, nous explorons les décisions qui façonnent les entreprises, le leadership et notre avenir.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "fr-fr-host",
+    "locale": "fr-FR",
+    "lang_code": "fr",
+    "accent": "standard French",
+    "description": "standard French, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "Aujourd’hui, nous explorons les décisions qui façonnent les entreprises, le leadership et notre avenir.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "fr-fr-advisor",
+    "locale": "fr-FR",
+    "lang_code": "fr",
+    "accent": "standard French",
+    "description": "standard French, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "Aujourd’hui, nous explorons les décisions qui façonnent les entreprises, le leadership et notre avenir.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "fr-fr-storyteller",
+    "locale": "fr-FR",
+    "lang_code": "fr",
+    "accent": "standard French",
+    "description": "standard French, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "Aujourd’hui, nous explorons les décisions qui façonnent les entreprises, le leadership et notre avenir.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "es-es-anchor",
+    "locale": "es-ES",
+    "lang_code": "es",
+    "accent": "standard Spanish from Spain",
+    "description": "standard Spanish from Spain, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "Hoy exploramos las decisiones que dan forma a los negocios, el liderazgo y el futuro.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "es-es-editor",
+    "locale": "es-ES",
+    "lang_code": "es",
+    "accent": "standard Spanish from Spain",
+    "description": "standard Spanish from Spain, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "Hoy exploramos las decisiones que dan forma a los negocios, el liderazgo y el futuro.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "es-es-analyst",
+    "locale": "es-ES",
+    "lang_code": "es",
+    "accent": "standard Spanish from Spain",
+    "description": "standard Spanish from Spain, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "Hoy exploramos las decisiones que dan forma a los negocios, el liderazgo y el futuro.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "es-es-host",
+    "locale": "es-ES",
+    "lang_code": "es",
+    "accent": "standard Spanish from Spain",
+    "description": "standard Spanish from Spain, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "Hoy exploramos las decisiones que dan forma a los negocios, el liderazgo y el futuro.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "es-es-advisor",
+    "locale": "es-ES",
+    "lang_code": "es",
+    "accent": "standard Spanish from Spain",
+    "description": "standard Spanish from Spain, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "Hoy exploramos las decisiones que dan forma a los negocios, el liderazgo y el futuro.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "es-es-storyteller",
+    "locale": "es-ES",
+    "lang_code": "es",
+    "accent": "standard Spanish from Spain",
+    "description": "standard Spanish from Spain, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "Hoy exploramos las decisiones que dan forma a los negocios, el liderazgo y el futuro.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "de-de-anchor",
+    "locale": "de-DE",
+    "lang_code": "de",
+    "accent": "standard German",
+    "description": "standard German, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "Heute sprechen wir über Entscheidungen, die Wirtschaft, Führung und unsere Zukunft prägen.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "de-de-editor",
+    "locale": "de-DE",
+    "lang_code": "de",
+    "accent": "standard German",
+    "description": "standard German, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "Heute sprechen wir über Entscheidungen, die Wirtschaft, Führung und unsere Zukunft prägen.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "de-de-analyst",
+    "locale": "de-DE",
+    "lang_code": "de",
+    "accent": "standard German",
+    "description": "standard German, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "Heute sprechen wir über Entscheidungen, die Wirtschaft, Führung und unsere Zukunft prägen.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "de-de-host",
+    "locale": "de-DE",
+    "lang_code": "de",
+    "accent": "standard German",
+    "description": "standard German, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "Heute sprechen wir über Entscheidungen, die Wirtschaft, Führung und unsere Zukunft prägen.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "de-de-advisor",
+    "locale": "de-DE",
+    "lang_code": "de",
+    "accent": "standard German",
+    "description": "standard German, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "Heute sprechen wir über Entscheidungen, die Wirtschaft, Führung und unsere Zukunft prägen.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "de-de-storyteller",
+    "locale": "de-DE",
+    "lang_code": "de",
+    "accent": "standard German",
+    "description": "standard German, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "Heute sprechen wir über Entscheidungen, die Wirtschaft, Führung und unsere Zukunft prägen.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "pt-br-anchor",
+    "locale": "pt-BR",
+    "lang_code": "pt",
+    "accent": "Brazilian Portuguese",
+    "description": "Brazilian Portuguese, adult male voice, clear mid-low register, polished and concise, natural speech without exaggerated accent",
+    "anchor_text": "Hoje exploramos as decisões que moldam os negócios, a liderança e o futuro.",
+    "styles": [
+      "brief",
+      "decisions"
+    ],
+    "roles": [
+      "narrator",
+      "host"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "pt-br-editor",
+    "locale": "pt-BR",
+    "lang_code": "pt",
+    "accent": "Brazilian Portuguese",
+    "description": "Brazilian Portuguese, adult female voice, warm and articulate, poised, natural speech without exaggerated accent",
+    "anchor_text": "Hoje exploramos as decisões que moldam os negócios, a liderança e o futuro.",
+    "styles": [
+      "brief",
+      "thinking",
+      "deep_dive"
+    ],
+    "roles": [
+      "narrator",
+      "guest"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "pt-br-analyst",
+    "locale": "pt-BR",
+    "lang_code": "pt",
+    "accent": "Brazilian Portuguese",
+    "description": "Brazilian Portuguese, mature male voice, measured and thoughtful, resonant, natural speech without exaggerated accent",
+    "anchor_text": "Hoje exploramos as decisões que moldam os negócios, a liderança e o futuro.",
+    "styles": [
+      "deep_dive",
+      "decisions",
+      "thinking"
+    ],
+    "roles": [
+      "analyst",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "pt-br-host",
+    "locale": "pt-BR",
+    "lang_code": "pt",
+    "accent": "Brazilian Portuguese",
+    "description": "Brazilian Portuguese, adult female voice, conversational and curious, lively but restrained, natural speech without exaggerated accent",
+    "anchor_text": "Hoje exploramos as decisões que moldam os negócios, a liderança e o futuro.",
+    "styles": [
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "host",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "pt-br-advisor",
+    "locale": "pt-BR",
+    "lang_code": "pt",
+    "accent": "Brazilian Portuguese",
+    "description": "Brazilian Portuguese, mature female voice, grounded and authoritative, precise, natural speech without exaggerated accent",
+    "anchor_text": "Hoje exploramos as decisões que moldam os negócios, a liderança e o futuro.",
+    "styles": [
+      "decisions",
+      "playbook",
+      "deep_dive"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  },
+  {
+    "id": "pt-br-storyteller",
+    "locale": "pt-BR",
+    "lang_code": "pt",
+    "accent": "Brazilian Portuguese",
+    "description": "Brazilian Portuguese, adult male voice, approachable and expressive, natural cadence, natural speech without exaggerated accent",
+    "anchor_text": "Hoje exploramos as decisões que moldam os negócios, a liderança e o futuro.",
+    "styles": [
+      "thinking",
+      "room",
+      "playbook"
+    ],
+    "roles": [
+      "expert",
+      "guest",
+      "narrator"
+    ],
+    "approval": "candidate",
+    "reference_origin": "synthetic_design"
+  }
+]

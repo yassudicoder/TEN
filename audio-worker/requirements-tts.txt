@@ -1,0 +1,3 @@
+# Install matching platform-specific torch/torchaudio first using setup.py.
+voxcpm==2.0.3
+soundfile>=0.12,<1

@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+data/
+models/
+*.wav
+*.mp3
+*.sqlite3*
+*.pt
+*.onnx
+*.safetensors
+*.gguf
+*.log
+
+# Local secrets and native build/download artifacts
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+build/
+.cache/
+*.zip

@@ -1,6 +1,7 @@
 # Track only the website folder and repo files
 /*
 !/ten-website/
+!/audio-worker/
 !/README.md
 !/.gitignore
 

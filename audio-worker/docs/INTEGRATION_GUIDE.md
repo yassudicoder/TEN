@@ -29,7 +29,7 @@ Production next steps: queue authentication, per-job authorization, request size
 
 ## Server-side Node reference client
 
-`integrations/node/ten-client.mjs` is a minimal Node 20+ server-side helper; do not import it into client/browser code or set these secrets as `NEXT_PUBLIC_*` values. It is stack-neutral and is not yet integrated with TEN's actual backend. Set `TEN_WORKER_URL` (defaults to loopback) and `TEN_API_TOKEN` on the backend. It supports analyse, submit, status, result, queued cancellation and MP3 download. Its polling timeout does not cancel a server-side job.
+`integrations/node/ten-client.mjs` is a minimal Node 20+ server-side helper; do not import it into client/browser code or set these secrets as `NEXT_PUBLIC_*` values. It is stack-neutral and is not yet integrated with TEN's actual backend. Set `TEN_WORKER_URL` (defaults to loopback) and `TEN_API_TOKEN` on the backend. It supports health, languages, voices, analyse, submit, status, result, queued cancellation and MP3 download. A non-2xx response throws `TenApiError` with `status` and the worker's JSON `detail` (kept out of the message, because validation details can echo submitted input); a failed or cancelled job in `waitForCompletion` throws with the job attached as `job`. Its polling timeout does not cancel a server-side job.
 
 ```js
 import { createTenClient } from './integrations/node/ten-client.mjs';

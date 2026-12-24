@@ -1,6 +1,23 @@
 // Server-side example for Node 20+. Do not import from a browser/client component.
 import { setTimeout as delay } from 'node:timers/promises';
 
+// Thrown for a non-2xx worker response. `status` is the HTTP status; `detail` is the worker's JSON
+// "detail" when it sent one (a message string, or FastAPI validation entries). The detail is kept out
+// of the message on purpose: validation entries can echo submitted input, so callers choose what to show.
+export class TenApiError extends Error {
+  constructor(message, {status, detail} = {}) {
+    super(message);
+    this.name = 'TenApiError';
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+async function errorDetail(resp) {
+  if (!(resp.headers.get('content-type') || '').toLowerCase().includes('application/json')) return undefined;
+  try { return (await resp.json())?.detail; } catch { return undefined; }
+}
+
 export function createTenClient({
   baseUrl = process.env.TEN_WORKER_URL || 'http://127.0.0.1:8768',
   token = process.env.TEN_API_TOKEN || '',
@@ -29,7 +46,9 @@ export function createTenClient({
       method, headers, body: body === undefined ? undefined : JSON.stringify(body),
       signal: AbortSignal.timeout(timeoutMs), redirect:'error', cache:'no-store',
     });
-    if (!resp.ok) throw new Error(`TEN API ${method} ${path}: HTTP ${resp.status}`);
+    if (!resp.ok) {
+      throw new TenApiError(`TEN API ${method} ${path}: HTTP ${resp.status}`, {status: resp.status, detail: await errorDetail(resp)});
+    }
     if (binary) {
       if (!(resp.headers.get('content-type') || '').toLowerCase().startsWith('audio/mpeg')) throw new Error('Unexpected audio type');
       return Buffer.from(await resp.arrayBuffer());
@@ -42,6 +61,8 @@ export function createTenClient({
   const getAudio = id => request(`/api/v1/jobs/${jobId(id)}/audio`,{binary:true});
   const getResult = id => request(`/api/v1/jobs/${jobId(id)}/result`);
   const getHealth = () => request('/api/v1/health');
+  const getLanguages = () => request('/api/v1/languages');
+  const getVoices = () => request('/api/v1/voices');
   const cancelQueued = id => request(`/api/v1/jobs/${jobId(id)}/cancel`,{method:'POST'});
   async function waitForCompletion(id, {timeoutMs=1800000, pollMs=2000, onProgress=()=>{}}={}) {
     jobId(id);
@@ -52,11 +73,11 @@ export function createTenClient({
       const j = await getJob(id,Math.min(requestTimeoutMs,remaining));
       onProgress(j);
       if (j.status==='completed') return j;
-      if (j.status==='failed' || j.status==='cancelled') throw new Error(`TEN job ${j.status}; check local worker logs`);
+      if (j.status==='failed' || j.status==='cancelled') throw Object.assign(new Error(`TEN job ${j.status}; check local worker logs`), {job: j});
       if (!['queued','running'].includes(j.status)) throw new Error('Unknown TEN job status');
       await delay(Math.min(pollMs,Math.max(0,deadline-Date.now())));
     }
     throw new Error(`TEN poll timeout: ${id}; query the existing job before resubmitting`);
   }
-  return {submit,analyse,getJob,getAudio,getResult,getHealth,cancelQueued,waitForCompletion};
+  return {submit,analyse,getJob,getAudio,getResult,getHealth,getLanguages,getVoices,cancelQueued,waitForCompletion};
 }

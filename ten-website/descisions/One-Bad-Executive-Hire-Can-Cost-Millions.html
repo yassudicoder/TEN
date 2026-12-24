@@ -300,10 +300,40 @@
     <link rel="preload" href="../assets/fonts/literata-or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/fonts-literata.css">
     <link rel="stylesheet" href="../assets/css/ten-brand.css">
+    <script>
+        (function (d, w) {
+            var h = d.documentElement, CYCLE = 1600, first = true, still = false, gone = false, start = Date.now();
+            try { h.setAttribute('data-bs-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'); } catch (e) {}
+            try { first = !sessionStorage.getItem('ten:seen'); sessionStorage.setItem('ten:seen', '1'); } catch (e) {}
+            try { still = w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+            h.classList.add('ten-loading', first ? 'ten-loading--first' : 'ten-loading--again');
+            function done() {
+                if (gone) return;
+                gone = true;
+                h.classList.add('ten-loaded');
+                setTimeout(function () { h.classList.remove('ten-loading', 'ten-loading--first', 'ten-loading--again', 'ten-loaded'); }, 500);
+            }
+            w.addEventListener('load', function () {
+                if (!first) return done();
+                var t = Date.now() - start;
+                if (still) return setTimeout(done, Math.max(0, 700 - t));
+                setTimeout(done, t < CYCLE ? CYCLE - t : CYCLE - (t % CYCLE));
+            });
+            w.addEventListener('pageshow', function (e) { if (e.persisted) done(); });
+            setTimeout(done, 4000);   // slow connections: never hold the page back longer than this
+        })(document, window);
+    </script>
 </head>
 
 <body>
     <a class="ten-skip" href="#content">Skip to content</a>
+    <div class="ten-loader" aria-hidden="true">
+        <div class="ten-loader-logo">
+            <span class="ten-ld-mask ten-ld-left"><span class="ten-ld-ten"></span></span>
+            <span class="ten-ld-rule"></span>
+            <span class="ten-ld-mask ten-ld-right"><span class="ten-ld-words"></span></span>
+        </div>
+    </div>
     <!-- prettier-ignore -->
     <!-- Navbar -->
     <header>
@@ -1432,6 +1462,10 @@
                             </svg>
                         </button>
                     </div>
+                    <button type="button" class="blog-play-btn" id="blogPlayBtn" aria-label="Listen to this article" hidden>
+                        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.8l9.7-6.4c.6-.4.6-1.2 0-1.6L9.6 4.8C8.9 4.3 8 4.8 8 5.6Z"/></svg>
+                        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>
+                    </button>
                 </div>
 
                 <!-- Article Content Body with Drop Cap -->
@@ -1727,6 +1761,7 @@
     <script src="../assets/js/vendors/image-hover-effects.js"></script>
     <script src="../assets/js/main.js"></script>
     <script src="../assets/js/ten-saved.js"></script>
+    <script src="../assets/js/ten-player.js"></script>
 </body>
 
 

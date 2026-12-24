@@ -4,7 +4,8 @@
    the photo. On phones it sits just above the tab bar.
    One queue plays at a time. A page hands it a queue with window.tenPlayer.play(items, options) and hears back
    which item is playing (onIndex), how far through it is (onProgress), play/pause (onState) and the end (onStop).
-   Section pages: the play button on the section photo reads the headlines of the stories on the page. */
+   Section pages: the play button on the section photo reads the headlines of the stories on the page.
+   Articles: the play button on the cover reads the story itself; it stays hidden where the browser cannot speak. */
 (function () {
     'use strict';
     var synth = window.speechSynthesis;
@@ -148,8 +149,9 @@
         else artImg.parentNode.hidden = true;
         titleEl.textContent = item.title || '';
         titleEl.href = item.url || '#';
-        subEl.textContent = (opts.label ? opts.label + ' \u00b7 ' : '') + (i + 1) + ' of ' + queue.length;
-        live.textContent = 'Now playing: ' + (item.title || '');
+        var part = item.part || opts.label;
+        subEl.textContent = (part ? part + ' \u00b7 ' : '') + (i + 1) + ' of ' + queue.length;
+        live.textContent = 'Now playing: ' + (item.part || item.title || '');
         if (opts.onIndex) opts.onIndex(i);
         progress(0.02);
         var text = String(item.text || item.title || '').replace(/\s+/g, ' ').trim();
@@ -162,19 +164,50 @@
             spent += 0.25;
             progress(Math.max(heard, Math.min(spent / estimate, 0.97)));
         }, 250);
-        var u = new SpeechSynthesisUtterance(text);
+        // Spoken a few sentences at a time: Chrome's voices stop a long utterance part-way through
+        var parts = chunks(text), k = 0, from = 0;
         var v = voiceFor(i);
-        if (v) u.voice = v;
-        u.lang = 'en-US';
-        u.rate = 1.05;
-        u.onboundary = function (ev) {
-            if (my === run && text.length) { heard = Math.min(ev.charIndex / text.length, 0.97); progress(Math.max(heard, Math.min(spent / estimate, 0.97))); }
-        };
-        u.onend = function () { clearInterval(clock); if (my === run) { progress(1); speak(i + 1); } };
-        u.onerror = function (ev) { clearInterval(clock); if (my === run && ev.error !== 'interrupted' && ev.error !== 'canceled') finish(); };
+        function say() {
+            var piece = parts[k], base = from;
+            var u = new SpeechSynthesisUtterance(piece);
+            if (v) u.voice = v;
+            u.lang = 'en-US';
+            u.rate = 1.05;
+            u.onboundary = function (ev) {
+                if (my === run && text.length) { heard = Math.min((base + ev.charIndex) / text.length, 0.97); progress(Math.max(heard, Math.min(spent / estimate, 0.97))); }
+            };
+            u.onend = function () {
+                if (my !== run) { clearInterval(clock); return; }
+                from += piece.length + 1;
+                if (++k < parts.length) { say(); return; }
+                clearInterval(clock);
+                progress(1);
+                speak(i + 1);
+            };
+            u.onerror = function (ev) { clearInterval(clock); if (my === run && ev.error !== 'interrupted' && ev.error !== 'canceled') finish(); };
+            synth.speak(u);
+        }
         synth.resume();
-        synth.speak(u);
+        say();
         if (state !== 'playing') { state = 'playing'; emitState(); }
+    }
+
+    // Text in pieces of whole sentences, about 220 characters at most; a longer sentence breaks at its commas
+    function chunks(text) {
+        var out = [], cur = '';
+        function add(s) {
+            if (cur && (cur + ' ' + s).length > 220) { out.push(cur); cur = s; }
+            else cur = cur ? cur + ' ' + s : s;
+        }
+        // breaks only where the stop is followed by a space, so figures such as $29.8 stay whole
+        text.replace(/([.!?]+["'\u201d\u2019)]*) /g, '$1\n').split('\n').forEach(function (s) {
+            s = s.trim();
+            if (!s) return;
+            if (s.length <= 260) { add(s); return; }
+            s.replace(/([,;:\u2013\u2014])\s+/g, '$1\n').split('\n').forEach(add);
+        });
+        if (cur) out.push(cur);
+        return out.length ? out : [text];
     }
 
     api.play = function (items, options) {
@@ -228,5 +261,43 @@
             });
         });
         paintBtn('idle');
+    }
+
+    /* ---- articles: the play button on the cover reads the story, the opening then one part per crosshead ---- */
+    var listenBtn = document.getElementById('blogPlayBtn');
+    var story = document.getElementById('articleBody');
+    if (listenBtn && story) {
+        var clean = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+        var sentence = function (s) { s = clean(s); return s && !/[.!?:"'\u201d\u2019)]$/.test(s) ? s + '.' : s; };
+        var textOf = function (el) {
+            if (/^(UL|OL)$/.test(el.tagName)) return Array.prototype.map.call(el.querySelectorAll('li'), function (li) { return sentence(li.textContent); }).join(' ');
+            return sentence(el.textContent);
+        };
+        var headline = clean((document.getElementById('articleHeadline') || {}).textContent) || document.title;
+        var dek = document.querySelector('.blog-dek');
+        var cover = document.querySelector('.blog-featured-wrap .blog-banner-img');
+        var pieces = [{ part: 'Introduction', text: sentence(headline) + (dek ? ' ' + sentence(dek.textContent) : '') }];
+        Array.prototype.forEach.call(story.children, function (el) {
+            if (/^H[2-4]$/.test(el.tagName)) { pieces.push({ part: clean(el.textContent), text: sentence(el.textContent) }); return; }
+            // the pull quote repeats a line of the text, so it is not read twice
+            if (el.matches('blockquote.ten-pull, figure, img, script, style, aside')) return;
+            var t = textOf(el);
+            if (t) pieces[pieces.length - 1].text += ' ' + t;
+        });
+        var listenLabel = listenBtn.getAttribute('aria-label') || 'Listen to this article';
+        var paintListen = function (s) {
+            listenBtn.dataset.state = s;
+            listenBtn.setAttribute('aria-pressed', s === 'playing' ? 'true' : 'false');
+            listenBtn.setAttribute('aria-label', s === 'playing' ? 'Pause' : (s === 'paused' ? 'Resume' : listenLabel));
+        };
+        listenBtn.addEventListener('click', function () {
+            if (api.owner() === listenBtn) { api.toggle(); return; }
+            var img = cover ? (cover.currentSrc || cover.src) : '';
+            api.play(pieces.map(function (p) {
+                return { title: headline, part: p.part, text: p.text, url: '#articleHeadline', img: img };
+            }), { owner: listenBtn, onState: paintListen, onStop: function () { paintListen('idle'); } });
+        });
+        paintListen('idle');
+        listenBtn.hidden = false;
     }
 })();

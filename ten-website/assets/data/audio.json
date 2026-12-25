@@ -1,14 +1,32 @@
 {
   "version": 1,
-  "updated": "2026-12-24T22:03:01Z",
+  "updated": "2026-12-25T06:29:57Z",
   "pages": {
     "blog/Minimalism-in-Design-Why-Less-is-Still-More.html": "3282d620ef",
     "blog/Stay-Informed-with-Global-Headlines.html": "3282d620ef",
     "blog/The-Quiet-Power-of-Present-Living.html": "3282d620ef",
     "blog/The-Rise-of-Mindful-Living-in-a-Digital-World.html": "3282d620ef",
-    "brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html": "3282d620ef"
+    "brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html": "3282d620ef",
+    "room/the-hidden-cost-of-the-heroic-rescue.html": "46207a2944",
+    "room/the-illusion-of-the-war-room.html": "16907ca459",
+    "room/the-loudest-voice-in-the-room.html": "35c31375c6"
   },
   "stories": {
+    "16907ca459": {
+      "title": "The Illusion of the War Room",
+      "library": "room",
+      "audio": {
+        "en": {
+          "title": "The Illusion of the War Room",
+          "locale": "en-US",
+          "src": "assets/audio/16907ca459/en-US-r1-047bd91c.mp3",
+          "duration": 237.6,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T00:19:26Z"
+        }
+      }
+    },
     "3282d620ef": {
       "title": "Toyota Targets $6.4B Annual Factory Automation Spend",
       "library": "brief",
@@ -21,6 +39,36 @@
           "format": "narration",
           "speakers": 1,
           "published": "2026-12-24T22:03:01Z"
+        }
+      }
+    },
+    "35c31375c6": {
+      "title": "The Loudest Voice in the Room Is Rarely the Best Informed",
+      "library": "room",
+      "audio": {
+        "en": {
+          "title": "The Loudest Voice in the Room Is Rarely the Best Informed",
+          "locale": "en-US",
+          "src": "assets/audio/35c31375c6/en-US-r1-be4128e4.mp3",
+          "duration": 253.2,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T01:11:15Z"
+        }
+      }
+    },
+    "46207a2944": {
+      "title": "The Hidden Cost of the Heroic Rescue",
+      "library": "room",
+      "audio": {
+        "en": {
+          "title": "The Hidden Cost of the Heroic Rescue",
+          "locale": "en-US",
+          "src": "assets/audio/46207a2944/en-US-r1-5449d069.mp3",
+          "duration": 277.5,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-24T23:54:38Z"
         }
       }
     }

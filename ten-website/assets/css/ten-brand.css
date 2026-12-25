@@ -357,23 +357,34 @@ html .ten-player-title:hover { color: #fff; text-decoration: underline; text-und
 .ten-player-btn:active { transform: scale(0.92); }
 .ten-player-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .ten-player-toggle svg { width: 26px; height: 26px; }
-/* What is read (headline, brief or full), at the end of the bar where a close button would be: the banner's
-   read button in small, its name and three dots; on phones only the dots, so the headline keeps its room */
-.ten-player-read {
-    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; margin: 0 4px 0 2px; padding: 0 10px 0 12px;
+/* Speed and what is read (headline, brief or full), at the end of the bar where a close button would be */
+.ten-player-read,
+.ten-player-speed {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; margin: 0 4px 0 2px; padding: 0 10px 0 12px;
     border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #fff;
     font: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
-.ten-player-read:hover { border-color: rgba(255, 255, 255, 0.42); background: rgba(255, 255, 255, 0.14); }
-.ten-player-read:active { transform: scale(0.95); }
-.ten-player-read:focus-visible { outline: 2px solid #ECA410; outline-offset: 2px; }
-.ten-player-read-name { display: inline-block; min-width: 3.4em; text-align: left; }
-.ten-player-read-name.is-new { animation: ten-pick-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ten-player-read:hover,
+.ten-player-speed:hover { border-color: rgba(255, 255, 255, 0.42); background: rgba(255, 255, 255, 0.14); }
+.ten-player-read:active,
+.ten-player-speed:active { transform: scale(0.95); }
+.ten-player-read:focus-visible,
+.ten-player-speed:focus-visible { outline: 2px solid #ECA410; outline-offset: 2px; }
+/* Speed: a small pill, one width for every step */
+.ten-player-speed { gap: 0; width: 50px; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+/* What is read: a round button like the voice face, one click a step. Its four lines say how much is read:
+   the first gold for the headline, two for the brief, all four for the full story. */
+.ten-player-read { width: 34px; padding: 0; }
+.ten-player-read svg { display: block; width: 18px; height: 18px; }
+.ten-player-read path { stroke: rgba(255, 255, 255, 0.34); transition: stroke 0.22s ease; }
+.ten-player-read[data-mode="headline"] path:nth-child(1),
+.ten-player-read[data-mode="brief"] path:nth-child(-n+2),
+.ten-player-read[data-mode="full"] path { stroke: #ECA410; }
 @media (max-width: 767.98px) {
-    .ten-player-read { width: 40px; height: 32px; margin: 0 2px; padding: 0; }
-    .ten-player-read-name { display: none; }
-    .ten-player-read .ten-pick-steps { margin: 0; }
+    .ten-player-read { margin: 0 2px 0 0; }
+    .ten-player-speed { width: 40px; font-size: 11.5px; }
 }
+@media (prefers-reduced-motion: reduce) { .ten-player-read path { transition: none; } }
 /* Pulled down, it follows the finger; let go far enough and it closes */
 .ten-player { touch-action: none; }
 .ten-player.is-pulling { transition: none; cursor: grabbing; }
@@ -382,10 +393,11 @@ html .ten-player-title:hover { color: #fff; text-decoration: underline; text-und
 .ten-player-save svg { width: 22px; height: 22px; fill: none; }
 .ten-player-save[aria-pressed="true"] { color: #ECA410; }
 .ten-player-save[aria-pressed="true"] svg path { fill: currentColor; }
-/* Phones: four buttons, so a little tighter, leaving the headline room */
+/* Phones: three buttons and two pills, so a little tighter, leaving the headline room */
 @media (max-width: 767.98px) {
-    .ten-player { gap: 6px; }
-    .ten-player-btn { width: 38px; height: 38px; }
+    .ten-player { gap: 4px; }
+    .ten-player-art { width: 40px; height: 40px; margin-right: 4px; }
+    .ten-player-btn { width: 34px; height: 34px; }
 }
 .ten-player .i-pause,
 .ten-player[data-state="playing"] .i-play { display: none; }
@@ -494,11 +506,11 @@ html .cat-hero .cat-title {
     text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
 }
 html .cat-hero .cat-subtitle { max-width: 34em; margin: 10px 0 0; color: rgba(255, 255, 255, 0.86); font-size: 0.95rem; line-height: 1.45; }
-/* On the photo, under the name: what to read on the left, the play button on the right */
+/* On the photo, under the name, all on the right: what to read, the voice and the speed, then the play button */
 html .cat-hero-bar { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
-html .cat-hero-picks { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html .cat-hero-picks { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; }
 html .cat-hero-bar .cat-banner-play-btn {
-    position: static; flex: none; width: 56px; height: 56px; margin-left: auto; background: var(--ten-gold);
+    position: static; flex: none; width: 56px; height: 56px; margin-left: 0; background: var(--ten-gold);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 html .cat-hero-bar .cat-banner-play-btn svg { width: 24px; height: 24px; fill: var(--ten-navy); }
@@ -545,6 +557,12 @@ html .ten-voice:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     html .ten-pick { gap: 6px; padding: 0 10px; }
     html .ten-pick-name { max-width: 5.6em; }
 }
+/* Speed (1, 1.25, 1.5, 2 times) beside the voice face: the same clear glass, the figure in white and a gold
+   times sign; one width for every step, so the row stays still as it changes */
+html .ten-pick.ten-speed { flex: none; justify-content: center; gap: 0; width: 58px; padding: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+html .ten-speed-name { display: inline-block; }
+html .ten-speed-name::after { content: "\00D7"; margin-left: 1px; color: #ECA410; }
+html .ten-speed-name.is-new { animation: ten-pick-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 /* The voice menu: a small card in the site's colours (white and navy; black and white in dark mode), the
    chosen voice in bold with a gold tick. It opens under the face button, or over it near the foot of the screen. */
 html .ten-voice-menu {
@@ -576,7 +594,8 @@ html .ten-voice-opt:focus-visible { box-shadow: inset 0 0 0 2px #C08000; }
 html[data-bs-theme=dark] .ten-voice-opt:focus-visible { box-shadow: inset 0 0 0 2px #ECA410; }
 @media (prefers-reduced-motion: reduce) {
     html .ten-voice-menu,
-    html .ten-pick-mode.is-new { animation: none; }
+    html .ten-pick-mode.is-new,
+    html .ten-speed-name.is-new { animation: none; }
     html .ten-pick-steps i { transition: none; }
 }
 @media (min-width: 768px) {
@@ -712,9 +731,10 @@ html[data-bs-theme=dark] .blog-banner-actions .blog-circle-btn.saved { color: #0
 html .blog-banner-actions .blog-circle-btn.saved svg { fill: currentColor; }
 html .blog-banner-actions .blog-circle-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (min-width: 992px) { html .blog-banner-actions { top: 20px; right: 20px; } }
-/* What to read: bottom left on the cover, level with the play button (save and share stay top right) */
-html .blog-banner-tools { position: absolute; left: 14px; bottom: 20px; z-index: 2; display: flex; gap: 8px; max-width: calc(100% - 94px); }
-@media (min-width: 992px) { html .blog-banner-tools { left: 20px; bottom: 28px; max-width: calc(100% - 116px); } }
+/* What to read, the voice and the speed: bottom right on the cover, just left of the play button and level with
+   it (save and share stay top right) */
+html .blog-banner-tools { position: absolute; right: 76px; bottom: 20px; z-index: 2; display: flex; justify-content: flex-end; gap: 8px; max-width: calc(100% - 90px); }
+@media (min-width: 992px) { html .blog-banner-tools { right: 86px; bottom: 28px; max-width: calc(100% - 106px); } }
 /* Listen: a gold play button in the cover's bottom-right corner, like the one on the section photos.
    It shows pause while the story is being read. */
 html .blog-play-btn {

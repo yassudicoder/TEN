@@ -6,10 +6,12 @@
    which item is playing (onIndex), how far through it is (onProgress), play/pause (onState) and the end (onStop).
    Banners (section photo, article cover) carry the play button, a button that steps through what to read
    (.ten-read: just the headline, the brief, or the full story, fetched from its page) and the voice menu (.ten-voice).
-   The bar has the same read button in place of a close button; it goes when the queue ends or is pulled down. Section pages read
+   The bar has a small round read button in place of a close button (one click a step; its four lines light gold
+   as more is read); the bar goes when the queue ends or is pulled down. Section pages read
    every story on the page; articles read themselves. The bar's save button keeps what is playing in Saved.
    A story with an approved recording (assets/data/audio.json, published by the TEN Audio Studio) plays that
    recording when the full story is asked for; every other reading uses the browser's voice.
+   A speed button on each banner and in the bar steps through 1x, 1.25x, 1.5x and 2x for both.
    Nothing shows where the browser cannot speak. */
 (function () {
     'use strict';
@@ -66,6 +68,11 @@
         return out;
     }
 
+    /* ---- the speed: 1x, 1.25x, 1.5x or 2x, kept on this device for every page ---- */
+    var SKEY = 'ten:speed', SPEEDS = [1, 1.25, 1.5, 2], speed = 1;
+    try { speed = parseFloat(localStorage.getItem(SKEY)) || 1; } catch (e) {}
+    if (SPEEDS.indexOf(speed) < 0) speed = 1;
+
     var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">';
     var ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.8l9.7-6.4c.6-.4.6-1.2 0-1.6L9.6 4.8C8.9 4.3 8 4.8 8 5.6Z"/></svg>';
     var ICON_PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>';
@@ -84,7 +91,8 @@
         '<button type="button" class="ten-player-btn ten-player-toggle" aria-label="Pause">' + ICON_PLAY + ICON_PAUSE + '</button>' +
         '<button type="button" class="ten-player-btn ten-player-next" aria-label="Next story">' + ICON_NEXT + '</button>' +
         '<button type="button" class="ten-player-btn ten-player-save" aria-label="Save story" aria-pressed="false" hidden>' + ICON_SAVE + '</button>' +
-        '<button type="button" class="ten-player-read" title="Change what is read"><span class="ten-player-read-name"></span><span class="ten-pick-steps" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
+        '<button type="button" class="ten-player-speed ten-speed-btn" title="Change speed"><span class="ten-speed-name"></span></button>' +
+        '<button type="button" class="ten-player-read" title="Change what is read"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6.5h16"/><path d="M4 11h16"/><path d="M4 15.5h10"/><path d="M4 20h6"/></svg></button>' +
         '<span class="ten-player-track" aria-hidden="true"><span class="ten-player-fill"></span></span>' +
         '<span class="ten-sr" aria-live="polite"></span>';
     document.body.appendChild(bar);
@@ -162,6 +170,8 @@
 
     /* ---- playback ---- */
     var queue = [], opts = {}, at = -1, state = 'idle', run = 0, hideTimer;
+    // retime: says the current sentence again at the new speed (set by speak); retimeLater: do that on resume
+    var retime = null, retimeLater = false;
 
     /* ---- recorded narration. audio.json maps a page (brief/....html) to its story and the story to its
        approved recording; it is read once per page load and kept fresh by the server's no-cache header. ---- */
@@ -193,6 +203,7 @@
         var item = queue[i];
         if (!tape) { tape = new Audio(); tape.preload = 'none'; }
         tape.src = item.audio.src;
+        tape.defaultPlaybackRate = tape.playbackRate = speed;
         tape.ontimeupdate = function () { if (my === run && tape.duration) progress(tape.currentTime / tape.duration); };
         tape.onended = function () { if (my === run) { progress(1); speak(i + 1); } };
         tape.onerror = function () {
@@ -266,6 +277,7 @@
         var my = ++run;
         synth.cancel();
         stopTape();
+        retimeLater = false;
         at = i;
         var item = queue[i];
         if (item.img) { if (artImg.getAttribute('src') !== item.img) artImg.src = item.img; artImg.parentNode.hidden = false; }
@@ -300,22 +312,25 @@
         var clock = setInterval(function () {
             if (my !== run) { clearInterval(clock); return; }
             if (state !== 'playing') return;
-            spent += 0.25;
+            spent += 0.25 * speed;
             progress(Math.max(heard, Math.min(spent / estimate, 0.97)));
         }, 250);
         // Spoken a few sentences at a time: Chrome's voices stop a long utterance part-way through
-        var parts = chunks(text), k = 0, from = 0;
+        var parts = chunks(text), k = 0, from = 0, cur = null;
         var v = voiceFor(i);
         function say() {
             var piece = parts[k], base = from;
-            var u = new SpeechSynthesisUtterance(piece);
+            var u = cur = new SpeechSynthesisUtterance(piece);
             if (v) u.voice = v;
             u.lang = v ? v.lang : 'en-US';
-            u.rate = 1.05;
+            // Chrome's online voices go quiet above 2
+            u.rate = Math.min(2, 1.05 * speed);
             u.onboundary = function (ev) {
+                if (u !== cur) return;
                 if (my === run && text.length) { heard = Math.min((base + ev.charIndex) / text.length, 0.97); progress(Math.max(heard, Math.min(spent / estimate, 0.97))); }
             };
             u.onend = function () {
+                if (u !== cur) return;
                 if (my !== run) { clearInterval(clock); return; }
                 from += piece.length + 1;
                 if (++k < parts.length) { say(); return; }
@@ -323,9 +338,17 @@
                 progress(1);
                 speak(i + 1);
             };
-            u.onerror = function (ev) { clearInterval(clock); if (my === run && ev.error !== 'interrupted' && ev.error !== 'canceled') finish(); };
+            u.onerror = function (ev) { if (u !== cur) return; clearInterval(clock); if (my === run && ev.error !== 'interrupted' && ev.error !== 'canceled') finish(); };
             synth.speak(u);
         }
+        // A new speed: the sentence being said starts again at it (the cut one's end and error are ignored)
+        retime = function () {
+            if (my !== run) return;
+            cur = null;
+            synth.cancel();
+            synth.resume();
+            say();
+        };
         synth.resume();
         say();
         if (state !== 'playing') { state = 'playing'; emitState(); }
@@ -362,7 +385,12 @@
     api.toggle = function () {
         var onTape = !!(tape && queue[at] && queue[at].audio);
         if (state === 'playing') { if (onTape) tape.pause(); else synth.pause(); state = 'paused'; emitState(); }
-        else if (state === 'paused') { if (onTape) tape.play(); else synth.resume(); state = 'playing'; emitState(); }
+        else if (state === 'paused') {
+            if (onTape) tape.play();
+            else if (retimeLater && retime) { retimeLater = false; retime(); }
+            else synth.resume();
+            state = 'playing'; emitState();
+        }
     };
     api.next = function () { if (state !== 'idle') { if (state === 'paused') { state = 'playing'; emitState(); } speak(at + 1); } };
     api.stop = function () { if (state !== 'idle') finish(); };
@@ -371,6 +399,7 @@
     toggleBtn.addEventListener('click', api.toggle);
     bar.querySelector('.ten-player-next').addEventListener('click', api.next);
     bar.querySelector('.ten-player-read').addEventListener('click', function () { cycleRead(); });
+    bar.querySelector('.ten-player-speed').addEventListener('click', function () { cycleSpeed(); });
     // No close button: the bar goes when the last story ends, or when it is pulled down (or Escape is pressed in it)
     var pull = null;
     bar.addEventListener('pointerdown', function (e) {
@@ -417,10 +446,10 @@
         Array.prototype.forEach.call(document.querySelectorAll('.ten-read, .ten-player-read'), function (btn) {
             var names = btn.classList.contains('ten-player-read') ? [NAMES.headline, NAMES.brief, NAMES.full]
                 : (btn.getAttribute('data-names') || 'Headlines|Brief|Full stories').split('|');
-            var shown = btn.querySelector('.ten-pick-mode, .ten-player-read-name');
+            var shown = btn.querySelector('.ten-pick-mode');
             var name = names[MODES.indexOf(m)] || '';
             btn.setAttribute('data-mode', m);
-            if (btn.classList.contains('ten-player-read')) btn.setAttribute('aria-label', 'Read: ' + name + '. Change what is read');
+            if (btn.classList.contains('ten-player-read')) { btn.setAttribute('aria-label', 'Read: ' + name + '. Change what is read'); btn.title = 'Read: ' + name; }
             if (shown) {
                 shown.textContent = name;
                 if (fresh) { shown.classList.remove('is-new'); void shown.offsetWidth; shown.classList.add('is-new'); }
@@ -441,8 +470,8 @@
     function cycleRead() { setRead(MODES[(MODES.indexOf(readMode()) + 1) % MODES.length]); }
     function wireRead(fallback) {
         readFallback = fallback;
-        Array.prototype.forEach.call(document.querySelectorAll('.ten-read'), function (btn) {
-            btn.addEventListener('click', cycleRead);
+        Array.prototype.forEach.call(document.querySelectorAll('.ten-read, .ten-speed'), function (btn) {
+            btn.addEventListener('click', btn.classList.contains('ten-speed') ? cycleSpeed : cycleRead);
             btn.hidden = false;
         });
         paintRead(false);
@@ -585,6 +614,39 @@
         });
     });
     paintVoices();
+
+    /* ---- the speed button, beside the voice face on each banner (made here, so the pages need no change) and in
+       the bar. A recording changes speed at once; the browser's voice says its current sentence again at the new
+       speed (when paused, on resume). ---- */
+    Array.prototype.forEach.call(document.querySelectorAll('.ten-read'), function (read) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ten-pick ten-speed ten-speed-btn';
+        b.title = 'Change speed';
+        b.hidden = true;
+        b.innerHTML = '<span class="ten-speed-name"></span>';
+        var face = read.parentNode.querySelector('.ten-voice');
+        read.parentNode.insertBefore(b, (face || read).nextSibling);
+    });
+    function paintSpeed(fresh) {
+        Array.prototype.forEach.call(document.querySelectorAll('.ten-speed-btn'), function (btn) {
+            var n = btn.querySelector('.ten-speed-name');
+            n.textContent = String(speed);
+            btn.setAttribute('aria-label', 'Speed ' + speed + ' times. Change speed');
+            if (fresh) { n.classList.remove('is-new'); void n.offsetWidth; n.classList.add('is-new'); }
+        });
+    }
+    function setSpeed(s) {
+        speed = s;
+        try { if (s === 1) localStorage.removeItem(SKEY); else localStorage.setItem(SKEY, String(s)); } catch (e) {}
+        paintSpeed(true);
+        announce('Speed ' + s + ' times');
+        if (state === 'idle') return;
+        if (tape && queue[at] && queue[at].audio) { tape.defaultPlaybackRate = tape.playbackRate = s; return; }
+        if (state === 'playing' && retime) retime(); else retimeLater = true;
+    }
+    function cycleSpeed() { setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]); }
+    paintSpeed(false);
 
     var clean = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
     var sentence = function (s) { s = clean(s); return s && !/[.!?:"'\u201d\u2019)]$/.test(s) ? s + '.' : s; };

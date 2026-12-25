@@ -7,15 +7,24 @@
     "blog/The-Quiet-Power-of-Present-Living.html": "3282d620ef",
     "blog/The-Rise-of-Mindful-Living-in-a-Digital-World.html": "3282d620ef",
     "brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html": "0f017fbe91",
+    "brief/Applied-Materials-Commits--5B-to-Build-India-s-Semiconductor-Ecosystem.html": "9213ed3c6b",
     "brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html": "1edb79271c",
     "brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html": "1d02164807",
+    "brief/GE-Aerospace-Bets--11.75B-on-Vertical-Integration.html": "78c382962a",
+    "brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html": "3fd3227658",
     "brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html": "05ae30ead3",
     "brief/KKR-Set-for--3.3-Billion-Windfall-From-Aon-s--17-Billion-USI-Acquisition.html": "020b4088d7",
+    "brief/LNG-Canada-Moves-Toward--33B-Phase-2-Expansion.html": "49472cba97",
     "brief/OpenAI-Deepens-Financial-Ties-With-SB-Energy-Ahead-of-IPO.html": "2e2da44f3a",
     "brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html": "2008e3d7cf",
+    "brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html": "9bf11c5827",
+    "brief/Silver-Lake-Backed-Altera-Prepares-for--2B--IPO.html": "8779dff0e4",
     "brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html": "37e2ce31cf",
     "brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html": "3282d620ef",
     "brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html": "36a9c0471e",
+    "brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html": "483f5bfcdc",
+    "brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html": "9d72d1132f",
+    "brief/Volkswagen-Turns-to-JSW-for-a-More-Local-India-Strategy.html": "6994f14221",
     "room/bad-news-travels-slowly-to-the-top.html": "d83f663919",
     "room/innovation-pipeline-fallacy-resource-allocation.html": "b3d0ddda36",
     "room/the-hidden-cost-of-the-heroic-rescue.html": "46207a2944",
@@ -204,6 +213,21 @@
         }
       }
     },
+    "3fd3227658": {
+      "title": "Global Scramble for Gas Assets Drives Dealmaking to a Decade High",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Global Scramble for Gas Assets Drives Dealmaking to a Decade High",
+          "locale": "en-US",
+          "src": "assets/audio/3fd3227658/en-US-r1-cf93ea26.mp3",
+          "duration": 74.2,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T02:32:41Z"
+        }
+      }
+    },
     "46207a2944": {
       "title": "The Hidden Cost of the Heroic Rescue",
       "library": "room",
@@ -219,6 +243,66 @@
         }
       }
     },
+    "483f5bfcdc": {
+      "title": "UAE and Lebanon Revive Business Council as Economic Ties Accelerate",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "UAE and Lebanon Revive Business Council as Economic Ties Accelerate",
+          "locale": "en-US",
+          "src": "assets/audio/483f5bfcdc/en-US-r1-40a6da8c.mp3",
+          "duration": 77.3,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T05:14:41Z"
+        }
+      }
+    },
+    "49472cba97": {
+      "title": "LNG Canada Moves Toward $33B Phase 2 Expansion",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "LNG Canada Moves Toward $33B Phase 2 Expansion",
+          "locale": "en-US",
+          "src": "assets/audio/49472cba97/en-US-r1-3a3708be.mp3",
+          "duration": 58.3,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T03:05:07Z"
+        }
+      }
+    },
+    "6994f14221": {
+      "title": "Volkswagen Turns to JSW for a More Local India Strategy",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Volkswagen Turns to JSW for a More Local India Strategy",
+          "locale": "en-US",
+          "src": "assets/audio/6994f14221/en-US-r1-26b1b038.mp3",
+          "duration": 97.8,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T05:32:23Z"
+        }
+      }
+    },
+    "78c382962a": {
+      "title": "GE Aerospace Bets $11.75B on Vertical Integration",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "GE Aerospace Bets $11.75B on Vertical Integration",
+          "locale": "en-US",
+          "src": "assets/audio/78c382962a/en-US-r1-cfaa859a.mp3",
+          "duration": 110.3,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T02:24:40Z"
+        }
+      }
+    },
     "80b674f179": {
       "title": "The Information Trap in High-Pressure Decisions",
       "library": "room",
@@ -231,6 +315,66 @@
           "format": "narration",
           "speakers": 1,
           "published": "2026-12-25T00:44:41Z"
+        }
+      }
+    },
+    "8779dff0e4": {
+      "title": "Silver Lake-Backed Altera Prepares for $2B+ IPO",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Silver Lake-Backed Altera Prepares for $2B+ IPO",
+          "locale": "en-US",
+          "src": "assets/audio/8779dff0e4/en-US-r1-858f9cd6.mp3",
+          "duration": 108.2,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T04:30:10Z"
+        }
+      }
+    },
+    "9213ed3c6b": {
+      "title": "Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Applied Materials Commits $5B to Build India’s Semiconductor Ecosystem",
+          "locale": "en-US",
+          "src": "assets/audio/9213ed3c6b/en-US-r1-f6818cf6.mp3",
+          "duration": 60.6,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T01:43:55Z"
+        }
+      }
+    },
+    "9bf11c5827": {
+      "title": "Saudi PIF Weighs Combining EA and Savvy Games",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Saudi PIF Weighs Combining EA and Savvy Games",
+          "locale": "en-US",
+          "src": "assets/audio/9bf11c5827/en-US-r1-78e6bb0b.mp3",
+          "duration": 105.7,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T04:18:38Z"
+        }
+      }
+    },
+    "9d72d1132f": {
+      "title": "Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Vodafone Qatar Creates Subsidiary to Expand Telecom Infrastructure Assets",
+          "locale": "en-US",
+          "src": "assets/audio/9d72d1132f/en-US-r1-1b963c22.mp3",
+          "duration": 66.9,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T05:21:47Z"
         }
       }
     },

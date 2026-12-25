@@ -6,7 +6,16 @@
     "blog/Stay-Informed-with-Global-Headlines.html": "3282d620ef",
     "blog/The-Quiet-Power-of-Present-Living.html": "3282d620ef",
     "blog/The-Rise-of-Mindful-Living-in-a-Digital-World.html": "3282d620ef",
+    "brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html": "0f017fbe91",
+    "brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html": "1edb79271c",
+    "brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html": "1d02164807",
+    "brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html": "05ae30ead3",
+    "brief/KKR-Set-for--3.3-Billion-Windfall-From-Aon-s--17-Billion-USI-Acquisition.html": "020b4088d7",
+    "brief/OpenAI-Deepens-Financial-Ties-With-SB-Energy-Ahead-of-IPO.html": "2e2da44f3a",
+    "brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html": "2008e3d7cf",
+    "brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html": "37e2ce31cf",
     "brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html": "3282d620ef",
+    "brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html": "36a9c0471e",
     "room/bad-news-travels-slowly-to-the-top.html": "d83f663919",
     "room/innovation-pipeline-fallacy-resource-allocation.html": "b3d0ddda36",
     "room/the-hidden-cost-of-the-heroic-rescue.html": "46207a2944",
@@ -15,6 +24,51 @@
     "room/the-loudest-voice-in-the-room.html": "35c31375c6"
   },
   "stories": {
+    "020b4088d7": {
+      "title": "KKR Set for $3.3 Billion Windfall From Aon's $17 Billion USI Acquisition",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "KKR Set for $3.3 Billion Windfall From Aon's $17 Billion USI Acquisition",
+          "locale": "en-US",
+          "src": "assets/audio/020b4088d7/en-US-r1-7f520f07.mp3",
+          "duration": 140.5,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T02:58:44Z"
+        }
+      }
+    },
+    "05ae30ead3": {
+      "title": "Google Bets $15B on AI Infrastructure and Nuclear Power in Finland",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Google Bets $15B on AI Infrastructure and Nuclear Power in Finland",
+          "locale": "en-US",
+          "src": "assets/audio/05ae30ead3/en-US-r1-21f0bda7.mp3",
+          "duration": 101.8,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T02:43:46Z"
+        }
+      }
+    },
+    "0f017fbe91": {
+      "title": "Abu Dhabi Capital Takes Control of 752MW African Power Platform",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Abu Dhabi Capital Takes Control of 752MW African Power Platform",
+          "locale": "en-US",
+          "src": "assets/audio/0f017fbe91/en-US-r1-1fcefbb8.mp3",
+          "duration": 114.3,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T01:23:30Z"
+        }
+      }
+    },
     "16907ca459": {
       "title": "The Illusion of the War Room",
       "library": "room",
@@ -27,6 +81,66 @@
           "format": "narration",
           "speakers": 1,
           "published": "2026-12-25T00:19:26Z"
+        }
+      }
+    },
+    "1d02164807": {
+      "title": "GCC Captures Larger Share of Global Investment as Qatar FDI Surges",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "GCC Captures Larger Share of Global Investment as Qatar FDI Surges",
+          "locale": "en-US",
+          "src": "assets/audio/1d02164807/en-US-r1-c7e738a2.mp3",
+          "duration": 80.6,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T02:12:49Z"
+        }
+      }
+    },
+    "1edb79271c": {
+      "title": "China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "China’s $53.6B Financial Recapitalisation Could Redirect Insurer Capital Into Stocks",
+          "locale": "en-US",
+          "src": "assets/audio/1edb79271c/en-US-r1-f608bc8e.mp3",
+          "duration": 113.4,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T01:56:02Z"
+        }
+      }
+    },
+    "2008e3d7cf": {
+      "title": "Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Saudi Construction Pipeline Surpasses $29 Billion as Project Awards Accelerate",
+          "locale": "en-US",
+          "src": "assets/audio/2008e3d7cf/en-US-r1-8ae3c664.mp3",
+          "duration": 94.6,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T04:07:30Z"
+        }
+      }
+    },
+    "2e2da44f3a": {
+      "title": "OpenAI Deepens Financial Ties With SB Energy Ahead of IPO",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "OpenAI Deepens Financial Ties With SB Energy Ahead of IPO",
+          "locale": "en-US",
+          "src": "assets/audio/2e2da44f3a/en-US-r1-f05d26a6.mp3",
+          "duration": 149.5,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T03:28:22Z"
         }
       }
     },
@@ -57,6 +171,36 @@
           "format": "narration",
           "speakers": 1,
           "published": "2026-12-25T01:11:15Z"
+        }
+      }
+    },
+    "36a9c0471e": {
+      "title": "UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "UAE Commits $1 Billion to AI-Powered Satellite Infrastructure in France",
+          "locale": "en-US",
+          "src": "assets/audio/36a9c0471e/en-US-r1-76dcf05c.mp3",
+          "duration": 116.9,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T05:06:24Z"
+        }
+      }
+    },
+    "37e2ce31cf": {
+      "title": "TCS Unit and Partners Commit Up to $7.4B to Build India’s AI Infrastructure",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "TCS Unit and Partners Commit Up to $7.4B to Build India’s AI Infrastructure",
+          "locale": "en-US",
+          "src": "assets/audio/37e2ce31cf/en-US-r1-17f1f6da.mp3",
+          "duration": 117.2,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T04:54:02Z"
         }
       }
     },

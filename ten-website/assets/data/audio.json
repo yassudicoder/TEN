@@ -7,8 +7,11 @@
     "blog/The-Quiet-Power-of-Present-Living.html": "3282d620ef",
     "blog/The-Rise-of-Mindful-Living-in-a-Digital-World.html": "3282d620ef",
     "brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html": "3282d620ef",
+    "room/bad-news-travels-slowly-to-the-top.html": "d83f663919",
+    "room/innovation-pipeline-fallacy-resource-allocation.html": "b3d0ddda36",
     "room/the-hidden-cost-of-the-heroic-rescue.html": "46207a2944",
     "room/the-illusion-of-the-war-room.html": "16907ca459",
+    "room/the-information-trap-in-high-pressure-decisions.html": "80b674f179",
     "room/the-loudest-voice-in-the-room.html": "35c31375c6"
   },
   "stories": {
@@ -69,6 +72,51 @@
           "format": "narration",
           "speakers": 1,
           "published": "2026-12-24T23:54:38Z"
+        }
+      }
+    },
+    "80b674f179": {
+      "title": "The Information Trap in High-Pressure Decisions",
+      "library": "room",
+      "audio": {
+        "en": {
+          "title": "The Information Trap in High-Pressure Decisions",
+          "locale": "en-US",
+          "src": "assets/audio/80b674f179/en-US-r1-c5a81402.mp3",
+          "duration": 238.7,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T00:44:41Z"
+        }
+      }
+    },
+    "b3d0ddda36": {
+      "title": "The Innovation Pipeline Fallacy",
+      "library": "room",
+      "audio": {
+        "en": {
+          "title": "The Innovation Pipeline Fallacy",
+          "locale": "en-US",
+          "src": "assets/audio/b3d0ddda36/en-US-r1-386ec0d2.mp3",
+          "duration": 252.8,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-24T23:25:13Z"
+        }
+      }
+    },
+    "d83f663919": {
+      "title": "Bad News Travels Slowly to the Top",
+      "library": "room",
+      "audio": {
+        "en": {
+          "title": "Bad News Travels Slowly to the Top",
+          "locale": "en-US",
+          "src": "assets/audio/d83f663919/en-US-r1-4c9e3322.mp3",
+          "duration": 254.7,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-24T22:57:42Z"
         }
       }
     }

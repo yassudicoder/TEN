@@ -7,24 +7,33 @@
     "blog/The-Quiet-Power-of-Present-Living.html": "3282d620ef",
     "blog/The-Rise-of-Mindful-Living-in-a-Digital-World.html": "3282d620ef",
     "brief/Abu-Dhabi-Capital-Takes-Control-of-752MW-African-Power-Platform.html": "0f017fbe91",
+    "brief/Anthropic-Locks-In--35-Billion-of-AI-Compute-as-Nvidia-Deepens-Infrastructure-Role.html": "b172d3b008",
     "brief/Applied-Materials-Commits--5B-to-Build-India-s-Semiconductor-Ecosystem.html": "9213ed3c6b",
     "brief/China-s--53.6B-Financial-Recapitalisation-Could-Redirect-Insurer-Capital-Into-Stocks.html": "1edb79271c",
+    "brief/EQT-and-Norges-Join-Forces-to-Bid-for-Acciona-Energia.html": "a1b1e5ab61",
     "brief/GCC-Captures-Larger-Share-of-Global-Investment-as-Qatar-FDI-Surges.html": "1d02164807",
     "brief/GE-Aerospace-Bets--11.75B-on-Vertical-Integration.html": "78c382962a",
     "brief/Global-Scramble-for-Gas-Assets-Drives-Dealmaking-to-a-Decade-High.html": "3fd3227658",
     "brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html": "05ae30ead3",
     "brief/KKR-Set-for--3.3-Billion-Windfall-From-Aon-s--17-Billion-USI-Acquisition.html": "020b4088d7",
     "brief/LNG-Canada-Moves-Toward--33B-Phase-2-Expansion.html": "49472cba97",
+    "brief/Nexperia-and-Tata-Electronics-Build-Semiconductor-Manufacturing-Partnership.html": "cb197455ce",
     "brief/OpenAI-Deepens-Financial-Ties-With-SB-Energy-Ahead-of-IPO.html": "2e2da44f3a",
+    "brief/Paramount-Moves-Closer-to-Clearing--110B-Warner-Bros.-Deal.html": "bdec2bc45e",
+    "brief/SLB-Expands-Into-Data-Centre-Infrastructure-With--4.1-Billion-Kelvion-Acquisition.html": "a5b4b1b52f",
+    "brief/Saudi-Capital-Expands-Into-European-Leisure-With--6-Billion-Paris-Project.html": "d990de58b1",
     "brief/Saudi-Construction-Pipeline-Surpasses--29-Billion-as-Project-Awards-Accelerate.html": "2008e3d7cf",
     "brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html": "9bf11c5827",
     "brief/Silver-Lake-Backed-Altera-Prepares-for--2B--IPO.html": "8779dff0e4",
+    "brief/South-Korea-Weighs--22.3B-Texas-Gas-Plant-to-Power-AI-Demand.html": "f753d612c5",
     "brief/TCS-Unit-Commits-Up-to--7.4B-to-Build-India-s-AI-Infrastructure.html": "37e2ce31cf",
     "brief/Toyota-Targets--6.4B-Annual-Factory-Automation-Spend.html": "3282d620ef",
     "brief/UAE-Commits--1-Billion-to-AI-Powered-Satellite-Infrastructure-in-France.html": "36a9c0471e",
     "brief/UAE-and-Lebanon-Revive-Business-Council-as-Economic-Ties-Accelerate.html": "483f5bfcdc",
     "brief/Vodafone-Qatar-Creates-Subsidiary-to-Expand-Telecom-Infrastructure-Assets.html": "9d72d1132f",
     "brief/Volkswagen-Turns-to-JSW-for-a-More-Local-India-Strategy.html": "6994f14221",
+    "brief/Waterland-Prepares-Higher-Bid-for-Gamma-Communications.html": "eabc05e00e",
+    "brief/Yotta-Targets-Up-to--1.5B-IPO-as-India-s-AI-Infrastructure-Race-Accelerates.html": "ab925376f1",
     "room/bad-news-travels-slowly-to-the-top.html": "d83f663919",
     "room/innovation-pipeline-fallacy-resource-allocation.html": "b3d0ddda36",
     "room/the-hidden-cost-of-the-heroic-rescue.html": "46207a2944",
@@ -378,6 +387,66 @@
         }
       }
     },
+    "a1b1e5ab61": {
+      "title": "EQT and Norges Join Forces to Bid for Acciona Energia",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "EQT and Norges Join Forces to Bid for Acciona Energia",
+          "locale": "en-US",
+          "src": "assets/audio/a1b1e5ab61/en-US-r1-488f60eb.mp3",
+          "duration": 75.0,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T02:04:11Z"
+        }
+      }
+    },
+    "a5b4b1b52f": {
+      "title": "SLB Expands Into Data-Centre Infrastructure With $4.1 Billion Kelvion Acquisition",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "SLB Expands Into Data-Centre Infrastructure With $4.1 Billion Kelvion Acquisition",
+          "locale": "en-US",
+          "src": "assets/audio/a5b4b1b52f/en-US-r1-97180b95.mp3",
+          "duration": 151.0,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T03:50:36Z"
+        }
+      }
+    },
+    "ab925376f1": {
+      "title": "Yotta Targets Up to $1.5B IPO as India’s AI Infrastructure Race Accelerates",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Yotta Targets Up to $1.5B IPO as India’s AI Infrastructure Race Accelerates",
+          "locale": "en-US",
+          "src": "assets/audio/ab925376f1/en-US-r1-452c94b6.mp3",
+          "duration": 140.6,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T05:59:02Z"
+        }
+      }
+    },
+    "b172d3b008": {
+      "title": "Anthropic Locks In $35 Billion of AI Compute as Nvidia Deepens Infrastructure Role",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Anthropic Locks In $35 Billion of AI Compute as Nvidia Deepens Infrastructure Role",
+          "locale": "en-US",
+          "src": "assets/audio/b172d3b008/en-US-r1-39417ed9.mp3",
+          "duration": 126.1,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T01:37:06Z"
+        }
+      }
+    },
     "b3d0ddda36": {
       "title": "The Innovation Pipeline Fallacy",
       "library": "room",
@@ -393,6 +462,36 @@
         }
       }
     },
+    "bdec2bc45e": {
+      "title": "Paramount Moves Closer to Clearing $110B Warner Bros. Deal",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Paramount Moves Closer to Clearing $110B Warner Bros. Deal",
+          "locale": "en-US",
+          "src": "assets/audio/bdec2bc45e/en-US-r1-8a73034c.mp3",
+          "duration": 55.2,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T03:34:29Z"
+        }
+      }
+    },
+    "cb197455ce": {
+      "title": "Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Nexperia and Tata Electronics Build Semiconductor Manufacturing Partnership",
+          "locale": "en-US",
+          "src": "assets/audio/cb197455ce/en-US-r1-62ea691a.mp3",
+          "duration": 68.3,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T03:12:38Z"
+        }
+      }
+    },
     "d83f663919": {
       "title": "Bad News Travels Slowly to the Top",
       "library": "room",
@@ -405,6 +504,51 @@
           "format": "narration",
           "speakers": 1,
           "published": "2026-12-24T22:57:42Z"
+        }
+      }
+    },
+    "d990de58b1": {
+      "title": "Saudi Capital Expands Into European Leisure With €6 Billion Paris Project",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Saudi Capital Expands Into European Leisure With €6 Billion Paris Project",
+          "locale": "en-US",
+          "src": "assets/audio/d990de58b1/en-US-r1-3cec055c.mp3",
+          "duration": 65.8,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T03:57:38Z"
+        }
+      }
+    },
+    "eabc05e00e": {
+      "title": "Waterland Prepares Higher Bid for Gamma Communications",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "Waterland Prepares Higher Bid for Gamma Communications",
+          "locale": "en-US",
+          "src": "assets/audio/eabc05e00e/en-US-r1-d19c9fca.mp3",
+          "duration": 108.4,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T05:43:58Z"
+        }
+      }
+    },
+    "f753d612c5": {
+      "title": "South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand",
+      "library": "brief",
+      "audio": {
+        "en": {
+          "title": "South Korea Weighs $22.3B Texas Gas Plant to Power AI Demand",
+          "locale": "en-US",
+          "src": "assets/audio/f753d612c5/en-US-r1-2294e24a.mp3",
+          "duration": 104.4,
+          "format": "narration",
+          "speakers": 1,
+          "published": "2026-12-25T04:41:20Z"
         }
       }
     }

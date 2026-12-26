@@ -968,23 +968,19 @@
             @media (min-width: 992px) { .ten-tcard-title { font-size: 1.0625rem; } }
 
             /* ---------- 5. TEN | GLOBAL CEO: the portraits on a full-width chessboard banner ---------- */
-            /* The banner: black and white squares with the full TEN logo in each (assets/imgs/brand/ten-chess.png, made
-               by make_chess.py; one tile is two squares across, and the squares grow with the screen so the logo stays
-               readable). It runs edge to edge and behind the whole row of portraits. */
-            /* Seen through frosted glass: the board is blurred (--ten-blur grows with the squares; the board is drawn
-               larger than the band so the blur has no soft edge), then a thin frost and a hairline at the top and foot */
-            .ten-ceo-band { --ten-sq: 80px; --ten-blur: calc(var(--ten-sq) * 0.16); position: relative; isolation: isolate; overflow: hidden; padding: 40px 0; }
+            /* The banner: a chessboard in the page's own colours, edge to edge behind the whole row. Every other square is
+               tinted with the ink (navy in light, white in dark) and the rest are the page itself, so the page's lines run
+               on through the board; it fades into the page at the top and foot. The squares are the mask
+               (assets/imgs/brand/ten-board.png, two squares across, drawn by make_lines.py) and grow with the screen. */
+            .ten-ceo-band { --ten-sq: 80px; --ten-fade: 36px; --ten-board: rgba(0, 16, 38, 0.17); position: relative; isolation: isolate; padding: 40px 0; }
+            [data-bs-theme=dark] .ten-ceo-band { --ten-board: rgba(255, 255, 255, 0.15); }
             .ten-ceo-band::before {
-                content: ""; position: absolute; inset: calc(var(--ten-blur) * -3); z-index: -2;
-                background: #0A0A0A url("assets/imgs/brand/ten-chess.png") 50% 50% / calc(var(--ten-sq) * 2) repeat;
-                filter: blur(var(--ten-blur));
+                content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ten-board); pointer-events: none;
+                -webkit-mask: url("assets/imgs/brand/ten-board.png") 50% 50% / calc(var(--ten-sq) * 2), linear-gradient(180deg, transparent, #000 var(--ten-fade), #000 calc(100% - var(--ten-fade)), transparent);
+                -webkit-mask-composite: source-in;
+                mask: url("assets/imgs/brand/ten-board.png") 50% 50% / calc(var(--ten-sq) * 2), linear-gradient(180deg, transparent, #000 var(--ten-fade), #000 calc(100% - var(--ten-fade)), transparent);
+                mask-composite: intersect;
             }
-            .ten-ceo-band::after {
-                content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0.1);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
-            }
-            [data-bs-theme=dark] .ten-ceo-band::before { filter: blur(var(--ten-blur)) brightness(0.86); }
-            [data-bs-theme=dark] .ten-ceo-band::after { background: rgba(0, 0, 0, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.06); }
             /* The label, then the portraits; the gap between them is the carousel's own gap */
             .ten-ceo-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
             /* Swiper centres itself with auto margins, which in a grid would size it to its slides: fill the column instead */
@@ -994,8 +990,8 @@
                logo's size (that logo is 250px wide, so its TEN stands 41px); on phones the portraits are shorter than
                the lockup, so there it scales down to stay within their height */
             .ten-ceo-mark { --h: min(41px, 11.6vw - 13px); --pad: 12px; position: relative; width: calc(var(--h) * 1.16 + var(--pad) * 2); margin: 0; line-height: 0; }
-            /* No label behind it: a soft shadow keeps the white lockup clear where the blurred board is light */
-            .ten-ceo-mark .ten-lockup { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45)); }
+            /* In the ink of the section titles: navy in light, white in dark */
+            [data-bs-theme=dark] .ten-lockup img { content: url("assets/imgs/brand/ten-mark-white.png"); }
             .ten-lockup {
                 position: absolute; left: var(--pad); bottom: 14px; display: inline-flex; align-items: center; gap: calc(var(--h) * 0.3);
                 width: max-content; white-space: nowrap; transform-origin: 0 100%; transform: rotate(-90deg) translateY(100%);
@@ -1003,7 +999,7 @@
             .ten-lockup > * { flex: none; }
             .ten-lockup img { display: block; width: auto; height: var(--h); }
             .ten-lockup-rule { flex: none; width: 2px; height: calc(var(--h) * 1.16); background: #ECA410; }
-            .ten-lockup-words { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--h) * 0.18); font-family: var(--ten-serif); font-weight: 600; font-size: calc(var(--h) * 0.42); line-height: 0.74; letter-spacing: 0.24em; text-transform: uppercase; color: #fff; }
+            .ten-lockup-words { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--h) * 0.18); font-family: var(--ten-serif); font-weight: 600; font-size: calc(var(--h) * 0.42); line-height: 0.74; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ten-ink); }
             .ten-lockup-words > span { display: block; margin-right: -0.24em; }
             /* A long word (INVESTORS) is set smaller, so the lockup stays within the portraits' height on phones too */
             .ten-lockup-words--long { gap: calc(var(--h) * 0.22); font-size: calc(var(--h) * 0.33); }
@@ -1014,21 +1010,20 @@
                 .ten-ceo-mark { --h: 35px; }
             }
             @media (min-width: 768px) {
-                .ten-ceo-band { --ten-sq: 96px; padding: 56px 0; }
+                .ten-ceo-band { --ten-sq: 96px; --ten-fade: 52px; padding: 56px 0; }
                 .ten-ceo-mark { --h: 41px; --pad: 16px; }
                 .ten-lockup { bottom: 18px; }
             }
             @media (min-width: 992px) { .ten-ceo-layout { column-gap: 20px; } }
             @media (min-width: 1200px) {
-                .ten-ceo-band { --ten-sq: 112px; padding: 64px 0; }
+                .ten-ceo-band { --ten-sq: 112px; --ten-fade: 60px; padding: 64px 0; }
                 .ten-ceo-layout { column-gap: 24px; }
                 .ten-ceo-mark { --pad: 18px; }
             }
 
             /* CEO card: the portrait, darkening at its foot, with the name, a short gold rule and the role on it */
             .ten-ceo {
-                position: relative; margin: 0; overflow: hidden; border-radius: var(--ten-r-card); background: #0B0B0B;
-                box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 18px 36px -18px rgba(0, 0, 0, 0.7);
+                position: relative; margin: 0; overflow: hidden; border-radius: var(--ten-r-card);
             }
             .ten-ceo::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); pointer-events: none; }
             .ten-ceo-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1A1A1A; }
@@ -1274,7 +1269,7 @@
                         <h2 class="ten-ceo-mark" id="leadersTitle">
                             <span class="ten-sr">TEN Global CEOs</span>
                             <span class="ten-lockup" aria-hidden="true">
-                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <img src="assets/imgs/brand/ten-mark.png" alt="" width="797" height="279">
                                 <span class="ten-lockup-rule"></span>
                                 <span class="ten-lockup-words"><span>Global</span><span>CEO</span></span>
                             </span>
@@ -1526,7 +1521,7 @@
                         <h2 class="ten-ceo-mark" id="middleEastLeadersTitle">
                             <span class="ten-sr">TEN Middle East Leaders</span>
                             <span class="ten-lockup" aria-hidden="true">
-                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <img src="assets/imgs/brand/ten-mark.png" alt="" width="797" height="279">
                                 <span class="ten-lockup-rule"></span>
                                 <span class="ten-lockup-words ten-lockup-words--3"><span>Middle</span><span>East</span><span>Leaders</span></span>
                             </span>
@@ -1755,7 +1750,7 @@
                         <h2 class="ten-ceo-mark" id="globalLeadersTitle">
                             <span class="ten-sr">TEN Global Leaders</span>
                             <span class="ten-lockup" aria-hidden="true">
-                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <img src="assets/imgs/brand/ten-mark.png" alt="" width="797" height="279">
                                 <span class="ten-lockup-rule"></span>
                                 <span class="ten-lockup-words"><span>Global</span><span>Leaders</span></span>
                             </span>
@@ -1982,7 +1977,7 @@
                         <h2 class="ten-ceo-mark" id="globalCtoTitle">
                             <span class="ten-sr">TEN Global CTOs</span>
                             <span class="ten-lockup" aria-hidden="true">
-                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <img src="assets/imgs/brand/ten-mark.png" alt="" width="797" height="279">
                                 <span class="ten-lockup-rule"></span>
                                 <span class="ten-lockup-words"><span>Global</span><span>CTO</span></span>
                             </span>
@@ -2192,7 +2187,7 @@
                         <h2 class="ten-ceo-mark" id="globalCxoTitle">
                             <span class="ten-sr">TEN Global CXOs</span>
                             <span class="ten-lockup" aria-hidden="true">
-                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <img src="assets/imgs/brand/ten-mark.png" alt="" width="797" height="279">
                                 <span class="ten-lockup-rule"></span>
                                 <span class="ten-lockup-words"><span>Global</span><span>CXO</span></span>
                             </span>
@@ -2380,7 +2375,7 @@
                         <h2 class="ten-ceo-mark" id="globalInvestorsTitle">
                             <span class="ten-sr">TEN Global Investors</span>
                             <span class="ten-lockup" aria-hidden="true">
-                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <img src="assets/imgs/brand/ten-mark.png" alt="" width="797" height="279">
                                 <span class="ten-lockup-rule"></span>
                                 <span class="ten-lockup-words ten-lockup-words--long"><span>Global</span><span>Investors</span></span>
                             </span>

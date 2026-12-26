@@ -688,7 +688,7 @@
                 display: inline-flex; align-items: center; gap: 8px; line-height: 1; white-space: nowrap; cursor: pointer;
                 font-size: 0.9375rem; font-weight: 500; color: var(--ten-ink); transition: border-color 0.2s, color 0.2s;
             }
-            .ten-listen { height: 38px; padding: 0 14px 0 4px; border: 1px solid var(--ten-line); border-radius: 999px; background: transparent; }
+            .ten-listen { height: 38px; padding: 0 14px 0 4px; border: 1px solid var(--ten-line); border-radius: 999px; background: var(--ten-page); }
             .ten-listen[hidden] { display: none; }
             .ten-listen-ico { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ten-gold); color: var(--ten-on-gold); }
             .ten-listen-ico svg { width: 14px; height: 14px; fill: currentColor; }
@@ -736,7 +736,7 @@
             .ten-mark-words > span { display: block; margin-right: -0.22em; }
             /* Phones: both header actions are round buttons, so the name keeps its room */
             @media (max-width: 575.98px) {
-                .ten-head--mark .ten-viewall { justify-content: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--ten-line); border-radius: 999px; }
+                .ten-head--mark .ten-viewall { justify-content: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--ten-line); border-radius: 999px; background: var(--ten-page); }
                 .ten-head--mark .ten-viewall-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
                 .ten-head--mark .ten-head-actions { gap: 8px; }
             }
@@ -1005,6 +1005,10 @@
             .ten-lockup-rule { flex: none; width: 2px; height: calc(var(--h) * 1.16); background: #ECA410; }
             .ten-lockup-words { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--h) * 0.18); font-family: var(--ten-serif); font-weight: 600; font-size: calc(var(--h) * 0.42); line-height: 0.74; letter-spacing: 0.24em; text-transform: uppercase; color: #fff; }
             .ten-lockup-words > span { display: block; margin-right: -0.24em; }
+            /* A long word (INVESTORS) is set smaller, so the lockup stays within the portraits' height on phones too */
+            .ten-lockup-words--long { gap: calc(var(--h) * 0.22); font-size: calc(var(--h) * 0.33); }
+            /* Three words (MIDDLE EAST LEADERS), stacked like the logo's own three */
+            .ten-lockup-words--3 { gap: calc(var(--h) * 0.14); font-size: calc(var(--h) * 0.31); }
             @media (min-width: 576px) {
                 .ten-ceo-layout { column-gap: 16px; }
                 .ten-ceo-mark { --h: 35px; }
@@ -1263,11 +1267,11 @@
             </div>
         </section>
 
-        <section class="ten-sec ten-ceo-sec" id="leaders" aria-labelledby="tenCeosTitle">
+        <section class="ten-sec ten-ceo-sec" id="leaders" aria-labelledby="leadersTitle">
             <div class="ten-ceo-band">
                 <div class="container">
                     <div class="ten-ceo-layout">
-                        <h2 class="ten-ceo-mark" id="tenCeosTitle">
+                        <h2 class="ten-ceo-mark" id="leadersTitle">
                             <span class="ten-sr">TEN Global CEOs</span>
                             <span class="ten-lockup" aria-hidden="true">
                                 <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
@@ -1279,7 +1283,7 @@
                             <div class="swiper-wrapper">
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/john-ternus-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/john-ternus.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">John Ternus</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1289,7 +1293,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/jensen-huang-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/jensen-huang.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Jensen Huang</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1300,7 +1304,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/sundar-pichai-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/sundar-pichai.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Sundar Pichai</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1311,7 +1315,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/satya-nadella-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/satya-nadella.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Satya Nadella</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1322,7 +1326,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo ten-ceo--link">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/andy-jassy-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/andy-jassy.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Andy Jassy</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1333,7 +1337,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/cc-wei-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/cc-wei.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">C. C. Wei</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1343,7 +1347,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/amin-nasser-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/amin-nasser.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Amin H. Nasser</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1353,7 +1357,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/elon-musk-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/elon-musk.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Elon Musk</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1363,7 +1367,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/mark-zuckerberg-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/mark-zuckerberg.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Mark Zuckerberg</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1373,7 +1377,7 @@
                         </div>
                         <div class="swiper-slide">
                                 <figure class="ten-ceo">
-                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/hock-tan-chess.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/ceos/hock-tan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
                                     <figcaption class="ten-ceo-tag">
                                         <span class="ten-ceo-name">Hock Tan</span>
                                         <span class="ten-ceo-rule" aria-hidden="true"></span>
@@ -1515,6 +1519,129 @@
             </div>
         </section>
 
+        <section class="ten-sec ten-ceo-sec" id="middleEastLeaders" aria-labelledby="middleEastLeadersTitle">
+            <div class="ten-ceo-band">
+                <div class="container">
+                    <div class="ten-ceo-layout">
+                        <h2 class="ten-ceo-mark" id="middleEastLeadersTitle">
+                            <span class="ten-sr">TEN Middle East Leaders</span>
+                            <span class="ten-lockup" aria-hidden="true">
+                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <span class="ten-lockup-rule"></span>
+                                <span class="ten-lockup-words ten-lockup-words--3"><span>Middle</span><span>East</span><span>Leaders</span></span>
+                            </span>
+                        </h2>
+                        <div class="swiper ten-swiper ten-swiper-mideast">
+                            <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/sultan-al-jaber.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Sultan Al Jaber</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, ADNOC</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="deep_dive/ADNOC-Distribution--How-an-Oil-Retailer-Is-Reinventing-Mobility.html" title="ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility" aria-label="Read on TEN: ADNOC Distribution: How an Oil Retailer Is Reinventing Mobility"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/yasir-al-rumayyan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Yasir Al-Rumayyan</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Governor, PIF</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="brief/Saudi-PIF-Weighs-Combining-EA-and-Savvy-Games.html" title="Saudi PIF Weighs Combining EA and Savvy Games" aria-label="Read on TEN: Saudi PIF Weighs Combining EA and Savvy Games"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/mohamed-alabbar.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Mohamed Alabbar</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Founder, Emaar</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/saad-al-kaabi.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Saad Al-Kaabi</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, QatarEnergy</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/muna-al-gurg.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Muna Al Gurg</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Vice Chair, Al Gurg Group</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/khaldoon-al-mubarak.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Khaldoon Al Mubarak</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Mubadala</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/haitham-al-ghais.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Haitham Al Ghais</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Secretary General, OPEC</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/mohammed-al-jadaan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Mohammed Al-Jadaan</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Finance Minister, Saudi Arabia</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/badr-jafar.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Badr Jafar</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Crescent Enterprises</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/omar-al-olama.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Omar Al Olama</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">AI Minister, UAE</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="ten-sec" id="tenDecisions" aria-labelledby="tenDecisionsTitle">
             <div class="container">
                 <div class="ten-head ten-head--mark">
@@ -1615,6 +1742,127 @@
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="descisions/Buying-Companies-Isn-t-Always-the-Fastest-Way-to-Grow.html">Buying Companies Isn&#039;t Always the Fastest Way to Grow</a></h3>
                             </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ten-sec ten-ceo-sec" id="globalLeaders" aria-labelledby="globalLeadersTitle">
+            <div class="ten-ceo-band">
+                <div class="container">
+                    <div class="ten-ceo-layout">
+                        <h2 class="ten-ceo-mark" id="globalLeadersTitle">
+                            <span class="ten-sr">TEN Global Leaders</span>
+                            <span class="ten-lockup" aria-hidden="true">
+                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <span class="ten-lockup-rule"></span>
+                                <span class="ten-lockup-words"><span>Global</span><span>Leaders</span></span>
+                            </span>
+                        </h2>
+                        <div class="swiper ten-swiper ten-swiper-leaders">
+                            <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/kevin-warsh.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Kevin Warsh</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Chair, Federal Reserve</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/christine-lagarde.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Christine Lagarde</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">President, European Central Bank</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/ajay-banga.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Ajay Banga</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">President, World Bank</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/kristalina-georgieva.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Kristalina Georgieva</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Managing Director, IMF</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/andrew-bailey.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Andrew Bailey</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Governor, Bank of England</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/ngozi-okonjo-iweala.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Ngozi Okonjo-Iweala</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Director-General, WTO</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/kazuo-ueda.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Kazuo Ueda</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Governor, Bank of Japan</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/fatih-birol.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Fatih Birol</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Executive Director, IEA</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/mathias-cormann.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Mathias Cormann</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Secretary-General, OECD</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/masato-kanda.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Masato Kanda</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">President, Asian Development Bank</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1727,6 +1975,110 @@
             </div>
         </section>
 
+        <section class="ten-sec ten-ceo-sec" id="globalCto" aria-labelledby="globalCtoTitle">
+            <div class="ten-ceo-band">
+                <div class="container">
+                    <div class="ten-ceo-layout">
+                        <h2 class="ten-ceo-mark" id="globalCtoTitle">
+                            <span class="ten-sr">TEN Global CTOs</span>
+                            <span class="ten-lockup" aria-hidden="true">
+                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <span class="ten-lockup-rule"></span>
+                                <span class="ten-lockup-words"><span>Global</span><span>CTO</span></span>
+                            </span>
+                        </h2>
+                        <div class="swiper ten-swiper ten-swiper-cto">
+                            <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/werner-vogels.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Werner Vogels</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CTO, Amazon</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="playbook/Scaling-Through-Standardization-Without-Killing-Innovation.html" title="Scaling Through Standardization Without Killing Innovation" aria-label="Read on TEN: Scaling Through Standardization Without Killing Innovation"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/will-grannis.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Will Grannis</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CTO, Google Cloud</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/mark-papermaster.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Mark Papermaster</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">President &amp; CTO, AMD</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/matei-zaharia.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Matei Zaharia</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CTO, Databricks</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/larry-ellison.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Larry Ellison</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Chairman &amp; CTO, Oracle</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/andrew-bosworth.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Andrew Bosworth</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CTO, Meta</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/kailash-nadh.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Kailash Nadh</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CTO, Zerodha</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="deep_dive/Zerodha--India-s-Largest-Broker-Broke-Every-Startup-Rule.html" title="Zerodha: India&#x27;s Largest Broker Broke Every Startup Rule" aria-label="Read on TEN: Zerodha: India&#x27;s Largest Broker Broke Every Startup Rule"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/mark-russinovich.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Mark Russinovich</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CTO, Microsoft Azure</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="playbook/Building-Resilient-Organizations-That-Thrive-Through-Change.html" title="Building Resilient Organizations That Thrive Through Change" aria-label="Read on TEN: Building Resilient Organizations That Thrive Through Change"></a>
+                                </figure>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="ten-sec" id="tenPlaybook" aria-labelledby="tenPlaybookTitle">
             <div class="container">
                 <div class="ten-head ten-head--mark">
@@ -1833,7 +2185,111 @@
             </div>
         </section>
 
-        <section class="ten-sec ten-sec--last" id="tenRoom" aria-labelledby="tenRoomTitle">
+        <section class="ten-sec ten-ceo-sec" id="globalCxo" aria-labelledby="globalCxoTitle">
+            <div class="ten-ceo-band">
+                <div class="container">
+                    <div class="ten-ceo-layout">
+                        <h2 class="ten-ceo-mark" id="globalCxoTitle">
+                            <span class="ten-sr">TEN Global CXOs</span>
+                            <span class="ten-lockup" aria-hidden="true">
+                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <span class="ten-lockup-rule"></span>
+                                <span class="ten-lockup-words"><span>Global</span><span>CXO</span></span>
+                            </span>
+                        </h2>
+                        <div class="swiper ten-swiper ten-swiper-cxo">
+                            <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/gwynne-shotwell.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Gwynne Shotwell</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">President &amp; COO, SpaceX</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/colette-kress.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Colette Kress</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CFO, Nvidia</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="brief/Anthropic-Locks-In--35-Billion-of-AI-Compute-as-Nvidia-Deepens-Infrastructure-Role.html" title="Anthropic Locks In $35 Billion of AI Compute as Nvidia Deepens Infrastructure Role" aria-label="Read on TEN: Anthropic Locks In $35 Billion of AI Compute as Nvidia Deepens Infrastructure Role"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/demis-hassabis.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Demis Hassabis</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Chief Scientist, Alphabet</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/sarah-friar.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Sarah Friar</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CFO, OpenAI</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="brief/OpenAI-Deepens-Financial-Ties-With-SB-Energy-Ahead-of-IPO.html" title="OpenAI Deepens Financial Ties With SB Energy Ahead of IPO" aria-label="Read on TEN: OpenAI Deepens Financial Ties With SB Energy Ahead of IPO"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/javier-olivan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Javier Olivan</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">COO, Meta</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/ruth-porat.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Ruth Porat</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Chief Investment Officer, Alphabet</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="brief/Google-Bets--15B-on-AI-Infrastructure-and-Nuclear-Power-in-Finland.html" title="Google Bets $15B on AI Infrastructure and Nuclear Power in Finland" aria-label="Read on TEN: Google Bets $15B on AI Infrastructure and Nuclear Power in Finland"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/michelle-zatlyn.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Michelle Zatlyn</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">President, Cloudflare</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/david-wehner.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">David Wehner</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Chief Strategy Officer, Meta</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ten-sec" id="tenRoom" aria-labelledby="tenRoomTitle">
             <div class="container">
                 <div class="ten-head ten-head--mark">
                     <div class="ten-head-text">
@@ -1911,6 +2367,119 @@
                                 </div>
                                 <h3 class="ten-title ten-tcard-title"><a href="room/the-loudest-voice-in-the-room.html">The Loudest Voice in the Room Is Rarely the Best Informed</a></h3>
                             </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ten-sec ten-ceo-sec ten-sec--last" id="globalInvestors" aria-labelledby="globalInvestorsTitle">
+            <div class="ten-ceo-band">
+                <div class="container">
+                    <div class="ten-ceo-layout">
+                        <h2 class="ten-ceo-mark" id="globalInvestorsTitle">
+                            <span class="ten-sr">TEN Global Investors</span>
+                            <span class="ten-lockup" aria-hidden="true">
+                                <img src="assets/imgs/brand/ten-mark-white.png" alt="" width="797" height="279">
+                                <span class="ten-lockup-rule"></span>
+                                <span class="ten-lockup-words ten-lockup-words--long"><span>Global</span><span>Investors</span></span>
+                            </span>
+                        </h2>
+                        <div class="swiper ten-swiper ten-swiper-investors">
+                            <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/larry-fink.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Larry Fink</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, BlackRock</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/greg-abel.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Greg Abel</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Berkshire Hathaway</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="playbook/Building-Long-Term-Competitive-Advantage-Through-Capital-Allocation.html" title="Building Long-Term Competitive Advantage Through Capital Allocation" aria-label="Read on TEN: Building Long-Term Competitive Advantage Through Capital Allocation"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/cathie-wood.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Cathie Wood</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, ARK Invest</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/masayoshi-son.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Masayoshi Son</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, SoftBank</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/stephen-a-schwarzman.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Stephen A. Schwarzman</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Blackstone</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo ten-ceo--link">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/nicolai-tangen.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Nicolai Tangen</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Norges Bank Investment Management</span><span class="ten-ceo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.75 6.75L19.25 12L13.75 17.25M19 12H4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                                    </figcaption>
+                                    <a class="ten-ceo-hit" href="brief/EQT-and-Norges-Join-Forces-to-Bid-for-Acciona-Energia.html" title="EQT and Norges Join Forces to Bid for Acciona Energia" aria-label="Read on TEN: EQT and Norges Join Forces to Bid for Acciona Energia"></a>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/ray-dalio.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Ray Dalio</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Founder, Bridgewater</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/robert-f-smith.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Robert F. Smith</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">CEO, Vista Equity Partners</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                        <div class="swiper-slide">
+                                <figure class="ten-ceo">
+                                    <div class="ten-ceo-photo ten-media"><img src="assets/imgs/leaders/vinod-khosla.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                                    <figcaption class="ten-ceo-tag">
+                                        <span class="ten-ceo-name">Vinod Khosla</span>
+                                        <span class="ten-ceo-rule" aria-hidden="true"></span>
+                                        <span class="ten-ceo-foot"><span class="ten-ceo-role">Founder, Khosla Ventures</span></span>
+                                    </figcaption>
+                                </figure>
+                        </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2115,6 +2684,51 @@
                 <li>Elon Musk: <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg" rel="noopener" target="_blank">photo</a> by Gage Skidmore, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
                 <li>Mark Zuckerberg: <a href="https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg" rel="noopener" target="_blank">photo</a> by The White House, public domain</li>
                 <li>Hock Tan: <a href="https://commons.wikimedia.org/wiki/File:Hock_Tan_2022.png" rel="noopener" target="_blank">photo</a> by Greg Bezat / Broadcom, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Sultan Al Jaber: <a href="https://commons.wikimedia.org/wiki/File:Sultan_Al_Jaber_-_2023_(cropped).jpg" rel="noopener" target="_blank">photo</a> by Arctic Circle, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Yasir Al-Rumayyan: <a href="https://commons.wikimedia.org/wiki/File:Yasir_Al-Rumayyan_Argentina_v_Spain_19_July_2026-285.jpg" rel="noopener" target="_blank">photo</a> by Bryan Berlin, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Mohamed Alabbar: <a href="https://commons.wikimedia.org/wiki/File:Alabbar_new.jpg" rel="noopener" target="_blank">photo</a> by Ashwin619007, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a></li>
+                <li>Saad Al-Kaabi: <a href="https://commons.wikimedia.org/wiki/File:Saad_Sherida_al-Kaabi.jpg" rel="noopener" target="_blank">photo</a> by Press Service of the President of Azerbaijan, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Muna Al Gurg: <a href="https://commons.wikimedia.org/wiki/File:Muna_Al_Gurg.jpg" rel="noopener" target="_blank">photo</a> by Siddharth Siva, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Khaldoon Al Mubarak: <a href="https://commons.wikimedia.org/wiki/File:Khaldoon_Al_Mubarak_-_The_White_House_-_54410779860_(cropped)_2.jpg" rel="noopener" target="_blank">photo</a> by The White House, public domain</li>
+                <li>Haitham Al Ghais: <a href="https://commons.wikimedia.org/wiki/File:Au%C3%9Fenministerin_Beate_Meinl-Reisinger_empfing_OPEC-Generalsekret%C3%A4r_Haitham_Al_Ghais,_2025-05-05_-_MGR3596_(cropped).jpg" rel="noopener" target="_blank">photo</a> by Austrian Foreign Ministry, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Mohammed Al-Jadaan: <a href="https://commons.wikimedia.org/wiki/File:SaudiFinanceMinister2025IMF.png" rel="noopener" target="_blank">photo</a> by Jedyrris, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a></li>
+                <li>Badr Jafar: <a href="https://commons.wikimedia.org/wiki/File:Badr_Jafar_at_COP28.jpg" rel="noopener" target="_blank">photo</a> by Web Master, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a></li>
+                <li>Omar Al Olama: <a href="https://commons.wikimedia.org/wiki/File:Omar_Sultan_Al_Olama_at_the_2023_World_Economic_Forum_(cropped).jpg" rel="noopener" target="_blank">photo</a> by World Economic Forum, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Kevin Warsh: <a href="https://commons.wikimedia.org/wiki/File:Official_portrait_of_Kevin_M._Warsh_(cropped)2.jpg" rel="noopener" target="_blank">photo</a> by Federal Reserve, public domain</li>
+                <li>Christine Lagarde: <a href="https://commons.wikimedia.org/wiki/File:Lagarde_ECB_Portrait_2019.jpg" rel="noopener" target="_blank">photo</a> by Lemrich / European Central Bank, free to use with attribution</li>
+                <li>Ajay Banga: <a href="https://commons.wikimedia.org/wiki/File:Ajay_Banga_portrait.jpg" rel="noopener" target="_blank">photo</a> by Lula Oficial, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Kristalina Georgieva: <a href="https://commons.wikimedia.org/wiki/File:Kristalina_Georgieva_Headshot.jpg" rel="noopener" target="_blank">photo</a> by Grant Ellis / World Bank Group, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Andrew Bailey: <a href="https://commons.wikimedia.org/wiki/File:Andrew_Bailey_and_Jane_Hartley_(Andrew_Bailey_3x4_cropped).jpg" rel="noopener" target="_blank">photo</a> by Office of the U.S. Ambassador to the U.K., public domain</li>
+                <li>Ngozi Okonjo-Iweala: <a href="https://commons.wikimedia.org/wiki/File:Ngozi_Okonjo-Iweala_takes_over_as_new_WTO_Director-General,_1_March_2021_(50993534756)_(cropped).jpg" rel="noopener" target="_blank">photo</a> by World Trade Organization, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a></li>
+                <li>Kazuo Ueda: <a href="https://commons.wikimedia.org/wiki/File:BOJ_governor_Kazuo_Ueda_(cropped).jpg" rel="noopener" target="_blank">photo</a> by Cabinet Public Affairs Office, Japan, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Fatih Birol: <a href="https://commons.wikimedia.org/wiki/File:Fatih_Birol,_IEA_Executive_Director_(2025)_(cropped).jpg" rel="noopener" target="_blank">photo</a> by OECD / IEA, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Mathias Cormann: <a href="https://commons.wikimedia.org/wiki/File:Mathias_Cormann_2021_OECD_portrait.jpg" rel="noopener" target="_blank">photo</a> by OECD, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Masato Kanda: <a href="https://commons.wikimedia.org/wiki/File:President_Masato_Kanda_meets_President_Ilham_Aliyev_of_Azerbaijan_(54923368329)_-_cropped.jpg" rel="noopener" target="_blank">photo</a> by Masato Kanda, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Werner Vogels: <a href="https://commons.wikimedia.org/wiki/File:WernerVogels.JPG" rel="noopener" target="_blank">photo</a> by Raysonho / Open Grid Scheduler, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a></li>
+                <li>Will Grannis: <a href="https://commons.wikimedia.org/wiki/File:Collision_2024_-_DFZ_1297_(53802455203).jpg" rel="noopener" target="_blank">photo</a> by Collision Conf, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Mark Papermaster: <a href="https://commons.wikimedia.org/wiki/File:Mark_Papermaster_Photograph_1.jpeg" rel="noopener" target="_blank">photo</a> by AMD Global, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a></li>
+                <li>Matei Zaharia: <a href="https://commons.wikimedia.org/wiki/File:Matei_Zaharia.jpg" rel="noopener" target="_blank">photo</a> by DKP415, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Larry Ellison: <a href="https://commons.wikimedia.org/wiki/File:Larry_Ellison_picture_(cropped).png" rel="noopener" target="_blank">photo</a> by Oracle PR / Hartmann Studios, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Andrew Bosworth: <a href="https://commons.wikimedia.org/wiki/File:26.02.2024_-_Andrew_Bosworth.jpg" rel="noopener" target="_blank">photo</a> by UK Home Office, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Kailash Nadh: <a href="https://commons.wikimedia.org/wiki/File:Kailash_Nadh_2023_(cropped).jpg" rel="noopener" target="_blank">photo</a> by Biswarup Ganguly, <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noopener" target="_blank">CC BY 3.0</a></li>
+                <li>Mark Russinovich: <a href="https://commons.wikimedia.org/wiki/File:Mark_Russinovich.jpg" rel="noopener" target="_blank">photo</a> by MicrosoftPDC, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Gwynne Shotwell: <a href="https://commons.wikimedia.org/wiki/File:Gwynne_Shotwell_at_2018_Commercial_Crew_announcement.jpg" rel="noopener" target="_blank">photo</a> by Bill Ingalls / NASA, public domain</li>
+                <li>Colette Kress: <a href="https://commons.wikimedia.org/wiki/File:Colette_Kress_(1).png" rel="noopener" target="_blank">photo</a> by SiliconANGLE theCUBE, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Demis Hassabis: <a href="https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry.jpg" rel="noopener" target="_blank">photo</a> by Arthur Petron, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Sarah Friar: <a href="https://commons.wikimedia.org/wiki/File:Sarah_Friar_MoneyConf_2018_(cropped).jpg" rel="noopener" target="_blank">photo</a> by MoneyConf, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Javier Olivan: <a href="https://commons.wikimedia.org/wiki/File:Javier_Olivan_in_2022.jpg" rel="noopener" target="_blank">photo</a> by Christopher Michel, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Ruth Porat: <a href="https://commons.wikimedia.org/wiki/File:RuthPorat2016_(cropped).jpg" rel="noopener" target="_blank">photo</a> by GES 2016, public domain</li>
+                <li>Michelle Zatlyn: <a href="https://commons.wikimedia.org/wiki/File:Michelle_Zatlyn_-_Collision_2019_-_Toronto_-_ENX_9646_(47894937341)_(cropped).jpg" rel="noopener" target="_blank">photo</a> by Collision Conf, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>David Wehner: <a href="https://commons.wikimedia.org/wiki/File:David_Wehner_in_2022_A.jpg" rel="noopener" target="_blank">photo</a> by Christopher Michel, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Larry Fink: <a href="https://commons.wikimedia.org/wiki/File:Larry_Fink_with_Valdis_Dombrovskis_(cropped).jpg" rel="noopener" target="_blank">photo</a> by Kena Betancur / European Commission, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Greg Abel: <a href="https://commons.wikimedia.org/wiki/File:Greg_Abel.jpg" rel="noopener" target="_blank">photo</a> by Tankforwin, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Cathie Wood: <a href="https://commons.wikimedia.org/wiki/File:Cathie_Wood_ARK_Invest_Photo.jpg" rel="noopener" target="_blank">photo</a> by Caroline Wood, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Masayoshi Son: <a href="https://commons.wikimedia.org/wiki/File:Masayoshi_Son_(P066533-522034,_cropped).jpg" rel="noopener" target="_blank">photo</a> by European Union, 2025 / EC Audiovisual Service, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a></li>
+                <li>Stephen A. Schwarzman: <a href="https://commons.wikimedia.org/wiki/File:DBT_Magdalen_College,_Oxford_%26_Stephen_Schwarzman_19_March_2024-5_-_53600715712_(cropped).jpg" rel="noopener" target="_blank">photo</a> by UKinUSA, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a></li>
+                <li>Nicolai Tangen: <a href="https://commons.wikimedia.org/wiki/File:NicolaiTangen.jpg" rel="noopener" target="_blank">photo</a> by Birgit Fostervold, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a></li>
+                <li>Ray Dalio: <a href="https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Forum_-_Day_2,_November_7_HM1_7481_(44858045925).jpg" rel="noopener" target="_blank">photo</a> by Web Summit, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
+                <li>Robert F. Smith: <a href="https://commons.wikimedia.org/wiki/File:Robert_F._Smith,_2018_(crop).jpg" rel="noopener" target="_blank">photo</a> by usbotschaftberlin, public domain</li>
+                <li>Vinod Khosla: <a href="https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt2024_Vinod_Khosla.jpg" rel="noopener" target="_blank">photo</a> by TechCrunch, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></li>
             </ul>
             <p>Leader portraits from Wikimedia Commons, cropped.</p>
         </details>
@@ -2241,11 +2855,14 @@
         make('deepdive', '.ten-swiper-deepdive', 6700, stories());
         make('playbook', '.ten-swiper-playbook', 7300, stories());
         make('room', '.ten-swiper-room', 7900, stories());
-        make('ceo', '.ten-swiper-ceo', 4000, {
-            0: { slidesPerView: 1.6, spaceBetween: 14 },
-            576: { slidesPerView: 2.4, spaceBetween: 16 },
-            992: { slidesPerView: 3, spaceBetween: 20 },
-            1200: { slidesPerView: 4, spaceBetween: 24 }
+        // The rows of leaders, each on its own beat so they do not all move at once
+        [['ceo', 4000], ['mideast', 4450], ['leaders', 4600], ['cto', 5200], ['cxo', 4300], ['investors', 4900]].forEach(function (row) {
+            make(row[0], '.ten-swiper-' + row[0], row[1], {
+                0: { slidesPerView: 1.6, spaceBetween: 14 },
+                576: { slidesPerView: 2.4, spaceBetween: 16 },
+                992: { slidesPerView: 3, spaceBetween: 20 },
+                1200: { slidesPerView: 4, spaceBetween: 24 }
+            });
         });
     })();
 

@@ -61,6 +61,34 @@
 /* No splash screen: content shows as soon as it is ready */
 #preloader { display: none !important; }
 
+/* ---------- Page background ----------
+   Engraver's lines, as on a share certificate, instead of a plain page: fine flowing lines in the ink colour, one in
+   twelve in gold. One seamless tile per theme (assets/imgs/brand/ten-lines-*.svg, drawn by make_lines.py); it moves
+   with the page. The footer, the cards and the leaders' banners keep their own grounds. */
+html body { background-image: url("../imgs/brand/ten-lines-light.svg"); background-position: 50% 0; background-size: 1200px 1200px; }
+html[data-bs-theme=dark] body { background-image: url("../imgs/brand/ten-lines-dark.svg"); }
+@media (max-width: 767.98px) { html body { background-size: 900px 900px; } }
+/* Behind long reading text the lines step back: the page colour covers most of them across the text and lets them
+   return in the side margins and at the top */
+:root { --ten-veil: rgba(247, 248, 250, 0.9); --ten-veil-0: rgba(247, 248, 250, 0); }
+[data-bs-theme=dark] { --ten-veil: rgba(0, 0, 0, 0.88); --ten-veil-0: rgba(0, 0, 0, 0); }
+html main.blog-article-page,
+html main.terms-page,
+html main.about-page { position: relative; }
+html main.blog-article-page::before,
+html main.terms-page::before,
+html main.about-page::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, var(--ten-veil-0) calc(50% - 720px), var(--ten-veil) calc(50% - 600px), var(--ten-veil) calc(50% + 600px), var(--ten-veil-0) calc(50% + 720px));
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px); mask-image: linear-gradient(180deg, transparent 0, #000 160px);
+}
+/* Elsewhere, titles (and the text beside the contact form) sit in a thin halo of the page colour (as names do on a map), so no line runs through a letter */
+html .ten-mark,
+html .ten-tcard-title,
+html .ten-viewall,
+html .tco-intro { text-shadow: 0 0 2px var(--tc-neutral-50), 0 0 3px var(--tc-neutral-50), 0 0 5px var(--tc-neutral-50), 0 0 8px var(--tc-neutral-50); }
+@media print { html body { background-image: none; } }
+
 /* ---------- Header ----------
    Laid out like a newspaper masthead: a slim row of controls (categories and featured leaders on the left;
    search, language and theme on the right) above the TEN logo, centred.

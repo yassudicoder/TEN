@@ -140,11 +140,12 @@ html .navbar .ten-util .ten-leaders { display: none; }
 @media (min-width: 576px) { .ten-util { gap: 4px; } }
 
 /* The logo: the whole lockup (TEN | THE EXECUTIVE NARRATIVE) on the left on phones and tablets, centred as the
-   masthead from 992px. Light and dark artwork swap with the theme. It is the footer logo's size, 250px wide, and
-   gives way on the narrowest phones so the search and menu buttons keep their room. */
+   masthead from 992px. Light and dark artwork swap with the theme. On phones and tablets it is the size of the logo
+   in the menu (36px high, .sidebar-brand), so it does not change when the menu opens; from 992px it is the footer
+   logo's size, 250px wide. */
 html .navbar.style-1 .ten-mast { position: absolute; top: 0; left: 12px; z-index: 1; display: flex; align-items: center; height: 64px; margin: 0; padding: 0; transform: none; }
 html .navbar.style-1 .ten-mast::after { display: none; }
-.navbar.style-1 .ten-mast img.ten-logo { display: block; width: min(250px, calc(100vw - 124px)); max-width: none; height: auto; margin: 0; }
+.navbar.style-1 .ten-mast img.ten-logo { display: block; width: min(192.6px, calc(100vw - 124px)); max-width: none; height: auto; margin: 0; }
 .ten-logo--dark { display: none !important; }
 [data-bs-theme=dark] .ten-logo--light { display: none !important; }
 [data-bs-theme=dark] .ten-logo--dark { display: block !important; }
